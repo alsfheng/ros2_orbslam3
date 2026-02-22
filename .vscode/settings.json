@@ -1,0 +1,28 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/eashan/ros2_ws/build/serial_validator",
+        "/home/eashan/ros2_ws/install/serial_validator/lib/python3.12/site-packages",
+        "/home/eashan/ros2_ws/build/joy_teleop",
+        "/home/eashan/ros2_ws/install/joy_teleop/lib/python3.12/site-packages",
+        "/home/eashan/ros2_ws/build/common_controls",
+        "/home/eashan/ros2_ws/install/common_controls/lib/python3.12/site-packages",
+        "/home/eashan/Temp/build/joy_teleop",
+        "/home/eashan/Temp/install/joy_teleop/lib/python3.12/site-packages",
+        "/home/eashan/Temp/build/common_controls",
+        "/home/eashan/Temp/install/common_controls/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/eashan/ros2_ws/build/serial_validator",
+        "/home/eashan/ros2_ws/install/serial_validator/lib/python3.12/site-packages",
+        "/home/eashan/ros2_ws/build/joy_teleop",
+        "/home/eashan/ros2_ws/install/joy_teleop/lib/python3.12/site-packages",
+        "/home/eashan/ros2_ws/build/common_controls",
+        "/home/eashan/ros2_ws/install/common_controls/lib/python3.12/site-packages",
+        "/home/eashan/Temp/build/joy_teleop",
+        "/home/eashan/Temp/install/joy_teleop/lib/python3.12/site-packages",
+        "/home/eashan/Temp/build/common_controls",
+        "/home/eashan/Temp/install/common_controls/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}

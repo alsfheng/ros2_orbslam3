@@ -8,8 +8,8 @@ RgbdSlamNode::RgbdSlamNode(ORB_SLAM3::System* pSLAM)
 :   Node("ORB_SLAM3_ROS2"),
     m_SLAM(pSLAM)
 {
-    rgb_sub = std::make_shared<message_filters::Subscriber<ImageMsg> >(shared_ptr<rclcpp::Node>(this), "camera/rgb");
-    depth_sub = std::make_shared<message_filters::Subscriber<ImageMsg> >(shared_ptr<rclcpp::Node>(this), "camera/depth");
+    rgb_sub = std::make_shared<message_filters::Subscriber<ImageMsg> >(this, "camera/rgb", rmw_qos_profile_sensor_data);
+    depth_sub = std::make_shared<message_filters::Subscriber<ImageMsg> >(this, "camera/depth", rmw_qos_profile_sensor_data);
 
     syncApproximate = std::make_shared<message_filters::Synchronizer<approximate_sync_policy> >(approximate_sync_policy(10), *rgb_sub, *depth_sub);
     syncApproximate->registerCallback(&RgbdSlamNode::GrabRGBD, this);
@@ -21,12 +21,36 @@ RgbdSlamNode::~RgbdSlamNode()
     // Stop all threads
     m_SLAM->Shutdown();
 
-    // Save camera trajectory
-    m_SLAM->SaveKeyFrameTrajectoryTUM("KeyFrameTrajectory.txt");
+    // Create output directories
+    std::string home_dir = getenv("HOME");
+    std::string kft_dir = home_dir + "/ros2_ws/KFT";
+    std::string mpc_dir = home_dir + "/ros2_ws/MPC";
+    system(("mkdir -p " + kft_dir).c_str());
+    system(("mkdir -p " + mpc_dir).c_str());
+
+    // Save camera trajectory with timestamp
+    auto t = std::time(nullptr);
+    auto tm = *std::localtime(&t);
+    char filename_kft[64];
+    std::strftime(filename_kft, sizeof(filename_kft), "/KeyFrameTrajectory_%Y.%m.%d_%H.%M.txt", &tm);
+    std::string kft_file = kft_dir + std::string(filename_kft);
+    m_SLAM->SaveKeyFrameTrajectoryTUM(kft_file);
+
+    char filename_mpc[64];
+    std::strftime(filename_mpc, sizeof(filename_mpc), "/MapPointCloud_%Y.%m.%d_%H.%M.ply", &tm);
+    std::string mpc_file = mpc_dir + std::string(filename_mpc);
+    m_SLAM->SaveMapPLY(mpc_file);
 }
 
 void RgbdSlamNode::GrabRGBD(const ImageMsg::SharedPtr msgRGB, const ImageMsg::SharedPtr msgD)
 {
+    // Debug print (throttle to once per second)
+    static auto last_print = std::chrono::steady_clock::now();
+    if (std::chrono::steady_clock::now() - last_print > std::chrono::seconds(1)) {
+        std::cout << "rgbd-slam-node: Received RGBD frame pair. Timestamp: " << msgRGB->header.stamp.sec << "." << msgRGB->header.stamp.nanosec << std::endl;
+        last_print = std::chrono::steady_clock::now();
+    }
+
     // Copy the ros rgb image message to cv::Mat.
     try
     {
