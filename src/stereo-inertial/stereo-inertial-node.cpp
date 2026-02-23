@@ -90,9 +90,10 @@ StereoInertialNode::~StereoInertialNode()
     SLAM_->SaveKeyFrameTrajectoryTUM(kft_file);
 
     char filename_mpc[64];
-    std::strftime(filename_mpc, sizeof(filename_mpc), "/MapPointCloud_%Y.%m.%d_%H.%M.ply", &tm);
-    std::string mpc_file = mpc_dir + std::string(filename_mpc);
-    SLAM_->SaveMapPLY(mpc_file);
+    std::strftime(filename_mpc, sizeof(filename_mpc), "/MapPointCloud_%Y.%m.%d_%H.%M", &tm);
+    std::string mpc_base = mpc_dir + std::string(filename_mpc);
+    SLAM_->SaveMapPLY(mpc_base + ".ply");
+    SLAM_->SaveMapPCD(mpc_base + ".pcd");
 }
 
 void StereoInertialNode::GrabImu(const ImuMsg::SharedPtr msg)
