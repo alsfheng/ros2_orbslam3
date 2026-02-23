@@ -2,6 +2,8 @@
 #include <algorithm>
 #include <fstream>
 #include <chrono>
+#include <cstdlib>
+#include <string>
 
 #include "rclcpp/rclcpp.hpp"
 #include "rgbd-slam-node.hpp"
@@ -21,7 +23,8 @@ int main(int argc, char **argv)
     // malloc error using new.. try shared ptr
     // Create SLAM system. It initializes all system threads and gets ready to process frames.
 
-    bool visualization = true;
+    const char* viewer_env = std::getenv("ORB_SLAM3_ENABLE_VIEWER");
+    bool visualization = viewer_env != nullptr && std::string(viewer_env) == "1";
     ORB_SLAM3::System SLAM(argv[1], argv[2], ORB_SLAM3::System::RGBD, visualization);
 
     auto node = std::make_shared<RgbdSlamNode>(&SLAM);

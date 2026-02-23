@@ -58,6 +58,7 @@ $ source ~/colcon_ws/install/local_setup.bash
 2. Run orbslam mode, which you want.  
 This repository only support `MONO, STEREO, RGBD, STEREO-INERTIAL` mode now.  
 You can find vocabulary file and config file in here. (e.g. `orbslam3_ros2/vocabulary/ORBvoc.txt`, `orbslam3_ros2/config/monocular/TUM1.yaml` for monocular SLAM).
+By default, Pangolin viewer is disabled to avoid frame stalls on modern Wayland desktops. Set `ORB_SLAM3_ENABLE_VIEWER=1` if you want to enable viewer.
   - `MONO` mode  
 ```
 $ ros2 run orbslam3 mono PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE
@@ -73,6 +74,11 @@ $ ros2 run orbslam3 rgbd PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE
   - `STEREO-INERTIAL` mode  
 ```
 $ ros2 run orbslam3 stereo-inertial PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE BOOL_RECTIFY [BOOL_EQUALIZE]
+```
+
+To enable viewer explicitly:
+```
+$ ORB_SLAM3_ENABLE_VIEWER=1 ros2 run orbslam3 mono PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE
 ```
 
 ## Run with rosbag

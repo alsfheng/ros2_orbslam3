@@ -5,19 +5,32 @@
 using std::placeholders::_1;
 
 MonocularSlamNode::MonocularSlamNode(ORB_SLAM3::System* pSLAM)
-:   Node("ORB_SLAM3_ROS2")
+:   Node("ORB_SLAM3_ROS2"),
+    m_SLAM(pSLAM),
+    running_(true)
 {
-    m_SLAM = pSLAM;
-    // std::cout << "slam changed" << std::endl;
+    // QoS adapts to the source: RELIABLE for dataset playback (every frame
+    // matters), BEST_EFFORT for live cameras (must match driver QoS).
     m_image_subscriber = this->create_subscription<ImageMsg>(
         "camera",
-        10,
+        Utility::imageQoS(),
         std::bind(&MonocularSlamNode::GrabImage, this, std::placeholders::_1));
-    std::cout << "slam changed" << std::endl;
+
+    tracking_thread_ = std::thread(&MonocularSlamNode::TrackLoop, this);
 }
 
 MonocularSlamNode::~MonocularSlamNode()
 {
+    {
+        std::lock_guard<std::mutex> lock(queue_mutex_);
+        running_ = false;
+    }
+    queue_cv_.notify_one();
+    if (tracking_thread_.joinable())
+    {
+        tracking_thread_.join();
+    }
+
     // Stop all threads
     m_SLAM->Shutdown();
 
@@ -44,10 +57,10 @@ MonocularSlamNode::~MonocularSlamNode()
 
 void MonocularSlamNode::GrabImage(const ImageMsg::SharedPtr msg)
 {
-    // Copy the ros image message to cv::Mat.
+    cv_bridge::CvImageConstPtr cv_im_ptr;
     try
     {
-        m_cvImPtr = cv_bridge::toCvCopy(msg);
+        cv_im_ptr = cv_bridge::toCvShare(msg);
     }
     catch (cv_bridge::Exception& e)
     {
@@ -55,6 +68,48 @@ void MonocularSlamNode::GrabImage(const ImageMsg::SharedPtr msg)
         return;
     }
 
-    std::cout<<"one frame has been sent"<<std::endl;
-    m_SLAM->TrackMonocular(m_cvImPtr->image, Utility::StampToSec(msg->header.stamp));
+    MonocularFrame frame;
+    frame.image = cv_im_ptr->image.clone();
+    frame.timestamp = Utility::StampToSec(msg->header.stamp);
+
+    {
+        std::unique_lock<std::mutex> lock(queue_mutex_);
+        if (Utility::isReliableMode())
+        {
+            // Dataset playback: block until there is room — every frame matters.
+            queue_cv_.wait(lock, [this]() { return !running_ || frame_queue_.size() < kMaxQueueSize; });
+            if (!running_) return;
+        }
+        else
+        {
+            // Live camera: drop oldest if full so we never stall the driver.
+            if (frame_queue_.size() >= kMaxQueueSize)
+                frame_queue_.pop_front();
+        }
+        frame_queue_.push_back(std::move(frame));
+    }
+    queue_cv_.notify_one();
+}
+
+void MonocularSlamNode::TrackLoop()
+{
+    while (true)
+    {
+        MonocularFrame frame;
+        {
+            std::unique_lock<std::mutex> lock(queue_mutex_);
+            queue_cv_.wait(lock, [this]() { return !running_ || !frame_queue_.empty(); });
+
+            if (!running_ && frame_queue_.empty())
+            {
+                break;
+            }
+
+            frame = std::move(frame_queue_.front());
+            frame_queue_.pop_front();
+        }
+        queue_cv_.notify_one(); // Wake producer if it was blocked waiting for space
+
+        m_SLAM->TrackMonocular(frame.image, frame.timestamp);
+    }
 }

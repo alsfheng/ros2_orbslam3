@@ -6,18 +6,36 @@ using std::placeholders::_1;
 
 RgbdSlamNode::RgbdSlamNode(ORB_SLAM3::System* pSLAM)
 :   Node("ORB_SLAM3_ROS2"),
-    m_SLAM(pSLAM)
+    m_SLAM(pSLAM),
+    running_(true)
 {
-    rgb_sub = std::make_shared<message_filters::Subscriber<ImageMsg> >(this, "camera/rgb", rmw_qos_profile_sensor_data);
-    depth_sub = std::make_shared<message_filters::Subscriber<ImageMsg> >(this, "camera/depth", rmw_qos_profile_sensor_data);
+    // QoS adapts to the source: RELIABLE for dataset playback (every frame
+    // matters), BEST_EFFORT for live cameras (must match driver QoS).
+    auto qos = Utility::imageQoS();
+    rmw_qos_profile_t qos_profile = qos.get_rmw_qos_profile();
+
+    rgb_sub = std::make_shared<message_filters::Subscriber<ImageMsg> >(this, "camera/rgb", qos_profile);
+    depth_sub = std::make_shared<message_filters::Subscriber<ImageMsg> >(this, "camera/depth", qos_profile);
 
     syncApproximate = std::make_shared<message_filters::Synchronizer<approximate_sync_policy> >(approximate_sync_policy(10), *rgb_sub, *depth_sub);
     syncApproximate->registerCallback(&RgbdSlamNode::GrabRGBD, this);
+
+    tracking_thread_ = std::thread(&RgbdSlamNode::TrackLoop, this);
 
 }
 
 RgbdSlamNode::~RgbdSlamNode()
 {
+    {
+        std::lock_guard<std::mutex> lock(queue_mutex_);
+        running_ = false;
+    }
+    queue_cv_.notify_one();
+    if (tracking_thread_.joinable())
+    {
+        tracking_thread_.join();
+    }
+
     // Stop all threads
     m_SLAM->Shutdown();
 
@@ -44,14 +62,9 @@ RgbdSlamNode::~RgbdSlamNode()
 
 void RgbdSlamNode::GrabRGBD(const ImageMsg::SharedPtr msgRGB, const ImageMsg::SharedPtr msgD)
 {
-    // Debug print (throttle to once per second)
-    static auto last_print = std::chrono::steady_clock::now();
-    if (std::chrono::steady_clock::now() - last_print > std::chrono::seconds(1)) {
-        std::cout << "rgbd-slam-node: Received RGBD frame pair. Timestamp: " << msgRGB->header.stamp.sec << "." << msgRGB->header.stamp.nanosec << std::endl;
-        last_print = std::chrono::steady_clock::now();
-    }
+    cv_bridge::CvImageConstPtr cv_ptrRGB;
+    cv_bridge::CvImageConstPtr cv_ptrD;
 
-    // Copy the ros rgb image message to cv::Mat.
     try
     {
         cv_ptrRGB = cv_bridge::toCvShare(msgRGB);
@@ -62,7 +75,6 @@ void RgbdSlamNode::GrabRGBD(const ImageMsg::SharedPtr msgRGB, const ImageMsg::Sh
         return;
     }
 
-    // Copy the ros depth image message to cv::Mat.
     try
     {
         cv_ptrD = cv_bridge::toCvShare(msgD);
@@ -73,5 +85,49 @@ void RgbdSlamNode::GrabRGBD(const ImageMsg::SharedPtr msgRGB, const ImageMsg::Sh
         return;
     }
 
-    m_SLAM->TrackRGBD(cv_ptrRGB->image, cv_ptrD->image, Utility::StampToSec(msgRGB->header.stamp));
+    RgbdFrame frame;
+    frame.rgb = cv_ptrRGB->image.clone();
+    frame.depth = cv_ptrD->image.clone();
+    frame.timestamp = Utility::StampToSec(msgRGB->header.stamp);
+
+    {
+        std::unique_lock<std::mutex> lock(queue_mutex_);
+        if (Utility::isReliableMode())
+        {
+            // Dataset playback: block until there is room — every frame matters.
+            queue_cv_.wait(lock, [this]() { return !running_ || frame_queue_.size() < kMaxQueueSize; });
+            if (!running_) return;
+        }
+        else
+        {
+            // Live camera: drop oldest if full so we never stall the driver.
+            if (frame_queue_.size() >= kMaxQueueSize)
+                frame_queue_.pop_front();
+        }
+        frame_queue_.push_back(std::move(frame));
+    }
+    queue_cv_.notify_one();
+}
+
+void RgbdSlamNode::TrackLoop()
+{
+    while (true)
+    {
+        RgbdFrame frame;
+        {
+            std::unique_lock<std::mutex> lock(queue_mutex_);
+            queue_cv_.wait(lock, [this]() { return !running_ || !frame_queue_.empty(); });
+
+            if (!running_ && frame_queue_.empty())
+            {
+                break;
+            }
+
+            frame = std::move(frame_queue_.front());
+            frame_queue_.pop_front();
+        }
+        queue_cv_.notify_one(); // Wake producer if it was blocked waiting for space
+
+        m_SLAM->TrackRGBD(frame.rgb, frame.depth, frame.timestamp);
+    }
 }
