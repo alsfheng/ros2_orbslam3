@@ -1,4 +1,5 @@
 import os
+import tarfile
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, AppendEnvironmentVariable, RegisterEventHandler, LogInfo, IncludeLaunchDescription, SetEnvironmentVariable
@@ -11,6 +12,16 @@ from launch_ros.actions import Node
 def generate_launch_description():
     pkg_name = 'orbslam3'
     pkg_share = get_package_share_directory(pkg_name)
+
+    # Check if ORBvoc.txt exists, if not unzip it
+    vocab_path = os.path.join(pkg_share, 'vocabulary', 'ORBvoc.txt')
+    if not os.path.exists(vocab_path):
+        vocab_tar = os.path.join(pkg_share, 'vocabulary', 'ORBvoc.txt.tar.gz')
+        if os.path.exists(vocab_tar):
+            print(f"[Launch] Unzipping vocabulary from {vocab_tar}...")
+            with tarfile.open(vocab_tar, "r:gz") as tar:
+                tar.extractall(path=os.path.dirname(vocab_path))
+
     home_dir = os.path.expanduser('~')
     work_dir = os.path.join(home_dir, 'ros2_ws')
 

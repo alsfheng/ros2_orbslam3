@@ -55,9 +55,10 @@ RgbdSlamNode::~RgbdSlamNode()
     m_SLAM->SaveKeyFrameTrajectoryTUM(kft_file);
 
     char filename_mpc[64];
-    std::strftime(filename_mpc, sizeof(filename_mpc), "/MapPointCloud_%Y.%m.%d_%H.%M.ply", &tm);
-    std::string mpc_file = mpc_dir + std::string(filename_mpc);
-    m_SLAM->SaveMapPLY(mpc_file);
+    std::strftime(filename_mpc, sizeof(filename_mpc), "/MapPointCloud_%Y.%m.%d_%H.%M", &tm);
+    std::string mpc_base = mpc_dir + std::string(filename_mpc);
+    m_SLAM->SaveMapPLY(mpc_base + ".ply");
+    m_SLAM->SaveMapPCD(mpc_base + ".pcd");
 }
 
 void RgbdSlamNode::GrabRGBD(const ImageMsg::SharedPtr msgRGB, const ImageMsg::SharedPtr msgD)
