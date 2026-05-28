@@ -63,10 +63,8 @@ mkdir -p ~/ros2_ws/src
 
 ```bash
 cd ~/ros2_ws/src
-git clone <your-repo-url> ORB_SLAM3_ROS2
+git clone -b main https://github.com/alsfheng/ros2_orbslam3.git ORB_SLAM3_ROS2
 ```
-
-> **Note:** Replace `<your-repo-url>` with the actual Git URL of this repository.
 
 ### Step 3 — Source ROS 2
 
