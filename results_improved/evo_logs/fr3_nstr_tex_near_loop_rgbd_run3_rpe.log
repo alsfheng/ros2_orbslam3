@@ -1,0 +1,37 @@
+--------------------------------------------------------------------------------
+Loaded 5649 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop/groundtruth.txt
+Loaded 60 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr3_nstr_tex_near_loop_rgbd_run3.txt
+--------------------------------------------------------------------------------
+Synchronizing trajectories...
+Found 59 of max. 60 possible matching timestamps between...
+	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop/groundtruth.txt
+and:	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr3_nstr_tex_near_loop_rgbd_run3.txt
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method...
+Rotation of alignment:
+[[-0.48898728 -0.75594741  0.43524126]
+ [-0.87229005  0.4244684  -0.2427687 ]
+ [-0.00122579 -0.49836743 -0.86696505]]
+Translation of alignment:
+[-3.85340516  1.44048771  1.03495858]
+Scale correction: 1.0
+--------------------------------------------------------------------------------
+Found 10 pairs with delta 1.0 (m) among 59 poses using consecutive pairs.
+Compared 10 relative pose pairs, delta = 1.0 (m) with consecutive pairs.
+Calculating RPE for translation part pose relation...
+--------------------------------------------------------------------------------
+RPE w.r.t. translation part (m)
+for delta = 1.0 (m) using consecutive pairs
+(with SE(3) Umeyama alignment)
+
+       max	0.031850
+      mean	0.021249
+    median	0.022389
+       min	0.008052
+      rmse	0.022592
+       sse	0.005104
+       std	0.007673
+
+--------------------------------------------------------------------------------
+Saving results to /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/evo_zips/fr3_nstr_tex_near_loop_rgbd_run3_rpe.zip...

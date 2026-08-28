@@ -1,0 +1,35 @@
+--------------------------------------------------------------------------------
+Loaded 5649 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop/groundtruth.txt
+Loaded 60 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr3_nstr_tex_near_loop_rgbd_run3.txt
+--------------------------------------------------------------------------------
+Synchronizing trajectories...
+Found 59 of max. 60 possible matching timestamps between...
+	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop/groundtruth.txt
+and:	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr3_nstr_tex_near_loop_rgbd_run3.txt
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method...
+Rotation of alignment:
+[[-0.48898728 -0.75594741  0.43524126]
+ [-0.87229005  0.4244684  -0.2427687 ]
+ [-0.00122579 -0.49836743 -0.86696505]]
+Translation of alignment:
+[-3.85340516  1.44048771  1.03495858]
+Scale correction: 1.0
+--------------------------------------------------------------------------------
+Compared 59 absolute pose pairs.
+Calculating APE for translation part pose relation...
+--------------------------------------------------------------------------------
+APE w.r.t. translation part (m)
+(with SE(3) Umeyama alignment)
+
+       max	0.054364
+      mean	0.017751
+    median	0.015954
+       min	0.002908
+      rmse	0.020342
+       sse	0.024415
+       std	0.009935
+
+--------------------------------------------------------------------------------
+Saving results to /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/evo_zips/fr3_nstr_tex_near_loop_rgbd_run3_ape.zip...

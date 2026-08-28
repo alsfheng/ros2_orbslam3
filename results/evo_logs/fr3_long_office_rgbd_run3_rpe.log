@@ -1,0 +1,37 @@
+--------------------------------------------------------------------------------
+Loaded 8710 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_long_office_household/groundtruth.txt
+Loaded 292 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results/trajectories/fr3_long_office_rgbd_run3.txt
+--------------------------------------------------------------------------------
+Synchronizing trajectories...
+Found 291 of max. 292 possible matching timestamps between...
+	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_long_office_household/groundtruth.txt
+and:	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results/trajectories/fr3_long_office_rgbd_run3.txt
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method...
+Rotation of alignment:
+[[-0.99947704 -0.0110092  -0.03040483]
+ [ 0.0213979   0.47978769 -0.87712366]
+ [ 0.02424429 -0.87731555 -0.4793012 ]]
+Translation of alignment:
+[-0.67715343  2.69716258  1.73749914]
+Scale correction: 1.0
+--------------------------------------------------------------------------------
+Found 19 pairs with delta 1.0 (m) among 291 poses using consecutive pairs.
+Compared 19 relative pose pairs, delta = 1.0 (m) with consecutive pairs.
+Calculating RPE for translation part pose relation...
+--------------------------------------------------------------------------------
+RPE w.r.t. translation part (m)
+for delta = 1.0 (m) using consecutive pairs
+(with SE(3) Umeyama alignment)
+
+       max	0.021890
+      mean	0.011648
+    median	0.010936
+       min	0.004306
+      rmse	0.012497
+       sse	0.002967
+       std	0.004526
+
+--------------------------------------------------------------------------------
+Saving results to /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results/evo_zips/fr3_long_office_rgbd_run3_rpe.zip...

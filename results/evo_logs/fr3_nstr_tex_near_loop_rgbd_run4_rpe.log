@@ -1,0 +1,37 @@
+--------------------------------------------------------------------------------
+Loaded 5649 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop/groundtruth.txt
+Loaded 67 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results/trajectories/fr3_nstr_tex_near_loop_rgbd_run4.txt
+--------------------------------------------------------------------------------
+Synchronizing trajectories...
+Found 66 of max. 67 possible matching timestamps between...
+	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop/groundtruth.txt
+and:	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results/trajectories/fr3_nstr_tex_near_loop_rgbd_run4.txt
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method...
+Rotation of alignment:
+[[-0.48482783 -0.76016775  0.43253551]
+ [-0.87460862  0.42064328 -0.2410788 ]
+ [ 0.00131717 -0.495181   -0.86878884]]
+Translation of alignment:
+[-3.8497236   1.43004229  1.04403942]
+Scale correction: 1.0
+--------------------------------------------------------------------------------
+Found 10 pairs with delta 1.0 (m) among 66 poses using consecutive pairs.
+Compared 10 relative pose pairs, delta = 1.0 (m) with consecutive pairs.
+Calculating RPE for translation part pose relation...
+--------------------------------------------------------------------------------
+RPE w.r.t. translation part (m)
+for delta = 1.0 (m) using consecutive pairs
+(with SE(3) Umeyama alignment)
+
+       max	0.030554
+      mean	0.017898
+    median	0.017955
+       min	0.004616
+      rmse	0.019738
+       sse	0.003896
+       std	0.008320
+
+--------------------------------------------------------------------------------
+Saving results to /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results/evo_zips/fr3_nstr_tex_near_loop_rgbd_run4_rpe.zip...

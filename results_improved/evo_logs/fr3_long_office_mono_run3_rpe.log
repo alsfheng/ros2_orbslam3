@@ -1,0 +1,37 @@
+--------------------------------------------------------------------------------
+Loaded 8710 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_long_office_household/groundtruth.txt
+Loaded 345 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr3_long_office_mono_run3.txt
+--------------------------------------------------------------------------------
+Synchronizing trajectories...
+Found 344 of max. 345 possible matching timestamps between...
+	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_long_office_household/groundtruth.txt
+and:	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr3_long_office_mono_run3.txt
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method... (with scale correction)
+Rotation of alignment:
+[[-0.99910095 -0.01157464 -0.0407839 ]
+ [ 0.03028736  0.47826101 -0.87769532]
+ [ 0.02966436 -0.87814146 -0.47748047]]
+Translation of alignment:
+[-0.65169205  2.68951599  1.73086539]
+Scale correction: 2.5017194530556908
+--------------------------------------------------------------------------------
+Found 19 pairs with delta 1.0 (m) among 344 poses using consecutive pairs.
+Compared 19 relative pose pairs, delta = 1.0 (m) with consecutive pairs.
+Calculating RPE for translation part pose relation...
+--------------------------------------------------------------------------------
+RPE w.r.t. translation part (m)
+for delta = 1.0 (m) using consecutive pairs
+(with Sim(3) Umeyama alignment)
+
+       max	0.025620
+      mean	0.013641
+    median	0.013719
+       min	0.005658
+      rmse	0.014769
+       sse	0.004144
+       std	0.005661
+
+--------------------------------------------------------------------------------
+Saving results to /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/evo_zips/fr3_long_office_mono_run3_rpe.zip...

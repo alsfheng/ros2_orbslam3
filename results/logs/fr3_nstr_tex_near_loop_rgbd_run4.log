@@ -1,0 +1,96 @@
+[harness] fr3_nstr_tex_near_loop_rgbd_run4 span=57s expected_wall=114s timeout=514s
+[INFO] [launch]: All log files can be found below /home/eashan/.ros/log/2026-08-27-17-32-39-447451-lenovo-781969
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rgbd-1]: process started with pid [781984]
+[INFO] [tum_publisher.py-2]: process started with pid [781985]
+[rgbd-1] 
+[rgbd-1] ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[rgbd-1] ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[rgbd-1] This program comes with ABSOLUTELY NO WARRANTY;
+[rgbd-1] This is free software, and you are welcome to redistribute it
+[rgbd-1] under certain conditions. See LICENSE.txt.
+[rgbd-1] 
+[rgbd-1] Input sensor was set to: RGB-D
+[rgbd-1] Loading settings from /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/config/rgb-d/TUM3.yaml
+[rgbd-1] 	-Loaded camera 1
+[rgbd-1] 	-Loaded image info
+[rgbd-1] 	-Loaded RGB-D calibration
+[rgbd-1] 	-Loaded ORB settings
+[rgbd-1] 	-Loaded viewer settings
+[rgbd-1] 	-Loaded Atlas settings
+[rgbd-1] 	-Loaded misc parameters
+[rgbd-1] ----------------------------------
+[rgbd-1] SLAM settings: 
+[rgbd-1] 	-Camera 1 parameters (Pinhole): [ 535.4 539.2 320.1 247.6 ]
+[rgbd-1] 	-Camera 1 distortion parameters: [  0 0 0 0 ]
+[rgbd-1] 	-Original image size: [ 640 , 480 ]
+[rgbd-1] 	-Current image size: [ 640 , 480 ]
+[rgbd-1] 	-Sequence FPS: 30
+[rgbd-1] 	-RGB-D depth map factor: 5000
+[rgbd-1] 	-Features per image: 1000
+[rgbd-1] 	-ORB scale factor: 1.2
+[rgbd-1] 	-ORB number of scales: 8
+[rgbd-1] 	-Initial FAST threshold: 20
+[rgbd-1] 	-Min FAST threshold: 7
+[rgbd-1] 
+[rgbd-1] 
+[rgbd-1] Loading ORB Vocabulary. This could take a while...
+[rgbd-1] Camera1.k3 optional parameter does not exist...
+[rgbd-1] Camera.newHeight optional parameter does not exist...
+[rgbd-1] Camera.newWidth optional parameter does not exist...
+[rgbd-1] Viewer.imageViewScale optional parameter does not exist...
+[rgbd-1] System.LoadAtlasFromFile optional parameter does not exist...
+[rgbd-1] System.SaveAtlasToFile optional parameter does not exist...
+[rgbd-1] System.thFarPoints optional parameter does not exist...
+[tum_publisher.py-2] [INFO] [1787866360.023531884] [tum_publisher]: Using dataset from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop
+[tum_publisher.py-2] [INFO] [1787866360.056550038] [tum_publisher]: Publishing to /camera/rgb and /camera/depth
+[tum_publisher.py-2] [INFO] [1787866360.064666469] [tum_publisher]: Loaded 1639 frames in rgbd mode from /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop
+[tum_publisher.py-2] [INFO] [1787866360.065192083] [tum_publisher]: Playback rate: 0.50x
+[tum_publisher.py-2] [INFO] [1787866360.065861497] [tum_publisher]: Waiting 8.0s for SLAM vocabulary to load...
+[harness] slam pid=781984
+[rgbd-1] Vocabulary loaded!
+[rgbd-1] 
+[rgbd-1] Initialization of Atlas from scratch 
+[rgbd-1] Creation of new map with id: 0
+[rgbd-1] Creation of new map with last KF id: 0
+[rgbd-1] Seq. Name: 
+[rgbd-1] There are 1 cameras in the atlas
+[rgbd-1] Camera 0 is pinhole
+[rgbd-1] ============================ 
+[tum_publisher.py-2] [INFO] [1787866368.067172109] [tum_publisher]: Starting dataset playback...
+[rgbd-1] First KF:0; Map init KF:0
+[rgbd-1] New Map created with 996 points
+[tum_publisher.py-2] [INFO] [1787866482.046739860] [tum_publisher]: Finished publishing dataset
+[harness] playback finished=1 after 125s
+[harness] drained (cpu 1%)
+[rgbd-1] [INFO] [1787866511.314604826] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rgbd-1] Shutdown
+[rgbd-1] 
+[rgbd-1] Saving keyframe trajectory to /home/eashan/ros2_ws/KFT/KeyFrameTrajectory_2026.08.27_17.35.txt ...
+[rgbd-1] 
+[rgbd-1] Saving Map PLY to /home/eashan/ros2_ws/MPC/MapPointCloud_2026.08.27_17.35.ply ...
+[rgbd-1] Map saved to /home/eashan/ros2_ws/MPC/MapPointCloud_2026.08.27_17.35.ply
+[rgbd-1] 
+[rgbd-1] Saving Map PCD to /home/eashan/ros2_ws/MPC/MapPointCloud_2026.08.27_17.35.pcd ...
+[rgbd-1] Map saved to /home/eashan/ros2_ws/MPC/MapPointCloud_2026.08.27_17.35.pcd
+[INFO] [rgbd-1]: process has finished cleanly [pid 781984]
+[INFO] [launch.user]: ORB_SLAM3 Node finished. Trajectory saved in ~/ros2_ws/KFT/KeyFrameTrajectory.txt and Map saved in ~/ros2_ws/MPC/MapPointCloud.ply
+[tum_publisher.py-2] Traceback (most recent call last):
+[tum_publisher.py-2]   File "/home/eashan/ros2_ws/install/orbslam3/lib/orbslam3/tum_publisher.py", line 293, in <module>
+[tum_publisher.py-2]     main()
+[tum_publisher.py-2]   File "/home/eashan/ros2_ws/install/orbslam3/lib/orbslam3/tum_publisher.py", line 288, in main
+[tum_publisher.py-2]     rclpy.spin(node)
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[tum_publisher.py-2]     executor.spin_once()
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[tum_publisher.py-2]     self._spin_once_impl(timeout_sec)
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[tum_publisher.py-2]     handler, entity, node = self.wait_for_ready_callbacks(
+[tum_publisher.py-2]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[tum_publisher.py-2]     return next(self._cb_iter)
+[tum_publisher.py-2]            ^^^^^^^^^^^^^^^^^^^
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+[tum_publisher.py-2]     raise ExternalShutdownException()
+[tum_publisher.py-2] rclpy.executors.ExternalShutdownException
+[harness] saved /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results/trajectories/fr3_nstr_tex_near_loop_rgbd_run4.txt (67 keyframes)

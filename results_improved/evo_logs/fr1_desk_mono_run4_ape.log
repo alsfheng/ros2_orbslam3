@@ -1,0 +1,35 @@
+--------------------------------------------------------------------------------
+Loaded 2335 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg1_desk/groundtruth.txt
+Loaded 123 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr1_desk_mono_run4.txt
+--------------------------------------------------------------------------------
+Synchronizing trajectories...
+Found 122 of max. 123 possible matching timestamps between...
+	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg1_desk/groundtruth.txt
+and:	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr1_desk_mono_run4.txt
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method... (with scale correction)
+Rotation of alignment:
+[[ 0.5573811  -0.62768877  0.54344559]
+ [-0.81365474 -0.28272174  0.50797084]
+ [-0.16520371 -0.72531043 -0.66830571]]
+Translation of alignment:
+[-0.6838584   0.22644236  1.42984226]
+Scale correction: 0.9906887831174629
+--------------------------------------------------------------------------------
+Compared 122 absolute pose pairs.
+Calculating APE for translation part pose relation...
+--------------------------------------------------------------------------------
+APE w.r.t. translation part (m)
+(with Sim(3) Umeyama alignment)
+
+       max	0.059414
+      mean	0.012540
+    median	0.010294
+       min	0.001643
+      rmse	0.015360
+       sse	0.028783
+       std	0.008870
+
+--------------------------------------------------------------------------------
+Saving results to /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/evo_zips/fr1_desk_mono_run4_ape.zip...

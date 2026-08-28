@@ -1,0 +1,4713 @@
+[harness] fr3_long_office_mono_run4 span=87s expected_wall=174s timeout=574s
+[INFO] [launch]: All log files can be found below /home/eashan/.ros/log/2026-08-27-18-37-53-446688-lenovo-1510866
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mono-1]: process started with pid [1510874]
+[INFO] [tum_publisher.py-2]: process started with pid [1510875]
+[mono-1] 
+[mono-1] ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[mono-1] ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[mono-1] This program comes with ABSOLUTELY NO WARRANTY;
+[mono-1] This is free software, and you are welcome to redistribute it
+[mono-1] under certain conditions. See LICENSE.txt.
+[mono-1] 
+[mono-1] Input sensor was set to: Monocular
+[mono-1] Loading settings from /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/config/monocular/TUM3.yaml
+[mono-1] 	-Loaded camera 1
+[mono-1] 	-Loaded image info
+[mono-1] 	-Loaded ORB settings
+[mono-1] 	-Loaded viewer settings
+[mono-1] 	-Loaded Atlas settings
+[mono-1] 	-Loaded misc parameters
+[mono-1] ----------------------------------
+[mono-1] SLAM settings: 
+[mono-1] 	-Camera 1 parameters (Pinhole): [ 535.4 539.2 320.1 247.6 ]
+[mono-1] 	-Camera 1 distortion parameters: [  0 0 0 0 ]
+[mono-1] 	-Original image size: [ 640 , 480 ]
+[mono-1] 	-Current image size: [ 640 , 480 ]
+[mono-1] 	-Sequence FPS: 30
+[mono-1] 	-Features per image: 1000
+[mono-1] 	-ORB scale factor: 1.2
+[mono-1] 	-ORB number of scales: 8
+[mono-1] 	-Initial FAST threshold: 20
+[mono-1] 	-Min FAST threshold: 7
+[mono-1] 
+[mono-1] 
+[mono-1] Loading ORB Vocabulary. This could take a while...
+[mono-1] Camera1.k3 optional parameter does not exist...
+[mono-1] Camera.newHeight optional parameter does not exist...
+[mono-1] Camera.newWidth optional parameter does not exist...
+[mono-1] Viewer.imageViewScale optional parameter does not exist...
+[mono-1] System.LoadAtlasFromFile optional parameter does not exist...
+[mono-1] System.SaveAtlasToFile optional parameter does not exist...
+[mono-1] System.thFarPoints optional parameter does not exist...
+[tum_publisher.py-2] [INFO] [1787870274.017228852] [tum_publisher]: Using dataset from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_long_office_household
+[tum_publisher.py-2] [INFO] [1787870274.050247431] [tum_publisher]: Publishing to /camera
+[tum_publisher.py-2] [INFO] [1787870274.053522826] [tum_publisher]: Loaded 2585 frames in mono mode from /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_long_office_household
+[tum_publisher.py-2] [INFO] [1787870274.054039315] [tum_publisher]: Playback rate: 0.50x
+[tum_publisher.py-2] [INFO] [1787870274.054728361] [tum_publisher]: Waiting 8.0s for SLAM vocabulary to load...
+[harness] slam pid=1510874
+[mono-1] Vocabulary loaded!
+[mono-1] 
+[mono-1] Initialization of Atlas from scratch 
+[mono-1] Creation of new map with id: 0
+[mono-1] Creation of new map with last KF id: 0
+[mono-1] Seq. Name: 
+[mono-1] There are 1 cameras in the atlas
+[mono-1] Camera 0 is pinhole
+[mono-1] ============================ 
+[tum_publisher.py-2] [INFO] [1787870282.056167724] [tum_publisher]: Starting dataset playback...
+[mono-1] First KF:0; Map init KF:0
+[mono-1] New Map created with 529 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 27
+[mono-1] mnInitialFrameId = 0
+[mono-1] 1 Frames set to lost
+[mono-1] First KF:2; Map init KF:0
+[mono-1] New Map created with 546 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 40
+[mono-1] mnInitialFrameId = 28
+[mono-1] 2 Frames set to lost
+[mono-1] First KF:4; Map init KF:2
+[mono-1] New Map created with 379 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 51
+[mono-1] mnInitialFrameId = 41
+[mono-1] 3 Frames set to lost
+[mono-1] First KF:6; Map init KF:4
+[mono-1] New Map created with 577 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 59
+[mono-1] mnInitialFrameId = 52
+[mono-1] 4 Frames set to lost
+[mono-1] First KF:8; Map init KF:6
+[mono-1] New Map created with 504 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 69
+[mono-1] mnInitialFrameId = 60
+[mono-1] 5 Frames set to lost
+[mono-1] First KF:10; Map init KF:8
+[mono-1] New Map created with 563 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 78
+[mono-1] mnInitialFrameId = 70
+[mono-1] 6 Frames set to lost
+[mono-1] First KF:12; Map init KF:10
+[mono-1] New Map created with 348 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 99
+[mono-1] mnInitialFrameId = 79
+[mono-1] 7 Frames set to lost
+[mono-1] First KF:14; Map init KF:12
+[mono-1] New Map created with 444 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 107
+[mono-1] mnInitialFrameId = 100
+[mono-1] 8 Frames set to lost
+[mono-1] First KF:16; Map init KF:14
+[mono-1] New Map created with 356 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 115
+[mono-1] mnInitialFrameId = 108
+[mono-1] 9 Frames set to lost
+[mono-1] First KF:18; Map init KF:16
+[mono-1] New Map created with 424 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 123
+[mono-1] mnInitialFrameId = 116
+[mono-1] 10 Frames set to lost
+[mono-1] First KF:20; Map init KF:18
+[mono-1] New Map created with 471 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 134
+[mono-1] mnInitialFrameId = 124
+[mono-1] 11 Frames set to lost
+[mono-1] First KF:22; Map init KF:20
+[mono-1] New Map created with 555 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 144
+[mono-1] mnInitialFrameId = 135
+[mono-1] 12 Frames set to lost
+[mono-1] First KF:24; Map init KF:22
+[mono-1] New Map created with 537 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 150
+[mono-1] mnInitialFrameId = 145
+[mono-1] 13 Frames set to lost
+[mono-1] First KF:26; Map init KF:24
+[mono-1] New Map created with 79 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 172
+[mono-1] mnInitialFrameId = 151
+[mono-1] 14 Frames set to lost
+[mono-1] First KF:28; Map init KF:26
+[mono-1] New Map created with 530 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 177
+[mono-1] mnInitialFrameId = 173
+[mono-1] 15 Frames set to lost
+[mono-1] First KF:30; Map init KF:28
+[mono-1] New Map created with 409 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 185
+[mono-1] mnInitialFrameId = 178
+[mono-1] 16 Frames set to lost
+[mono-1] First KF:32; Map init KF:30
+[mono-1] New Map created with 417 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 194
+[mono-1] mnInitialFrameId = 186
+[mono-1] 17 Frames set to lost
+[mono-1] First KF:34; Map init KF:32
+[mono-1] New Map created with 384 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 198
+[mono-1] mnInitialFrameId = 195
+[mono-1] 18 Frames set to lost
+[mono-1] First KF:36; Map init KF:34
+[mono-1] New Map created with 379 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 205
+[mono-1] mnInitialFrameId = 199
+[mono-1] 19 Frames set to lost
+[mono-1] First KF:38; Map init KF:36
+[mono-1] New Map created with 468 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 211
+[mono-1] mnInitialFrameId = 206
+[mono-1] 20 Frames set to lost
+[mono-1] First KF:40; Map init KF:38
+[mono-1] New Map created with 472 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 217
+[mono-1] mnInitialFrameId = 212
+[mono-1] 21 Frames set to lost
+[mono-1] First KF:42; Map init KF:40
+[mono-1] New Map created with 274 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 230
+[mono-1] mnInitialFrameId = 218
+[mono-1] 22 Frames set to lost
+[mono-1] First KF:44; Map init KF:42
+[mono-1] New Map created with 431 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 236
+[mono-1] mnInitialFrameId = 231
+[mono-1] 23 Frames set to lost
+[mono-1] First KF:46; Map init KF:44
+[mono-1] New Map created with 440 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 241
+[mono-1] mnInitialFrameId = 237
+[mono-1] 24 Frames set to lost
+[mono-1] First KF:48; Map init KF:46
+[mono-1] New Map created with 325 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 246
+[mono-1] mnInitialFrameId = 242
+[mono-1] 25 Frames set to lost
+[mono-1] First KF:50; Map init KF:48
+[mono-1] New Map created with 451 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 250
+[mono-1] mnInitialFrameId = 247
+[mono-1] 26 Frames set to lost
+[mono-1] First KF:52; Map init KF:50
+[mono-1] New Map created with 394 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 255
+[mono-1] mnInitialFrameId = 251
+[mono-1] 27 Frames set to lost
+[mono-1] First KF:54; Map init KF:52
+[mono-1] New Map created with 492 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 260
+[mono-1] mnInitialFrameId = 256
+[mono-1] 28 Frames set to lost
+[mono-1] First KF:56; Map init KF:54
+[mono-1] New Map created with 198 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 265
+[mono-1] mnInitialFrameId = 261
+[mono-1] 29 Frames set to lost
+[mono-1] First KF:58; Map init KF:56
+[mono-1] New Map created with 483 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 270
+[mono-1] mnInitialFrameId = 266
+[mono-1] 30 Frames set to lost
+[mono-1] First KF:60; Map init KF:58
+[mono-1] New Map created with 236 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 274
+[mono-1] mnInitialFrameId = 271
+[mono-1] 31 Frames set to lost
+[mono-1] First KF:62; Map init KF:60
+[mono-1] New Map created with 447 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 279
+[mono-1] mnInitialFrameId = 275
+[mono-1] 32 Frames set to lost
+[mono-1] First KF:64; Map init KF:62
+[mono-1] New Map created with 436 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 284
+[mono-1] mnInitialFrameId = 280
+[mono-1] 33 Frames set to lost
+[mono-1] First KF:66; Map init KF:64
+[mono-1] New Map created with 489 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 289
+[mono-1] mnInitialFrameId = 285
+[mono-1] 34 Frames set to lost
+[mono-1] First KF:68; Map init KF:66
+[mono-1] New Map created with 530 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 293
+[mono-1] mnInitialFrameId = 290
+[mono-1] 35 Frames set to lost
+[mono-1] First KF:70; Map init KF:68
+[mono-1] New Map created with 528 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 297
+[mono-1] mnInitialFrameId = 294
+[mono-1] 36 Frames set to lost
+[mono-1] First KF:72; Map init KF:70
+[mono-1] New Map created with 566 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 301
+[mono-1] mnInitialFrameId = 298
+[mono-1] 37 Frames set to lost
+[mono-1] First KF:74; Map init KF:72
+[mono-1] New Map created with 537 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 307
+[mono-1] mnInitialFrameId = 302
+[mono-1] 38 Frames set to lost
+[mono-1] First KF:76; Map init KF:74
+[mono-1] New Map created with 479 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 313
+[mono-1] mnInitialFrameId = 308
+[mono-1] 39 Frames set to lost
+[mono-1] First KF:78; Map init KF:76
+[mono-1] New Map created with 426 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 320
+[mono-1] mnInitialFrameId = 314
+[mono-1] 40 Frames set to lost
+[mono-1] First KF:80; Map init KF:78
+[mono-1] New Map created with 285 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 327
+[mono-1] mnInitialFrameId = 321
+[mono-1] 41 Frames set to lost
+[mono-1] First KF:82; Map init KF:80
+[mono-1] New Map created with 525 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 332
+[mono-1] mnInitialFrameId = 328
+[mono-1] 42 Frames set to lost
+[mono-1] First KF:84; Map init KF:82
+[mono-1] New Map created with 453 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 338
+[mono-1] mnInitialFrameId = 333
+[mono-1] 43 Frames set to lost
+[mono-1] First KF:86; Map init KF:84
+[mono-1] New Map created with 384 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 343
+[mono-1] mnInitialFrameId = 339
+[mono-1] 44 Frames set to lost
+[mono-1] First KF:88; Map init KF:86
+[mono-1] New Map created with 271 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 348
+[mono-1] mnInitialFrameId = 344
+[mono-1] 45 Frames set to lost
+[mono-1] First KF:90; Map init KF:88
+[mono-1] New Map created with 263 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 353
+[mono-1] mnInitialFrameId = 349
+[mono-1] 46 Frames set to lost
+[mono-1] First KF:92; Map init KF:90
+[mono-1] New Map created with 402 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 358
+[mono-1] mnInitialFrameId = 354
+[mono-1] 47 Frames set to lost
+[mono-1] First KF:94; Map init KF:92
+[mono-1] New Map created with 482 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 363
+[mono-1] mnInitialFrameId = 359
+[mono-1] 48 Frames set to lost
+[mono-1] First KF:96; Map init KF:94
+[mono-1] New Map created with 451 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 369
+[mono-1] mnInitialFrameId = 364
+[mono-1] 49 Frames set to lost
+[mono-1] First KF:98; Map init KF:96
+[mono-1] New Map created with 527 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 374
+[mono-1] mnInitialFrameId = 370
+[mono-1] 50 Frames set to lost
+[mono-1] First KF:100; Map init KF:98
+[mono-1] New Map created with 327 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 379
+[mono-1] mnInitialFrameId = 375
+[mono-1] 51 Frames set to lost
+[mono-1] First KF:102; Map init KF:100
+[mono-1] New Map created with 253 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 385
+[mono-1] mnInitialFrameId = 380
+[mono-1] 52 Frames set to lost
+[mono-1] First KF:104; Map init KF:102
+[mono-1] New Map created with 515 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 389
+[mono-1] mnInitialFrameId = 386
+[mono-1] 53 Frames set to lost
+[mono-1] First KF:106; Map init KF:104
+[mono-1] New Map created with 536 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 393
+[mono-1] mnInitialFrameId = 390
+[mono-1] 54 Frames set to lost
+[mono-1] First KF:108; Map init KF:106
+[mono-1] New Map created with 303 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 399
+[mono-1] mnInitialFrameId = 394
+[mono-1] 55 Frames set to lost
+[mono-1] First KF:110; Map init KF:108
+[mono-1] New Map created with 355 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 402
+[mono-1] mnInitialFrameId = 400
+[mono-1] 56 Frames set to lost
+[mono-1] First KF:112; Map init KF:110
+[mono-1] New Map created with 383 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 409
+[mono-1] mnInitialFrameId = 403
+[mono-1] 57 Frames set to lost
+[mono-1] First KF:114; Map init KF:112
+[mono-1] New Map created with 414 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 414
+[mono-1] mnInitialFrameId = 410
+[mono-1] 58 Frames set to lost
+[mono-1] First KF:116; Map init KF:114
+[mono-1] New Map created with 446 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 417
+[mono-1] mnInitialFrameId = 415
+[mono-1] 59 Frames set to lost
+[mono-1] First KF:118; Map init KF:116
+[mono-1] New Map created with 160 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 429
+[mono-1] mnInitialFrameId = 418
+[mono-1] 60 Frames set to lost
+[mono-1] First KF:120; Map init KF:118
+[mono-1] New Map created with 465 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 435
+[mono-1] mnInitialFrameId = 430
+[mono-1] 61 Frames set to lost
+[mono-1] First KF:122; Map init KF:120
+[mono-1] New Map created with 501 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 439
+[mono-1] mnInitialFrameId = 436
+[mono-1] 62 Frames set to lost
+[mono-1] First KF:124; Map init KF:122
+[mono-1] New Map created with 358 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 446
+[mono-1] mnInitialFrameId = 440
+[mono-1] 63 Frames set to lost
+[mono-1] First KF:126; Map init KF:124
+[mono-1] New Map created with 372 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 455
+[mono-1] mnInitialFrameId = 447
+[mono-1] 64 Frames set to lost
+[mono-1] First KF:128; Map init KF:126
+[mono-1] New Map created with 533 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 461
+[mono-1] mnInitialFrameId = 456
+[mono-1] 65 Frames set to lost
+[mono-1] First KF:130; Map init KF:128
+[mono-1] New Map created with 422 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 468
+[mono-1] mnInitialFrameId = 462
+[mono-1] 66 Frames set to lost
+[mono-1] First KF:132; Map init KF:130
+[mono-1] New Map created with 397 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 475
+[mono-1] mnInitialFrameId = 469
+[mono-1] 67 Frames set to lost
+[mono-1] First KF:134; Map init KF:132
+[mono-1] New Map created with 390 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 481
+[mono-1] mnInitialFrameId = 476
+[mono-1] 68 Frames set to lost
+[mono-1] First KF:136; Map init KF:134
+[mono-1] New Map created with 386 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 486
+[mono-1] mnInitialFrameId = 482
+[mono-1] 69 Frames set to lost
+[mono-1] First KF:138; Map init KF:136
+[mono-1] New Map created with 463 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 490
+[mono-1] mnInitialFrameId = 487
+[mono-1] 70 Frames set to lost
+[mono-1] First KF:140; Map init KF:138
+[mono-1] New Map created with 543 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 494
+[mono-1] mnInitialFrameId = 491
+[mono-1] 71 Frames set to lost
+[mono-1] First KF:142; Map init KF:140
+[mono-1] New Map created with 455 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 500
+[mono-1] mnInitialFrameId = 495
+[mono-1] 72 Frames set to lost
+[mono-1] First KF:144; Map init KF:142
+[mono-1] New Map created with 302 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 512
+[mono-1] mnInitialFrameId = 501
+[mono-1] 73 Frames set to lost
+[mono-1] First KF:146; Map init KF:144
+[mono-1] New Map created with 398 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 518
+[mono-1] mnInitialFrameId = 513
+[mono-1] 74 Frames set to lost
+[mono-1] First KF:148; Map init KF:146
+[mono-1] New Map created with 544 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 522
+[mono-1] mnInitialFrameId = 519
+[mono-1] 75 Frames set to lost
+[mono-1] First KF:150; Map init KF:148
+[mono-1] New Map created with 503 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 526
+[mono-1] mnInitialFrameId = 523
+[mono-1] 76 Frames set to lost
+[mono-1] First KF:152; Map init KF:150
+[mono-1] New Map created with 509 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 531
+[mono-1] mnInitialFrameId = 527
+[mono-1] 77 Frames set to lost
+[mono-1] First KF:154; Map init KF:152
+[mono-1] New Map created with 550 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 535
+[mono-1] mnInitialFrameId = 532
+[mono-1] 78 Frames set to lost
+[mono-1] First KF:156; Map init KF:154
+[mono-1] New Map created with 333 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 545
+[mono-1] mnInitialFrameId = 536
+[mono-1] 79 Frames set to lost
+[mono-1] First KF:158; Map init KF:156
+[mono-1] New Map created with 465 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 551
+[mono-1] mnInitialFrameId = 546
+[mono-1] 80 Frames set to lost
+[mono-1] First KF:160; Map init KF:158
+[mono-1] New Map created with 539 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 556
+[mono-1] mnInitialFrameId = 552
+[mono-1] 81 Frames set to lost
+[mono-1] First KF:162; Map init KF:160
+[mono-1] New Map created with 412 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 563
+[mono-1] mnInitialFrameId = 557
+[mono-1] 82 Frames set to lost
+[mono-1] First KF:164; Map init KF:162
+[mono-1] New Map created with 259 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 574
+[mono-1] mnInitialFrameId = 564
+[mono-1] 83 Frames set to lost
+[mono-1] First KF:166; Map init KF:164
+[mono-1] New Map created with 479 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 578
+[mono-1] mnInitialFrameId = 575
+[mono-1] 84 Frames set to lost
+[mono-1] First KF:168; Map init KF:166
+[mono-1] New Map created with 418 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 585
+[mono-1] mnInitialFrameId = 579
+[mono-1] 85 Frames set to lost
+[mono-1] First KF:170; Map init KF:168
+[mono-1] New Map created with 519 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 593
+[mono-1] mnInitialFrameId = 586
+[mono-1] 86 Frames set to lost
+[mono-1] First KF:172; Map init KF:170
+[mono-1] New Map created with 328 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 605
+[mono-1] mnInitialFrameId = 594
+[mono-1] 87 Frames set to lost
+[mono-1] First KF:174; Map init KF:172
+[mono-1] New Map created with 434 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 611
+[mono-1] mnInitialFrameId = 606
+[mono-1] 88 Frames set to lost
+[mono-1] First KF:176; Map init KF:174
+[mono-1] New Map created with 320 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 615
+[mono-1] mnInitialFrameId = 612
+[mono-1] 89 Frames set to lost
+[mono-1] First KF:178; Map init KF:176
+[mono-1] New Map created with 151 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 624
+[mono-1] mnInitialFrameId = 616
+[mono-1] 90 Frames set to lost
+[mono-1] First KF:180; Map init KF:178
+[mono-1] New Map created with 290 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 628
+[mono-1] mnInitialFrameId = 625
+[mono-1] 91 Frames set to lost
+[mono-1] First KF:182; Map init KF:180
+[mono-1] New Map created with 236 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 634
+[mono-1] mnInitialFrameId = 629
+[mono-1] 92 Frames set to lost
+[mono-1] First KF:184; Map init KF:182
+[mono-1] New Map created with 337 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 640
+[mono-1] mnInitialFrameId = 635
+[mono-1] 93 Frames set to lost
+[mono-1] First KF:186; Map init KF:184
+[mono-1] New Map created with 268 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 649
+[mono-1] mnInitialFrameId = 641
+[mono-1] 94 Frames set to lost
+[mono-1] First KF:188; Map init KF:186
+[mono-1] New Map created with 102 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 661
+[mono-1] mnInitialFrameId = 650
+[mono-1] 95 Frames set to lost
+[mono-1] First KF:190; Map init KF:188
+[mono-1] New Map created with 267 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 666
+[mono-1] mnInitialFrameId = 662
+[mono-1] 96 Frames set to lost
+[mono-1] First KF:192; Map init KF:190
+[mono-1] New Map created with 399 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 669
+[mono-1] mnInitialFrameId = 667
+[mono-1] 97 Frames set to lost
+[mono-1] First KF:194; Map init KF:192
+[mono-1] New Map created with 248 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 699
+[mono-1] mnInitialFrameId = 670
+[mono-1] 98 Frames set to lost
+[mono-1] First KF:196; Map init KF:194
+[mono-1] New Map created with 369 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 703
+[mono-1] mnInitialFrameId = 700
+[mono-1] 99 Frames set to lost
+[mono-1] First KF:198; Map init KF:196
+[mono-1] New Map created with 307 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 709
+[mono-1] mnInitialFrameId = 704
+[mono-1] 100 Frames set to lost
+[mono-1] First KF:200; Map init KF:198
+[mono-1] New Map created with 316 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 720
+[mono-1] mnInitialFrameId = 710
+[mono-1] 101 Frames set to lost
+[mono-1] First KF:202; Map init KF:200
+[mono-1] New Map created with 255 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 730
+[mono-1] mnInitialFrameId = 721
+[mono-1] 102 Frames set to lost
+[mono-1] First KF:204; Map init KF:202
+[mono-1] New Map created with 338 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 738
+[mono-1] mnInitialFrameId = 731
+[mono-1] 103 Frames set to lost
+[mono-1] First KF:206; Map init KF:204
+[mono-1] New Map created with 498 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 746
+[mono-1] mnInitialFrameId = 739
+[mono-1] 104 Frames set to lost
+[mono-1] First KF:208; Map init KF:206
+[mono-1] New Map created with 368 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 750
+[mono-1] mnInitialFrameId = 747
+[mono-1] 105 Frames set to lost
+[mono-1] First KF:210; Map init KF:208
+[mono-1] New Map created with 399 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 755
+[mono-1] mnInitialFrameId = 751
+[mono-1] 106 Frames set to lost
+[mono-1] First KF:212; Map init KF:210
+[mono-1] New Map created with 415 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 759
+[mono-1] mnInitialFrameId = 756
+[mono-1] 107 Frames set to lost
+[mono-1] First KF:214; Map init KF:212
+[mono-1] New Map created with 297 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 765
+[mono-1] mnInitialFrameId = 760
+[mono-1] 108 Frames set to lost
+[mono-1] First KF:216; Map init KF:214
+[mono-1] New Map created with 398 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 772
+[mono-1] mnInitialFrameId = 766
+[mono-1] 109 Frames set to lost
+[mono-1] First KF:218; Map init KF:216
+[mono-1] New Map created with 426 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 778
+[mono-1] mnInitialFrameId = 773
+[mono-1] 110 Frames set to lost
+[mono-1] First KF:220; Map init KF:218
+[mono-1] New Map created with 426 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 786
+[mono-1] mnInitialFrameId = 779
+[mono-1] 111 Frames set to lost
+[mono-1] First KF:222; Map init KF:220
+[mono-1] New Map created with 303 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 796
+[mono-1] mnInitialFrameId = 787
+[mono-1] 112 Frames set to lost
+[mono-1] First KF:224; Map init KF:222
+[mono-1] New Map created with 255 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 812
+[mono-1] mnInitialFrameId = 797
+[mono-1] 113 Frames set to lost
+[mono-1] First KF:226; Map init KF:224
+[mono-1] New Map created with 306 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 826
+[mono-1] mnInitialFrameId = 813
+[mono-1] 114 Frames set to lost
+[mono-1] First KF:228; Map init KF:226
+[mono-1] New Map created with 468 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 831
+[mono-1] mnInitialFrameId = 827
+[mono-1] 115 Frames set to lost
+[mono-1] First KF:230; Map init KF:228
+[mono-1] New Map created with 515 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 837
+[mono-1] mnInitialFrameId = 832
+[mono-1] 116 Frames set to lost
+[mono-1] First KF:232; Map init KF:230
+[mono-1] New Map created with 248 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 854
+[mono-1] mnInitialFrameId = 838
+[mono-1] 117 Frames set to lost
+[mono-1] First KF:234; Map init KF:232
+[mono-1] New Map created with 509 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 860
+[mono-1] mnInitialFrameId = 855
+[mono-1] 118 Frames set to lost
+[mono-1] First KF:236; Map init KF:234
+[mono-1] New Map created with 415 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 864
+[mono-1] mnInitialFrameId = 861
+[mono-1] 119 Frames set to lost
+[mono-1] First KF:238; Map init KF:236
+[mono-1] New Map created with 309 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 869
+[mono-1] mnInitialFrameId = 865
+[mono-1] 120 Frames set to lost
+[mono-1] First KF:240; Map init KF:238
+[mono-1] New Map created with 432 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 876
+[mono-1] mnInitialFrameId = 870
+[mono-1] 121 Frames set to lost
+[mono-1] First KF:242; Map init KF:240
+[mono-1] New Map created with 356 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 882
+[mono-1] mnInitialFrameId = 877
+[mono-1] 122 Frames set to lost
+[mono-1] First KF:244; Map init KF:242
+[mono-1] New Map created with 335 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 891
+[mono-1] mnInitialFrameId = 883
+[mono-1] 123 Frames set to lost
+[mono-1] First KF:246; Map init KF:244
+[mono-1] New Map created with 371 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 901
+[mono-1] mnInitialFrameId = 892
+[mono-1] 124 Frames set to lost
+[mono-1] First KF:248; Map init KF:246
+[mono-1] New Map created with 382 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 912
+[mono-1] mnInitialFrameId = 902
+[mono-1] 125 Frames set to lost
+[mono-1] First KF:250; Map init KF:248
+[mono-1] New Map created with 551 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 917
+[mono-1] mnInitialFrameId = 913
+[mono-1] 126 Frames set to lost
+[mono-1] First KF:252; Map init KF:250
+[mono-1] New Map created with 464 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 927
+[mono-1] mnInitialFrameId = 918
+[mono-1] 127 Frames set to lost
+[mono-1] First KF:254; Map init KF:252
+[mono-1] New Map created with 420 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 935
+[mono-1] mnInitialFrameId = 928
+[mono-1] 128 Frames set to lost
+[mono-1] First KF:256; Map init KF:254
+[mono-1] New Map created with 455 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 940
+[mono-1] mnInitialFrameId = 936
+[mono-1] 129 Frames set to lost
+[mono-1] First KF:258; Map init KF:256
+[mono-1] New Map created with 324 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 945
+[mono-1] mnInitialFrameId = 941
+[mono-1] 130 Frames set to lost
+[mono-1] First KF:260; Map init KF:258
+[mono-1] New Map created with 211 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 954
+[mono-1] mnInitialFrameId = 946
+[mono-1] 131 Frames set to lost
+[mono-1] First KF:262; Map init KF:260
+[mono-1] New Map created with 278 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 961
+[mono-1] mnInitialFrameId = 955
+[mono-1] 132 Frames set to lost
+[mono-1] First KF:264; Map init KF:262
+[mono-1] New Map created with 459 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 966
+[mono-1] mnInitialFrameId = 962
+[mono-1] 133 Frames set to lost
+[mono-1] First KF:266; Map init KF:264
+[mono-1] New Map created with 261 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 971
+[mono-1] mnInitialFrameId = 967
+[mono-1] 134 Frames set to lost
+[mono-1] First KF:268; Map init KF:266
+[mono-1] New Map created with 340 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 976
+[mono-1] mnInitialFrameId = 972
+[mono-1] 135 Frames set to lost
+[mono-1] First KF:270; Map init KF:268
+[mono-1] New Map created with 259 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 979
+[mono-1] mnInitialFrameId = 977
+[mono-1] 136 Frames set to lost
+[mono-1] First KF:272; Map init KF:270
+[mono-1] New Map created with 247 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 988
+[mono-1] mnInitialFrameId = 980
+[mono-1] 137 Frames set to lost
+[mono-1] First KF:274; Map init KF:272
+[mono-1] New Map created with 226 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 995
+[mono-1] mnInitialFrameId = 989
+[mono-1] 138 Frames set to lost
+[mono-1] First KF:276; Map init KF:274
+[mono-1] New Map created with 130 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1001
+[mono-1] mnInitialFrameId = 996
+[mono-1] 139 Frames set to lost
+[mono-1] First KF:278; Map init KF:276
+[mono-1] New Map created with 98 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1020
+[mono-1] mnInitialFrameId = 1002
+[mono-1] 140 Frames set to lost
+[mono-1] First KF:280; Map init KF:278
+[mono-1] New Map created with 90 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1028
+[mono-1] mnInitialFrameId = 1021
+[mono-1] 141 Frames set to lost
+[mono-1] First KF:282; Map init KF:280
+[mono-1] New Map created with 167 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1033
+[mono-1] mnInitialFrameId = 1029
+[mono-1] 142 Frames set to lost
+[mono-1] First KF:284; Map init KF:282
+[mono-1] New Map created with 175 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1067
+[mono-1] mnInitialFrameId = 1034
+[mono-1] 143 Frames set to lost
+[mono-1] First KF:286; Map init KF:284
+[mono-1] New Map created with 199 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1071
+[mono-1] mnInitialFrameId = 1068
+[mono-1] 144 Frames set to lost
+[mono-1] First KF:288; Map init KF:286
+[mono-1] New Map created with 245 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1076
+[mono-1] mnInitialFrameId = 1072
+[mono-1] 145 Frames set to lost
+[mono-1] First KF:290; Map init KF:288
+[mono-1] New Map created with 223 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1081
+[mono-1] mnInitialFrameId = 1077
+[mono-1] 146 Frames set to lost
+[mono-1] First KF:292; Map init KF:290
+[mono-1] New Map created with 157 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1088
+[mono-1] mnInitialFrameId = 1082
+[mono-1] 147 Frames set to lost
+[mono-1] First KF:294; Map init KF:292
+[mono-1] New Map created with 234 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1093
+[mono-1] mnInitialFrameId = 1089
+[mono-1] 148 Frames set to lost
+[mono-1] First KF:296; Map init KF:294
+[mono-1] New Map created with 190 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1100
+[mono-1] mnInitialFrameId = 1094
+[mono-1] 149 Frames set to lost
+[mono-1] First KF:298; Map init KF:296
+[mono-1] New Map created with 415 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1105
+[mono-1] mnInitialFrameId = 1101
+[mono-1] 150 Frames set to lost
+[mono-1] First KF:300; Map init KF:298
+[mono-1] New Map created with 248 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1113
+[mono-1] mnInitialFrameId = 1106
+[mono-1] 151 Frames set to lost
+[mono-1] First KF:302; Map init KF:300
+[mono-1] New Map created with 477 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1119
+[mono-1] mnInitialFrameId = 1114
+[mono-1] 152 Frames set to lost
+[mono-1] First KF:304; Map init KF:302
+[mono-1] New Map created with 413 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1125
+[mono-1] mnInitialFrameId = 1120
+[mono-1] 153 Frames set to lost
+[mono-1] First KF:306; Map init KF:304
+[mono-1] New Map created with 281 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1130
+[mono-1] mnInitialFrameId = 1126
+[mono-1] 154 Frames set to lost
+[mono-1] First KF:308; Map init KF:306
+[mono-1] New Map created with 404 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1136
+[mono-1] mnInitialFrameId = 1131
+[mono-1] 155 Frames set to lost
+[mono-1] First KF:310; Map init KF:308
+[mono-1] New Map created with 269 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1143
+[mono-1] mnInitialFrameId = 1137
+[mono-1] 156 Frames set to lost
+[mono-1] First KF:312; Map init KF:310
+[mono-1] New Map created with 136 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1148
+[mono-1] mnInitialFrameId = 1144
+[mono-1] 157 Frames set to lost
+[mono-1] First KF:314; Map init KF:312
+[mono-1] New Map created with 535 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1151
+[mono-1] mnInitialFrameId = 1149
+[mono-1] 158 Frames set to lost
+[mono-1] First KF:316; Map init KF:314
+[mono-1] New Map created with 278 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1157
+[mono-1] mnInitialFrameId = 1152
+[mono-1] 159 Frames set to lost
+[mono-1] First KF:318; Map init KF:316
+[mono-1] New Map created with 565 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1162
+[mono-1] mnInitialFrameId = 1158
+[mono-1] 160 Frames set to lost
+[mono-1] First KF:320; Map init KF:318
+[mono-1] New Map created with 474 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1168
+[mono-1] mnInitialFrameId = 1163
+[mono-1] 161 Frames set to lost
+[mono-1] First KF:322; Map init KF:320
+[mono-1] New Map created with 404 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1173
+[mono-1] mnInitialFrameId = 1169
+[mono-1] 162 Frames set to lost
+[mono-1] First KF:324; Map init KF:322
+[mono-1] New Map created with 317 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1184
+[mono-1] mnInitialFrameId = 1174
+[mono-1] 163 Frames set to lost
+[mono-1] First KF:326; Map init KF:324
+[mono-1] New Map created with 343 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1189
+[mono-1] mnInitialFrameId = 1185
+[mono-1] 164 Frames set to lost
+[mono-1] First KF:328; Map init KF:326
+[mono-1] New Map created with 517 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1197
+[mono-1] mnInitialFrameId = 1190
+[mono-1] 165 Frames set to lost
+[mono-1] First KF:330; Map init KF:328
+[mono-1] New Map created with 229 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1214
+[mono-1] mnInitialFrameId = 1198
+[mono-1] 166 Frames set to lost
+[mono-1] First KF:332; Map init KF:330
+[mono-1] New Map created with 413 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1220
+[mono-1] mnInitialFrameId = 1215
+[mono-1] 167 Frames set to lost
+[mono-1] First KF:334; Map init KF:332
+[mono-1] New Map created with 468 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1224
+[mono-1] mnInitialFrameId = 1221
+[mono-1] 168 Frames set to lost
+[mono-1] First KF:336; Map init KF:334
+[mono-1] New Map created with 442 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1229
+[mono-1] mnInitialFrameId = 1225
+[mono-1] 169 Frames set to lost
+[mono-1] First KF:338; Map init KF:336
+[mono-1] New Map created with 406 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1237
+[mono-1] mnInitialFrameId = 1230
+[mono-1] 170 Frames set to lost
+[mono-1] First KF:340; Map init KF:338
+[mono-1] New Map created with 440 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1241
+[mono-1] mnInitialFrameId = 1238
+[mono-1] 171 Frames set to lost
+[mono-1] First KF:342; Map init KF:340
+[mono-1] New Map created with 320 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1248
+[mono-1] mnInitialFrameId = 1242
+[mono-1] 172 Frames set to lost
+[mono-1] First KF:344; Map init KF:342
+[mono-1] New Map created with 80 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1261
+[mono-1] mnInitialFrameId = 1249
+[mono-1] 173 Frames set to lost
+[mono-1] First KF:346; Map init KF:344
+[mono-1] New Map created with 475 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1265
+[mono-1] mnInitialFrameId = 1262
+[mono-1] 174 Frames set to lost
+[mono-1] First KF:348; Map init KF:346
+[mono-1] New Map created with 313 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1274
+[mono-1] mnInitialFrameId = 1266
+[mono-1] 175 Frames set to lost
+[mono-1] First KF:350; Map init KF:348
+[mono-1] New Map created with 268 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1282
+[mono-1] mnInitialFrameId = 1275
+[mono-1] 176 Frames set to lost
+[mono-1] First KF:352; Map init KF:350
+[mono-1] New Map created with 171 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1287
+[mono-1] mnInitialFrameId = 1283
+[mono-1] 177 Frames set to lost
+[mono-1] First KF:354; Map init KF:352
+[mono-1] New Map created with 392 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1292
+[mono-1] mnInitialFrameId = 1288
+[mono-1] 178 Frames set to lost
+[mono-1] First KF:356; Map init KF:354
+[mono-1] New Map created with 335 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1300
+[mono-1] mnInitialFrameId = 1293
+[mono-1] 179 Frames set to lost
+[mono-1] First KF:358; Map init KF:356
+[mono-1] New Map created with 474 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1304
+[mono-1] mnInitialFrameId = 1301
+[mono-1] 180 Frames set to lost
+[mono-1] First KF:360; Map init KF:358
+[mono-1] New Map created with 113 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1309
+[mono-1] mnInitialFrameId = 1305
+[mono-1] 181 Frames set to lost
+[mono-1] First KF:362; Map init KF:360
+[mono-1] New Map created with 276 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1316
+[mono-1] mnInitialFrameId = 1310
+[mono-1] 182 Frames set to lost
+[mono-1] First KF:364; Map init KF:362
+[mono-1] New Map created with 440 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1321
+[mono-1] mnInitialFrameId = 1317
+[mono-1] 183 Frames set to lost
+[mono-1] First KF:366; Map init KF:364
+[mono-1] New Map created with 473 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1325
+[mono-1] mnInitialFrameId = 1322
+[mono-1] 184 Frames set to lost
+[mono-1] First KF:368; Map init KF:366
+[mono-1] New Map created with 143 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1330
+[mono-1] mnInitialFrameId = 1326
+[mono-1] 185 Frames set to lost
+[mono-1] First KF:370; Map init KF:368
+[mono-1] New Map created with 485 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1334
+[mono-1] mnInitialFrameId = 1331
+[mono-1] 186 Frames set to lost
+[mono-1] First KF:372; Map init KF:370
+[mono-1] New Map created with 409 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1338
+[mono-1] mnInitialFrameId = 1335
+[mono-1] 187 Frames set to lost
+[mono-1] First KF:374; Map init KF:372
+[mono-1] New Map created with 478 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1342
+[mono-1] mnInitialFrameId = 1339
+[mono-1] 188 Frames set to lost
+[mono-1] First KF:376; Map init KF:374
+[mono-1] New Map created with 329 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1353
+[mono-1] mnInitialFrameId = 1343
+[mono-1] 189 Frames set to lost
+[mono-1] First KF:378; Map init KF:376
+[mono-1] New Map created with 503 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1357
+[mono-1] mnInitialFrameId = 1354
+[mono-1] 190 Frames set to lost
+[mono-1] First KF:380; Map init KF:378
+[mono-1] New Map created with 191 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1363
+[mono-1] mnInitialFrameId = 1358
+[mono-1] 191 Frames set to lost
+[mono-1] First KF:382; Map init KF:380
+[mono-1] New Map created with 481 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1367
+[mono-1] mnInitialFrameId = 1364
+[mono-1] 192 Frames set to lost
+[mono-1] First KF:384; Map init KF:382
+[mono-1] New Map created with 335 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1376
+[mono-1] mnInitialFrameId = 1368
+[mono-1] 193 Frames set to lost
+[mono-1] First KF:386; Map init KF:384
+[mono-1] New Map created with 319 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1380
+[mono-1] mnInitialFrameId = 1377
+[mono-1] 194 Frames set to lost
+[mono-1] First KF:388; Map init KF:386
+[mono-1] New Map created with 300 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1386
+[mono-1] mnInitialFrameId = 1381
+[mono-1] 195 Frames set to lost
+[mono-1] First KF:390; Map init KF:388
+[mono-1] New Map created with 207 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1403
+[mono-1] mnInitialFrameId = 1387
+[mono-1] 196 Frames set to lost
+[mono-1] First KF:392; Map init KF:390
+[mono-1] New Map created with 369 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1410
+[mono-1] mnInitialFrameId = 1404
+[mono-1] 197 Frames set to lost
+[mono-1] First KF:394; Map init KF:392
+[mono-1] New Map created with 207 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1426
+[mono-1] mnInitialFrameId = 1411
+[mono-1] 198 Frames set to lost
+[mono-1] First KF:396; Map init KF:394
+[mono-1] New Map created with 252 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1438
+[mono-1] mnInitialFrameId = 1427
+[mono-1] 199 Frames set to lost
+[mono-1] First KF:398; Map init KF:396
+[mono-1] New Map created with 373 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1449
+[mono-1] mnInitialFrameId = 1439
+[mono-1] 200 Frames set to lost
+[mono-1] First KF:400; Map init KF:398
+[mono-1] New Map created with 467 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1454
+[mono-1] mnInitialFrameId = 1450
+[mono-1] 201 Frames set to lost
+[mono-1] First KF:402; Map init KF:400
+[mono-1] New Map created with 380 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1462
+[mono-1] mnInitialFrameId = 1455
+[mono-1] 202 Frames set to lost
+[mono-1] First KF:404; Map init KF:402
+[mono-1] New Map created with 385 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1468
+[mono-1] mnInitialFrameId = 1463
+[mono-1] 203 Frames set to lost
+[mono-1] First KF:406; Map init KF:404
+[mono-1] New Map created with 343 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1479
+[mono-1] mnInitialFrameId = 1469
+[mono-1] 204 Frames set to lost
+[mono-1] First KF:408; Map init KF:406
+[mono-1] New Map created with 185 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1487
+[mono-1] mnInitialFrameId = 1480
+[mono-1] 205 Frames set to lost
+[mono-1] First KF:410; Map init KF:408
+[mono-1] New Map created with 485 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1491
+[mono-1] mnInitialFrameId = 1488
+[mono-1] 206 Frames set to lost
+[mono-1] First KF:412; Map init KF:410
+[mono-1] New Map created with 258 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1502
+[mono-1] mnInitialFrameId = 1492
+[mono-1] 207 Frames set to lost
+[mono-1] First KF:414; Map init KF:412
+[mono-1] New Map created with 423 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1510
+[mono-1] mnInitialFrameId = 1503
+[mono-1] 208 Frames set to lost
+[mono-1] First KF:416; Map init KF:414
+[mono-1] New Map created with 468 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1516
+[mono-1] mnInitialFrameId = 1511
+[mono-1] 209 Frames set to lost
+[mono-1] First KF:418; Map init KF:416
+[mono-1] New Map created with 384 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1525
+[mono-1] mnInitialFrameId = 1517
+[mono-1] 210 Frames set to lost
+[mono-1] First KF:420; Map init KF:418
+[mono-1] New Map created with 415 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1533
+[mono-1] mnInitialFrameId = 1526
+[mono-1] 211 Frames set to lost
+[mono-1] First KF:422; Map init KF:420
+[mono-1] New Map created with 267 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1541
+[mono-1] mnInitialFrameId = 1534
+[mono-1] 212 Frames set to lost
+[mono-1] First KF:424; Map init KF:422
+[mono-1] New Map created with 436 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1547
+[mono-1] mnInitialFrameId = 1542
+[mono-1] 213 Frames set to lost
+[mono-1] First KF:426; Map init KF:424
+[mono-1] New Map created with 445 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1555
+[mono-1] mnInitialFrameId = 1548
+[mono-1] 214 Frames set to lost
+[mono-1] First KF:428; Map init KF:426
+[mono-1] New Map created with 438 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1561
+[mono-1] mnInitialFrameId = 1556
+[mono-1] 215 Frames set to lost
+[mono-1] First KF:430; Map init KF:428
+[mono-1] New Map created with 454 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1568
+[mono-1] mnInitialFrameId = 1562
+[mono-1] 216 Frames set to lost
+[mono-1] First KF:432; Map init KF:430
+[mono-1] New Map created with 479 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1575
+[mono-1] mnInitialFrameId = 1569
+[mono-1] 217 Frames set to lost
+[mono-1] First KF:434; Map init KF:432
+[mono-1] New Map created with 254 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1585
+[mono-1] mnInitialFrameId = 1576
+[mono-1] 218 Frames set to lost
+[mono-1] First KF:436; Map init KF:434
+[mono-1] New Map created with 443 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1593
+[mono-1] mnInitialFrameId = 1586
+[mono-1] 219 Frames set to lost
+[mono-1] First KF:438; Map init KF:436
+[mono-1] New Map created with 391 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1599
+[mono-1] mnInitialFrameId = 1594
+[mono-1] 220 Frames set to lost
+[mono-1] First KF:440; Map init KF:438
+[mono-1] New Map created with 455 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1604
+[mono-1] mnInitialFrameId = 1600
+[mono-1] 221 Frames set to lost
+[mono-1] First KF:442; Map init KF:440
+[mono-1] New Map created with 492 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1609
+[mono-1] mnInitialFrameId = 1605
+[mono-1] 222 Frames set to lost
+[mono-1] First KF:444; Map init KF:442
+[mono-1] New Map created with 496 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1617
+[mono-1] mnInitialFrameId = 1610
+[mono-1] 223 Frames set to lost
+[mono-1] First KF:446; Map init KF:444
+[mono-1] New Map created with 409 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1623
+[mono-1] mnInitialFrameId = 1618
+[mono-1] 224 Frames set to lost
+[mono-1] First KF:448; Map init KF:446
+[mono-1] New Map created with 386 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1633
+[mono-1] mnInitialFrameId = 1624
+[mono-1] 225 Frames set to lost
+[mono-1] First KF:450; Map init KF:448
+[mono-1] New Map created with 551 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1637
+[mono-1] mnInitialFrameId = 1634
+[mono-1] 226 Frames set to lost
+[mono-1] First KF:452; Map init KF:450
+[mono-1] New Map created with 466 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1645
+[mono-1] mnInitialFrameId = 1638
+[mono-1] 227 Frames set to lost
+[mono-1] First KF:454; Map init KF:452
+[mono-1] New Map created with 507 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1652
+[mono-1] mnInitialFrameId = 1646
+[mono-1] 228 Frames set to lost
+[mono-1] First KF:456; Map init KF:454
+[mono-1] New Map created with 456 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1659
+[mono-1] mnInitialFrameId = 1653
+[mono-1] 229 Frames set to lost
+[mono-1] First KF:458; Map init KF:456
+[mono-1] New Map created with 403 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1668
+[mono-1] mnInitialFrameId = 1660
+[mono-1] 230 Frames set to lost
+[mono-1] First KF:460; Map init KF:458
+[mono-1] New Map created with 363 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1678
+[mono-1] mnInitialFrameId = 1669
+[mono-1] 231 Frames set to lost
+[mono-1] First KF:462; Map init KF:460
+[mono-1] New Map created with 420 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1687
+[mono-1] mnInitialFrameId = 1679
+[mono-1] 232 Frames set to lost
+[mono-1] First KF:464; Map init KF:462
+[mono-1] New Map created with 516 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1693
+[mono-1] mnInitialFrameId = 1688
+[mono-1] 233 Frames set to lost
+[mono-1] First KF:466; Map init KF:464
+[mono-1] New Map created with 414 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1702
+[mono-1] mnInitialFrameId = 1694
+[mono-1] 234 Frames set to lost
+[mono-1] First KF:468; Map init KF:466
+[mono-1] New Map created with 597 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1706
+[mono-1] mnInitialFrameId = 1703
+[mono-1] 235 Frames set to lost
+[mono-1] First KF:470; Map init KF:468
+[mono-1] New Map created with 418 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1717
+[mono-1] mnInitialFrameId = 1707
+[mono-1] 236 Frames set to lost
+[mono-1] First KF:472; Map init KF:470
+[mono-1] New Map created with 480 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1725
+[mono-1] mnInitialFrameId = 1718
+[mono-1] 237 Frames set to lost
+[mono-1] First KF:474; Map init KF:472
+[mono-1] New Map created with 361 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1734
+[mono-1] mnInitialFrameId = 1726
+[mono-1] 238 Frames set to lost
+[mono-1] First KF:476; Map init KF:474
+[mono-1] New Map created with 641 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1738
+[mono-1] mnInitialFrameId = 1735
+[mono-1] 239 Frames set to lost
+[mono-1] First KF:478; Map init KF:476
+[mono-1] New Map created with 605 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1744
+[mono-1] mnInitialFrameId = 1739
+[mono-1] 240 Frames set to lost
+[mono-1] First KF:480; Map init KF:478
+[mono-1] New Map created with 536 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1750
+[mono-1] mnInitialFrameId = 1745
+[mono-1] 241 Frames set to lost
+[mono-1] First KF:482; Map init KF:480
+[mono-1] New Map created with 580 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1757
+[mono-1] mnInitialFrameId = 1751
+[mono-1] 242 Frames set to lost
+[mono-1] First KF:484; Map init KF:482
+[mono-1] New Map created with 529 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1764
+[mono-1] mnInitialFrameId = 1758
+[mono-1] 243 Frames set to lost
+[mono-1] First KF:486; Map init KF:484
+[mono-1] New Map created with 532 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1773
+[mono-1] mnInitialFrameId = 1765
+[mono-1] 244 Frames set to lost
+[mono-1] First KF:488; Map init KF:486
+[mono-1] New Map created with 322 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1782
+[mono-1] mnInitialFrameId = 1774
+[mono-1] 245 Frames set to lost
+[mono-1] First KF:490; Map init KF:488
+[mono-1] New Map created with 160 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1841
+[mono-1] mnInitialFrameId = 1783
+[mono-1] 246 Frames set to lost
+[mono-1] First KF:492; Map init KF:490
+[mono-1] New Map created with 327 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1848
+[mono-1] mnInitialFrameId = 1842
+[mono-1] 247 Frames set to lost
+[mono-1] First KF:494; Map init KF:492
+[mono-1] New Map created with 377 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1855
+[mono-1] mnInitialFrameId = 1849
+[mono-1] 248 Frames set to lost
+[mono-1] First KF:496; Map init KF:494
+[mono-1] New Map created with 417 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1860
+[mono-1] mnInitialFrameId = 1856
+[mono-1] 249 Frames set to lost
+[mono-1] First KF:498; Map init KF:496
+[mono-1] New Map created with 265 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1869
+[mono-1] mnInitialFrameId = 1861
+[mono-1] 250 Frames set to lost
+[mono-1] First KF:500; Map init KF:498
+[mono-1] New Map created with 307 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1875
+[mono-1] mnInitialFrameId = 1870
+[mono-1] 251 Frames set to lost
+[mono-1] First KF:502; Map init KF:500
+[mono-1] New Map created with 154 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1890
+[mono-1] mnInitialFrameId = 1876
+[mono-1] 252 Frames set to lost
+[mono-1] First KF:504; Map init KF:502
+[mono-1] New Map created with 209 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1899
+[mono-1] mnInitialFrameId = 1891
+[mono-1] 253 Frames set to lost
+[mono-1] First KF:506; Map init KF:504
+[mono-1] New Map created with 215 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1913
+[mono-1] mnInitialFrameId = 1900
+[mono-1] 254 Frames set to lost
+[mono-1] First KF:508; Map init KF:506
+[mono-1] New Map created with 273 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1919
+[mono-1] mnInitialFrameId = 1914
+[mono-1] 255 Frames set to lost
+[mono-1] First KF:510; Map init KF:508
+[mono-1] New Map created with 195 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1926
+[mono-1] mnInitialFrameId = 1920
+[mono-1] 256 Frames set to lost
+[mono-1] First KF:512; Map init KF:510
+[mono-1] New Map created with 173 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1929
+[mono-1] mnInitialFrameId = 1927
+[mono-1] 257 Frames set to lost
+[mono-1] First KF:514; Map init KF:512
+[mono-1] New Map created with 225 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1938
+[mono-1] mnInitialFrameId = 1930
+[mono-1] 258 Frames set to lost
+[mono-1] First KF:516; Map init KF:514
+[mono-1] New Map created with 238 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1941
+[mono-1] mnInitialFrameId = 1939
+[mono-1] 259 Frames set to lost
+[mono-1] First KF:518; Map init KF:516
+[mono-1] New Map created with 312 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1945
+[mono-1] mnInitialFrameId = 1942
+[mono-1] 260 Frames set to lost
+[mono-1] First KF:520; Map init KF:518
+[mono-1] New Map created with 332 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1950
+[mono-1] mnInitialFrameId = 1946
+[mono-1] 261 Frames set to lost
+[mono-1] First KF:522; Map init KF:520
+[mono-1] New Map created with 295 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1954
+[mono-1] mnInitialFrameId = 1951
+[mono-1] 262 Frames set to lost
+[mono-1] First KF:524; Map init KF:522
+[mono-1] New Map created with 421 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1959
+[mono-1] mnInitialFrameId = 1955
+[mono-1] 263 Frames set to lost
+[mono-1] First KF:526; Map init KF:524
+[mono-1] New Map created with 564 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1963
+[mono-1] mnInitialFrameId = 1960
+[mono-1] 264 Frames set to lost
+[mono-1] First KF:528; Map init KF:526
+[mono-1] New Map created with 392 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 1968
+[mono-1] mnInitialFrameId = 1964
+[mono-1] 265 Frames set to lost
+[mono-1] First KF:530; Map init KF:528
+[mono-1] New Map created with 255 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2027
+[mono-1] mnInitialFrameId = 1969
+[mono-1] 266 Frames set to lost
+[mono-1] First KF:532; Map init KF:530
+[mono-1] New Map created with 453 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2031
+[mono-1] mnInitialFrameId = 2028
+[mono-1] 267 Frames set to lost
+[mono-1] First KF:534; Map init KF:532
+[mono-1] New Map created with 539 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2036
+[mono-1] mnInitialFrameId = 2032
+[mono-1] 268 Frames set to lost
+[mono-1] First KF:536; Map init KF:534
+[mono-1] New Map created with 487 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2043
+[mono-1] mnInitialFrameId = 2037
+[mono-1] 269 Frames set to lost
+[mono-1] First KF:538; Map init KF:536
+[mono-1] New Map created with 497 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2046
+[mono-1] mnInitialFrameId = 2044
+[mono-1] 270 Frames set to lost
+[mono-1] First KF:540; Map init KF:538
+[mono-1] New Map created with 367 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2051
+[mono-1] mnInitialFrameId = 2047
+[mono-1] 271 Frames set to lost
+[mono-1] First KF:542; Map init KF:540
+[mono-1] New Map created with 439 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2056
+[mono-1] mnInitialFrameId = 2052
+[mono-1] 272 Frames set to lost
+[mono-1] First KF:544; Map init KF:542
+[mono-1] New Map created with 431 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2061
+[mono-1] mnInitialFrameId = 2057
+[mono-1] 273 Frames set to lost
+[mono-1] First KF:546; Map init KF:544
+[mono-1] New Map created with 421 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2064
+[mono-1] mnInitialFrameId = 2062
+[mono-1] 274 Frames set to lost
+[mono-1] First KF:548; Map init KF:546
+[mono-1] New Map created with 374 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2069
+[mono-1] mnInitialFrameId = 2065
+[mono-1] 275 Frames set to lost
+[mono-1] First KF:550; Map init KF:548
+[mono-1] New Map created with 363 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2074
+[mono-1] mnInitialFrameId = 2070
+[mono-1] 276 Frames set to lost
+[mono-1] First KF:552; Map init KF:550
+[mono-1] New Map created with 268 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2080
+[mono-1] mnInitialFrameId = 2075
+[mono-1] 277 Frames set to lost
+[mono-1] First KF:554; Map init KF:552
+[mono-1] New Map created with 305 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2087
+[mono-1] mnInitialFrameId = 2081
+[mono-1] 278 Frames set to lost
+[mono-1] First KF:556; Map init KF:554
+[mono-1] New Map created with 244 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2095
+[mono-1] mnInitialFrameId = 2088
+[mono-1] 279 Frames set to lost
+[mono-1] First KF:558; Map init KF:556
+[mono-1] New Map created with 146 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2106
+[mono-1] mnInitialFrameId = 2096
+[mono-1] 280 Frames set to lost
+[mono-1] First KF:560; Map init KF:558
+[mono-1] New Map created with 132 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2115
+[mono-1] mnInitialFrameId = 2107
+[mono-1] 281 Frames set to lost
+[mono-1] First KF:562; Map init KF:560
+[mono-1] New Map created with 151 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2129
+[mono-1] mnInitialFrameId = 2116
+[mono-1] 282 Frames set to lost
+[mono-1] First KF:564; Map init KF:562
+[mono-1] New Map created with 199 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2138
+[mono-1] mnInitialFrameId = 2130
+[mono-1] 283 Frames set to lost
+[mono-1] First KF:566; Map init KF:564
+[mono-1] New Map created with 120 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2151
+[mono-1] mnInitialFrameId = 2139
+[mono-1] 284 Frames set to lost
+[mono-1] First KF:568; Map init KF:566
+[mono-1] New Map created with 550 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2154
+[mono-1] mnInitialFrameId = 2152
+[mono-1] 285 Frames set to lost
+[mono-1] First KF:570; Map init KF:568
+[mono-1] New Map created with 323 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2160
+[mono-1] mnInitialFrameId = 2155
+[mono-1] 286 Frames set to lost
+[mono-1] First KF:572; Map init KF:570
+[mono-1] New Map created with 149 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2168
+[mono-1] mnInitialFrameId = 2161
+[mono-1] 287 Frames set to lost
+[mono-1] First KF:574; Map init KF:572
+[mono-1] New Map created with 366 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2175
+[mono-1] mnInitialFrameId = 2169
+[mono-1] 288 Frames set to lost
+[mono-1] First KF:576; Map init KF:574
+[mono-1] New Map created with 483 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2182
+[mono-1] mnInitialFrameId = 2176
+[mono-1] 289 Frames set to lost
+[mono-1] First KF:578; Map init KF:576
+[mono-1] New Map created with 336 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2189
+[mono-1] mnInitialFrameId = 2183
+[mono-1] 290 Frames set to lost
+[mono-1] First KF:580; Map init KF:578
+[mono-1] New Map created with 448 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2202
+[mono-1] mnInitialFrameId = 2190
+[mono-1] 291 Frames set to lost
+[mono-1] First KF:582; Map init KF:580
+[mono-1] New Map created with 299 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2212
+[mono-1] mnInitialFrameId = 2203
+[mono-1] 292 Frames set to lost
+[mono-1] First KF:584; Map init KF:582
+[mono-1] New Map created with 346 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2218
+[mono-1] mnInitialFrameId = 2213
+[mono-1] 293 Frames set to lost
+[mono-1] First KF:586; Map init KF:584
+[mono-1] New Map created with 391 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2226
+[mono-1] mnInitialFrameId = 2219
+[mono-1] 294 Frames set to lost
+[mono-1] First KF:588; Map init KF:586
+[mono-1] New Map created with 371 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2236
+[mono-1] mnInitialFrameId = 2227
+[mono-1] 295 Frames set to lost
+[mono-1] First KF:590; Map init KF:588
+[mono-1] New Map created with 590 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2242
+[mono-1] mnInitialFrameId = 2237
+[mono-1] 296 Frames set to lost
+[mono-1] First KF:592; Map init KF:590
+[mono-1] New Map created with 364 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2249
+[mono-1] mnInitialFrameId = 2243
+[mono-1] 297 Frames set to lost
+[mono-1] First KF:594; Map init KF:592
+[mono-1] New Map created with 470 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2253
+[mono-1] mnInitialFrameId = 2250
+[mono-1] 298 Frames set to lost
+[mono-1] First KF:596; Map init KF:594
+[mono-1] New Map created with 382 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2260
+[mono-1] mnInitialFrameId = 2254
+[mono-1] 299 Frames set to lost
+[mono-1] First KF:598; Map init KF:596
+[mono-1] New Map created with 506 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2266
+[mono-1] mnInitialFrameId = 2261
+[mono-1] 300 Frames set to lost
+[mono-1] First KF:600; Map init KF:598
+[mono-1] New Map created with 515 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2272
+[mono-1] mnInitialFrameId = 2267
+[mono-1] 301 Frames set to lost
+[mono-1] First KF:602; Map init KF:600
+[mono-1] New Map created with 433 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2277
+[mono-1] mnInitialFrameId = 2273
+[mono-1] 302 Frames set to lost
+[mono-1] First KF:604; Map init KF:602
+[mono-1] New Map created with 439 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2282
+[mono-1] mnInitialFrameId = 2278
+[mono-1] 303 Frames set to lost
+[mono-1] First KF:606; Map init KF:604
+[mono-1] New Map created with 491 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2289
+[mono-1] mnInitialFrameId = 2283
+[mono-1] 304 Frames set to lost
+[mono-1] First KF:608; Map init KF:606
+[mono-1] New Map created with 311 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2295
+[mono-1] mnInitialFrameId = 2290
+[mono-1] 305 Frames set to lost
+[mono-1] First KF:610; Map init KF:608
+[mono-1] New Map created with 215 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2302
+[mono-1] mnInitialFrameId = 2296
+[mono-1] 306 Frames set to lost
+[mono-1] First KF:612; Map init KF:610
+[mono-1] New Map created with 458 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2312
+[mono-1] mnInitialFrameId = 2303
+[mono-1] 307 Frames set to lost
+[mono-1] First KF:614; Map init KF:612
+[mono-1] New Map created with 291 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2324
+[mono-1] mnInitialFrameId = 2313
+[mono-1] 308 Frames set to lost
+[mono-1] First KF:616; Map init KF:614
+[mono-1] New Map created with 284 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2362
+[mono-1] mnInitialFrameId = 2325
+[mono-1] 309 Frames set to lost
+[mono-1] First KF:618; Map init KF:616
+[mono-1] New Map created with 456 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2380
+[mono-1] mnInitialFrameId = 2363
+[mono-1] 310 Frames set to lost
+[mono-1] First KF:620; Map init KF:618
+[mono-1] New Map created with 327 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2391
+[mono-1] mnInitialFrameId = 2381
+[mono-1] 311 Frames set to lost
+[mono-1] First KF:622; Map init KF:620
+[mono-1] New Map created with 509 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2401
+[mono-1] mnInitialFrameId = 2392
+[mono-1] 312 Frames set to lost
+[mono-1] First KF:624; Map init KF:622
+[mono-1] New Map created with 237 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2421
+[mono-1] mnInitialFrameId = 2402
+[mono-1] 313 Frames set to lost
+[mono-1] First KF:626; Map init KF:624
+[mono-1] New Map created with 445 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2434
+[mono-1] mnInitialFrameId = 2422
+[mono-1] 314 Frames set to lost
+[mono-1] First KF:628; Map init KF:626
+[mono-1] New Map created with 482 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2442
+[mono-1] mnInitialFrameId = 2435
+[mono-1] 315 Frames set to lost
+[mono-1] First KF:630; Map init KF:628
+[mono-1] New Map created with 498 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2447
+[mono-1] mnInitialFrameId = 2443
+[mono-1] 316 Frames set to lost
+[mono-1] First KF:632; Map init KF:630
+[mono-1] New Map created with 413 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2457
+[mono-1] mnInitialFrameId = 2448
+[mono-1] 317 Frames set to lost
+[mono-1] First KF:634; Map init KF:632
+[mono-1] New Map created with 439 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2465
+[mono-1] mnInitialFrameId = 2458
+[mono-1] 318 Frames set to lost
+[mono-1] First KF:636; Map init KF:634
+[mono-1] New Map created with 520 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2471
+[mono-1] mnInitialFrameId = 2466
+[mono-1] 319 Frames set to lost
+[mono-1] First KF:638; Map init KF:636
+[mono-1] New Map created with 460 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2479
+[mono-1] mnInitialFrameId = 2472
+[mono-1] 320 Frames set to lost
+[mono-1] First KF:640; Map init KF:638
+[mono-1] New Map created with 520 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2484
+[mono-1] mnInitialFrameId = 2480
+[mono-1] 321 Frames set to lost
+[mono-1] First KF:642; Map init KF:640
+[mono-1] New Map created with 512 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2490
+[mono-1] mnInitialFrameId = 2485
+[mono-1] 322 Frames set to lost
+[mono-1] First KF:644; Map init KF:642
+[mono-1] New Map created with 406 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2498
+[mono-1] mnInitialFrameId = 2491
+[mono-1] 323 Frames set to lost
+[mono-1] First KF:646; Map init KF:644
+[mono-1] New Map created with 505 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2504
+[mono-1] mnInitialFrameId = 2499
+[mono-1] 324 Frames set to lost
+[mono-1] First KF:648; Map init KF:646
+[mono-1] New Map created with 452 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2510
+[mono-1] mnInitialFrameId = 2505
+[mono-1] 325 Frames set to lost
+[mono-1] First KF:650; Map init KF:648
+[mono-1] New Map created with 253 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2542
+[mono-1] mnInitialFrameId = 2511
+[mono-1] 326 Frames set to lost
+[mono-1] First KF:652; Map init KF:650
+[mono-1] New Map created with 496 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2548
+[mono-1] mnInitialFrameId = 2543
+[mono-1] 327 Frames set to lost
+[mono-1] First KF:654; Map init KF:652
+[mono-1] New Map created with 602 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2553
+[mono-1] mnInitialFrameId = 2549
+[mono-1] 328 Frames set to lost
+[mono-1] First KF:656; Map init KF:654
+[mono-1] New Map created with 461 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2563
+[mono-1] mnInitialFrameId = 2554
+[mono-1] 329 Frames set to lost
+[mono-1] First KF:658; Map init KF:656
+[mono-1] New Map created with 486 points
+[mono-1] TRACK_REF_KF: Less than 15 matches!!
+[mono-1] Fail to track local map!
+[mono-1] SYSTEM-> Reseting active map in monocular case
+[mono-1] LM: Active map reset recieved
+[mono-1] LM: Active map reset, waiting...
+[mono-1] LM: Reseting current map in Local Mapping...
+[mono-1] LM: End reseting Local Mapping...
+[mono-1] LM: Reset free the mutex
+[mono-1] LM: Active map reset, Done!!!
+[mono-1] mnFirstFrameId = 2574
+[mono-1] mnInitialFrameId = 2564
+[mono-1] 330 Frames set to lost
+[tum_publisher.py-2] [INFO] [1787870457.653671910] [tum_publisher]: Finished publishing dataset
+[harness] playback finished=1 after 185s
+[harness] drained (cpu 1%)
+[mono-1] [INFO] [1787870485.350033952] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[mono-1] Shutdown
+[mono-1] 
+[mono-1] Saving keyframe trajectory to /home/eashan/ros2_ws/KFT/KeyFrameTrajectory_2026.08.27_18.41.txt ...
+[mono-1] 
+[mono-1] Saving Map PLY to /home/eashan/ros2_ws/MPC/MapPointCloud_2026.08.27_18.41.ply ...
+[mono-1] Warning: Map is empty, nothing to save.
+[mono-1] 
+[mono-1] Saving Map PCD to /home/eashan/ros2_ws/MPC/MapPointCloud_2026.08.27_18.41.pcd ...
+[mono-1] Warning: Map is empty, nothing to save.
+[INFO] [mono-1]: process has finished cleanly [pid 1510874]
+[INFO] [launch.user]: ORB_SLAM3 Node finished. Trajectory saved in ~/ros2_ws/KFT/KeyFrameTrajectory.txt and Map saved in ~/ros2_ws/MPC/MapPointCloud.ply
+[tum_publisher.py-2] Traceback (most recent call last):
+[tum_publisher.py-2]   File "/home/eashan/ros2_ws/install/orbslam3/lib/orbslam3/tum_publisher.py", line 293, in <module>
+[tum_publisher.py-2]     main()
+[tum_publisher.py-2]   File "/home/eashan/ros2_ws/install/orbslam3/lib/orbslam3/tum_publisher.py", line 288, in main
+[tum_publisher.py-2]     rclpy.spin(node)
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[tum_publisher.py-2]     executor.spin_once()
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[tum_publisher.py-2]     self._spin_once_impl(timeout_sec)
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[tum_publisher.py-2]     handler, entity, node = self.wait_for_ready_callbacks(
+[tum_publisher.py-2]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[tum_publisher.py-2]     return next(self._cb_iter)
+[tum_publisher.py-2]            ^^^^^^^^^^^^^^^^^^^
+[tum_publisher.py-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+[tum_publisher.py-2]     raise ExternalShutdownException()
+[tum_publisher.py-2] rclpy.executors.ExternalShutdownException
+[harness] saved /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results/trajectories/fr3_long_office_mono_run4.txt (0 keyframes)
+[harness] WARN: zero keyframes - tracking never initialized

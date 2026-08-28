@@ -1,0 +1,3 @@
+--------------------------------------------------------------------------------
+Loaded 8710 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_long_office_household/groundtruth.txt
+[ERROR] TUM trajectory files must have 8 entries per row and no trailing delimiter at the end of the rows (space)

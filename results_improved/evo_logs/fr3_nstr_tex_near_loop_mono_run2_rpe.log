@@ -1,0 +1,37 @@
+--------------------------------------------------------------------------------
+Loaded 5649 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop/groundtruth.txt
+Loaded 120 stamps and poses from: /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr3_nstr_tex_near_loop_mono_run2.txt
+--------------------------------------------------------------------------------
+Synchronizing trajectories...
+Found 119 of max. 120 possible matching timestamps between...
+	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd/rgbd_dataset_freiburg3_nostructure_texture_near_withloop/groundtruth.txt
+and:	/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/trajectories/fr3_nstr_tex_near_loop_mono_run2.txt
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method... (with scale correction)
+Rotation of alignment:
+[[-0.49081944 -0.7631946   0.42027405]
+ [-0.87113128  0.42154274 -0.25185715]
+ [ 0.01505254 -0.48973025 -0.87174406]]
+Translation of alignment:
+[-3.84061012  1.43426893  1.06106309]
+Scale correction: 1.0899180069491374
+--------------------------------------------------------------------------------
+Found 11 pairs with delta 1.0 (m) among 119 poses using consecutive pairs.
+Compared 11 relative pose pairs, delta = 1.0 (m) with consecutive pairs.
+Calculating RPE for translation part pose relation...
+--------------------------------------------------------------------------------
+RPE w.r.t. translation part (m)
+for delta = 1.0 (m) using consecutive pairs
+(with Sim(3) Umeyama alignment)
+
+       max	0.029934
+      mean	0.015536
+    median	0.014271
+       min	0.006217
+      rmse	0.016752
+       sse	0.003087
+       std	0.006266
+
+--------------------------------------------------------------------------------
+Saving results to /home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/results_improved/evo_zips/fr3_nstr_tex_near_loop_mono_run2_rpe.zip...
