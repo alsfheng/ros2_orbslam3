@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+# --- numpy/cv2 ABI guard -------------------------------------------------
+# Ubuntu's python3-opencv and ROS 2's cv_bridge are compiled against apt's
+# numpy 1.x. A pip "--user" numpy 2.x in ~/.local shadows that and makes
+# `import cv2` die with "numpy.core.multiarray failed to import".
+# This node needs nothing from user-site (rclpy, cv_bridge, cv2 and numpy all
+# ship system-wide), so drop user-site from sys.path *before* importing them.
+# Applied here rather than in the launch file so every entry point behaves the
+# same: ros2 launch, `ros2 run orbslam3 tum_publisher.py`, and direct exec.
+import sys as _sys
+if not _sys.flags.no_user_site:
+    import site as _site
+    try:
+        _usp = _site.getusersitepackages()
+        _paths = [_usp] if isinstance(_usp, str) else list(_usp)
+    except Exception:
+        _paths = []
+    for _p in _paths:
+        while _p in _sys.path:
+            _sys.path.remove(_p)
+# -------------------------------------------------------------------------
+
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
@@ -61,10 +82,15 @@ class TUMPublisher(Node):
 
         # Initialize Publishers — use RELIABLE QoS to match subscriber and
         # prevent silent frame drops in the middleware.
+        # RELIABLE only guarantees delivery of samples still held in the writer's
+        # history. With KEEP_LAST depth=2 the writer evicts unacknowledged samples
+        # as soon as a third is published, silently dropping exactly the frames
+        # this QoS is meant to protect. Keep enough depth to cover subscriber
+        # scheduling jitter.
         qos = QoSProfile(
             reliability=ReliabilityPolicy.RELIABLE,
             history=HistoryPolicy.KEEP_LAST,
-            depth=2
+            depth=100
         )
         if self.mode == 'rgbd':
             # RGB-D Mode: Publish synchronised RGB and Depth
