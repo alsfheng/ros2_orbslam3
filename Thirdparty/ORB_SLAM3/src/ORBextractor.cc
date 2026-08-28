@@ -1125,14 +1125,19 @@ namespace ORB_SLAM3
         //_keypoints.reserve(nkeypoints);
         _keypoints = vector<cv::KeyPoint>(nkeypoints);
 
-        // Pre-calculate offsets for parallel writing
-        vector<int> vOffsets(nlevels);
-        int currentOffset = 0;
-        for (int level = 0; level < nlevels; ++level)
-        {
-            vOffsets[level] = currentOffset;
-            currentOffset += (int)allKeypoints[level].size();
-        }
+        // Each level computes its descriptors into its OWN buffer.
+        //
+        // The previous version handed computeDescriptors() a rowRange VIEW into
+        // `descriptors` and then, in the redistribution loop below, copied rows
+        // from that view back into the same matrix. On the monocular path
+        // stereoIndex counts DOWN from nkeypoints-1 while the source index counts
+        // UP, so that was an in-place reversal with no temporary: it overwrote
+        // source rows before reading them and duplicated exactly half of the
+        // descriptors. RGB-D was unaffected only because it takes the monoIndex
+        // branch, where source and destination indices coincide.
+        // Separate per-level buffers remove the aliasing while keeping the
+        // parallelism.
+        std::vector<cv::Mat> vDescLevel(nlevels);
 
         std::vector<std::future<void>> vFutures;
         for (int level = 0; level < nlevels; ++level)
@@ -1148,10 +1153,10 @@ namespace ORB_SLAM3
             Mat workingMat = mvImagePyramid[level].clone();
             GaussianBlur(workingMat, workingMat, Size(7, 7), 2, 2, BORDER_REFLECT_101);
 
-            // Compute the descriptors
-            // We write directly to the descriptors matrix using rowRange, which is thread-safe for different rows
-            Mat desc = descriptors.rowRange(vOffsets[level], vOffsets[level] + nkeypointsLevel);
+            // Compute the descriptors into this level's own buffer.
+            Mat desc = cv::Mat(nkeypointsLevel, 32, CV_8U);
             computeDescriptors(workingMat, keypoints, desc, pattern);
+            vDescLevel[level] = desc;
             
             float scale = mvScaleFactor[level]; //getScale(level, firstLevel, scaleFactor);
             
@@ -1183,7 +1188,7 @@ namespace ORB_SLAM3
             int nkeypointsLevel = (int)keypoints.size();
             if(nkeypointsLevel==0) continue;
             
-            Mat desc = descriptors.rowRange(vOffsets[level], vOffsets[level] + nkeypointsLevel);
+            Mat& desc = vDescLevel[level];
 
             for (int i = 0; i < nkeypointsLevel; ++i)
             {
