@@ -37,7 +37,6 @@ def generate_launch_description():
     
     # Default paths
     default_vocab = os.path.join(pkg_share, 'vocabulary', 'ORBvoc.txt')
-    default_dataset = os.path.join(pkg_share, 'datasets', 'tum_rgbd', 'rgbd_dataset_freiburg3_long_office_household')
 
     # Mode-specific config files
     config_mono = os.path.join(pkg_share, 'config', 'monocular', 'RealSense_D435i.yaml')

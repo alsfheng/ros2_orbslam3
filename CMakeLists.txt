@@ -222,9 +222,27 @@ install(PROGRAMS
   DESTINATION lib/${PROJECT_NAME}
 )
 
-install(DIRECTORY launch config vocabulary datasets
+install(DIRECTORY launch config vocabulary
   DESTINATION share/${PROJECT_NAME}
 )
+
+# datasets/ holds multi-gigabyte third-party sequences (e.g. the TUM RGB-D
+# freiburg3 set, ~1.5 GB / ~5100 files). Installing it as a normal DIRECTORY
+# copies the whole thing into install/, and --symlink-install instead recreates
+# one symlink per frame on every build. Link the directory once instead:
+# instant, no duplication, and the data survives rebuilds untouched.
+install(CODE "
+  set(_ds_src \"${CMAKE_CURRENT_SOURCE_DIR}/datasets\")
+  set(_ds_dst \"\${CMAKE_INSTALL_PREFIX}/share/${PROJECT_NAME}/datasets\")
+  file(MAKE_DIRECTORY \"\${CMAKE_INSTALL_PREFIX}/share/${PROJECT_NAME}\")
+  if(IS_SYMLINK \"\${_ds_dst}\")
+    file(REMOVE \"\${_ds_dst}\")
+  elseif(EXISTS \"\${_ds_dst}\")
+    file(REMOVE_RECURSE \"\${_ds_dst}\")
+  endif()
+  file(CREATE_LINK \"\${_ds_src}\" \"\${_ds_dst}\" SYMBOLIC)
+  message(STATUS \"orbslam3: datasets symlinked -> \${_ds_src}\")
+")
 
 ament_package()
 

@@ -8,6 +8,7 @@ A ROS 2 wrapper for ORB-SLAM3 supporting **monocular**, **stereo**, and **RGB-D*
 
 1. [Quick Overview](#quick-overview)
 2. [Prerequisites](#prerequisites)
+   - [Install Pangolin (required)](#install-pangolin-required)
 3. [Installation & Build](#installation--build)
 4. [Launch Guide](#launch-guide)
    - [Option A — Single Machine (camera + SLAM on the same PC)](#option-a--single-machine-camera--slam-on-the-same-pc)
@@ -39,7 +40,12 @@ Before you begin, make sure you have the following installed:
 - **Ubuntu 24.04**
 - **ROS 2 Jazzy**
 - **OpenCV ≥ 4.4**
+- **Pangolin ≥ 0.9** — required by `package.xml`; not available in apt, must be built from source (see below)
 - **Intel RealSense SDK** (for real-camera use)
+- **numpy 1.x for the system interpreter** — simulation mode's Python publisher
+  imports `cv2`, which apt builds against numpy 1.x. A pip `--user` numpy 2.x
+  shadows it and breaks the import; see
+  [Troubleshooting](#troubleshooting) if `import cv2` fails.
 
 ### Install ROS 2 Dependencies
 
@@ -48,6 +54,52 @@ sudo apt install ros-$ROS_DISTRO-vision-opencv
 sudo apt install ros-$ROS_DISTRO-message-filters
 sudo apt install ros-$ROS_DISTRO-realsense2-camera
 ```
+
+### Install Pangolin (required)
+
+Pangolin provides the 3D viewer and is a hard dependency of this package
+(`find_package(Pangolin REQUIRED)` in `CMakeLists.txt`). It is **not** in the
+Ubuntu or ROS apt repositories, so it must be built from source. Without it,
+`colcon build` fails at the CMake configure step with
+`Could not find a package configuration file provided by "Pangolin"`.
+
+**1. Install Pangolin's build dependencies:**
+```bash
+sudo apt install -y build-essential cmake ninja-build pkg-config git \
+  libepoxy-dev wayland-protocols libegl1-mesa-dev libgl1-mesa-dev \
+  libglew-dev libx11-dev libxkbcommon-dev libwayland-dev libeigen3-dev
+```
+
+**2. Clone and build Pangolin v0.9.1:**
+```bash
+mkdir -p ~/thirdparty && cd ~/thirdparty
+git clone --depth 1 --branch v0.9.1 https://github.com/stevenlovegrove/Pangolin.git
+cd Pangolin
+cmake -B build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_EXAMPLES=OFF \
+  -DBUILD_TESTS=OFF \
+  -DBUILD_TOOLS=OFF \
+  -DBUILD_PANGOLIN_PYTHON=OFF
+cmake --build build -j$(nproc)
+```
+
+**3. Install it system-wide:**
+```bash
+sudo cmake --install build
+sudo ldconfig
+```
+
+**4. Verify:**
+```bash
+ls /usr/local/lib/cmake/Pangolin/PangolinConfig.cmake
+```
+
+> **Version note:** v0.9.1 is the recommended pin. ORB-SLAM3 only uses the
+> long-stable Pangolin API (`CreateWindowAndBind`, `CreatePanel`,
+> `CreateDisplay`, `OpenGlRenderState`, `OpenGlMatrix`, `ProjectionMatrix`,
+> `ModelViewLookAt`, `Handler3D`, `View`, `Var`, `BindToContext`,
+> `FinishFrame`), all of which are present in v0.9.x.
 
 ---
 
@@ -178,6 +230,34 @@ Use this to run ORB-SLAM3 against a pre-recorded dataset — **no camera require
 
 The launch file uses the TUM Freiburg3 long-office-household sequence by default.
 
+#### Dataset requirement
+
+Simulation mode **does** need the dataset on disk — it is what supplies the
+image stream in place of a camera. It is *not* bundled with this repository
+(`datasets/` is listed in `.gitignore`).
+
+`scripts/tum_publisher.py` will download it automatically on first launch if it
+is missing, but that lands the ~1.4 GB sequence inside `install/`, where a
+`colcon build` can wipe it. Prefer pre-downloading into the **source** tree:
+
+```bash
+mkdir -p ~/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd
+cd ~/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd
+curl -fLO https://vision.in.tum.de/rgbd/dataset/freiburg3/rgbd_dataset_freiburg3_long_office_household.tgz
+tar -xzf rgbd_dataset_freiburg3_long_office_household.tgz
+rm rgbd_dataset_freiburg3_long_office_household.tgz
+```
+
+Then re-run `colcon build` so it is copied into the package share directory.
+
+> The `datasets/` directory must exist before the first build even if you do not
+> want the dataset — `CMakeLists.txt` installs it unconditionally, and CMake
+> errors out if it is absent. `mkdir -p datasets/tum_rgbd` is enough.
+
+**The real-camera launch files (`d435i.launch.py`, `server_controller.launch.py`,
+`client_controller.launch.py`) need no dataset at all** — they stream live from
+the D435i via `realsense2_camera`.
+
 **Monocular simulation:**
 ```bash
 ros2 launch orbslam3 tum3.launch.py mode:=mono
@@ -262,6 +342,8 @@ When ORB-SLAM3 finishes (or you Ctrl+C), it automatically saves:
 ```bash
 evo_traj tum ~/ros2_ws/KFT/KeyFrameTrajectory.txt -p --plot_mode=xyz
 ```
+> `evo` is a Python tool and shares the interpreter's numpy. If it fails with
+> a numpy ABI error, see the numpy entry under [Troubleshooting](#troubleshooting).
 
 **View the 3D map point cloud:**
 ```bash
@@ -271,6 +353,30 @@ pcl_viewer ~/ros2_ws/MPC/MapPointCloud.ply
 ---
 
 ## Troubleshooting
+
+**`Could not find a package configuration file provided by "Pangolin"`:**
+
+Pangolin is not installed. It is not an apt package — build it from source as
+described in [Install Pangolin](#install-pangolin-required) above, then re-run
+`colcon build`.
+
+If it *is* installed but CMake still cannot find it, point CMake at the prefix:
+```bash
+colcon build --symlink-install --packages-select orbslam3 \
+  --cmake-args -DCMAKE_PREFIX_PATH=/usr/local
+```
+
+**`libpango_*.so: cannot open shared object file` at runtime:**
+```bash
+sudo ldconfig
+```
+
+**`CMake Error: install DIRECTORY given no DESTINATION` / missing `datasets`:**
+```bash
+mkdir -p ~/ros2_ws/src/ORB_SLAM3_ROS2/datasets/tum_rgbd
+```
+`CMakeLists.txt` installs `datasets/`, which is gitignored and therefore absent
+in a fresh clone.
 
 **`sophus/se3.hpp` not found during build:**
 ```bash
@@ -291,7 +397,46 @@ ros2 launch orbslam3 d435i.launch.py mode:=rgbd enable_viewer:=false
 ```
 
 **Build fails with OpenCV version error:**
-- This project requires **OpenCV ≥ 4.4**. Check your version: `python3 -c "import cv2; print(cv2.__version__)"`
+
+This project requires **OpenCV ≥ 4.4**. Check the version the *C++ build*
+actually uses — the Python binding is a different thing and can fail for
+unrelated reasons (see the numpy entry below):
+```bash
+pkg-config --modversion opencv4
+```
+
+**`ImportError: numpy.core.multiarray failed to import` (Python nodes):**
+
+Ubuntu's `python3-opencv` and ROS 2's `cv_bridge` are compiled against apt's
+**numpy 1.x**. A `pip install --user numpy` 2.x in `~/.local` shadows it, and
+every `import cv2` in that interpreter then fails. This breaks
+`tum_publisher.py`, and therefore all of simulation mode.
+
+`scripts/tum_publisher.py` already guards against this — it drops user-site
+from `sys.path` before importing `cv2`, so `ros2 launch`, `ros2 run` and direct
+execution all work regardless. You only need to act if your *own* scripts hit
+it.
+
+Check which numpy wins:
+```bash
+python3 -c "import numpy; print(numpy.__version__, numpy.__file__)"
+```
+
+Per-command workaround:
+```bash
+PYTHONNOUSERSITE=1 python3 your_script.py
+```
+
+Permanent fix — drop the shadowing copy so apt's numpy 1.26 is used again:
+```bash
+python3 -m pip uninstall numpy          # removes only the ~/.local copy
+python3 -c "import numpy, cv2; print(numpy.__version__, cv2.__version__)"
+```
+Reversible with `python3 -m pip install --user numpy==2.2.3`. Check first that
+nothing you rely on needs numpy ≥ 2:
+```bash
+python3 -m pip list --user
+```
 
 ---
 
