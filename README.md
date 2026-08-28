@@ -391,7 +391,56 @@ Then re-run `colcon build`.
 - Run `ros2 topic list` on the client to check if topics are visible.
 - Check firewall rules — UDP multicast must be allowed between both machines.
 
-**Pangolin viewer crashes or freezes (Wayland desktop):**
+**Viewer windows freeze and the desktop offers "Force Quit" (Wayland session):**
+
+Symptom: SLAM keeps running normally in the terminal — the map initializes,
+`*Loop detected` appears, the publisher reaches `Finished publishing dataset` —
+but the *"ORB-SLAM3: Current Frame"* window never repaints past
+`WAITING FOR IMAGES`, and GNOME pops *"rgbd" is not responding*. Clicking
+**Force Quit** sends `SIGKILL`, which the launch log reports as
+`process has died ... exit code -9`.
+
+Two separate causes, both specific to a Wayland session:
+
+1. **Pangolin opens a native Wayland window.** If Pangolin was built with the
+   Wayland backend (it is, if `libwayland-dev` was installed per
+   [Install Pangolin](#install-pangolin-required)), its factory registers
+   precedence `default:90` against X11's `default:100`. Lower wins, so
+   `CreateWindowAndBind` picks Wayland.
+2. **OpenCV's Qt5 highgui is driven from a non-main thread.** ORB-SLAM3 calls
+   `cv::namedWindow` / `cv::imshow` / `cv::waitKey` from the viewer thread
+   (`Thirdparty/ORB_SLAM3/src/Viewer.cc`), which prints
+   `QSocketNotifier: Can only be used with threads started with QThread`.
+
+Fixing only one of them makes things worse — you end up with one native-Wayland
+window and one XWayland window driven from the same thread. Force **both** onto
+X11:
+
+```bash
+QT_QPA_PLATFORM=xcb PANGOLIN_WINDOW_URI=x11:// \
+  ros2 launch orbslam3 tum3.launch.py mode:=rgbd playback_rate:=1.0
+```
+
+Also raise the compositor's alive-ping timeout so a slow repaint does not
+trigger the dialog in the first place (default is 5 s):
+
+```bash
+gsettings set org.gnome.mutter check-alive-timeout 60000
+```
+
+Verify which session you are on with `echo $XDG_SESSION_TYPE` — on `x11` this
+entry does not apply.
+
+**Important:** never resolve this with **Force Quit**. Trajectory and map are
+written from the node destructor *after* `Shutdown()` and the final global BA
+(`src/rgbd/rgbd-slam-node.cpp`), and `SIGKILL` runs no destructor — the run
+produces no output files. End a run with **Ctrl-C on the launch** and wait for
+the final BA. Note that the `ORB_SLAM3 Node finished. Trajectory saved in ...`
+line is a fixed `LogInfo` in the launch exit handler and prints whether or not
+anything was actually written; check `~/ros2_ws/KFT/` to confirm.
+
+If the windows still freeze, run headless — SLAM and the output files are
+unaffected:
 ```bash
 ros2 launch orbslam3 d435i.launch.py mode:=rgbd enable_viewer:=false
 ```
@@ -511,6 +560,9 @@ The launch files automatically remap RealSense driver topics to what ORB-SLAM3 n
 |---|---|
 | `ORB_SLAM3_ENABLE_VIEWER=1` | Enable the Pangolin 3D viewer |
 | `ORB_SLAM3_QOS_RELIABLE=1` | Use RELIABLE QoS (set automatically by `tum3.launch.py`) |
+| `ORB_SLAM3_FINAL_GBA=0` | Skip the final global bundle adjustment before saving (stock ORB-SLAM3 behaviour) |
+| `PANGOLIN_WINDOW_URI=x11://` | Force Pangolin onto X11 instead of its native Wayland backend — see [Troubleshooting](#troubleshooting) |
+| `QT_QPA_PLATFORM=xcb` | Force OpenCV's Qt5 highgui window onto XWayland — use together with `PANGOLIN_WINDOW_URI` |
 
 ## Build System Notes
 
