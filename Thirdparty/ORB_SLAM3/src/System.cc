@@ -22,6 +22,7 @@
 
 #include "System.h"
 #include "Converter.h"
+#include "Optimizer.h"
 #include <thread>
 #include <pangolin/pangolin.h>
 #include <iomanip>
@@ -536,20 +537,26 @@ void System::Shutdown()
             usleep(5000);
     }*/
 
-    // Wait until all thread have effectively stopped
-    /*while(!mpLocalMapper->isFinished() || !mpLoopCloser->isFinished() || mpLoopCloser->isRunningGBA())
+    // Wait until all threads have effectively stopped.
+    // Upstream ships this loop commented out, which lets Shutdown() return while
+    // LocalMapping still holds unprocessed keyframes and while a loop-closure
+    // Global BA is still running -- the trajectory is then saved from a map that
+    // is mid-optimisation, and the GBA result is silently discarded.
+    // Bounded so a wedged thread cannot hang the process.
     {
-        if(!mpLocalMapper->isFinished())
-            cout << "mpLocalMapper is not finished" << endl;*/
-        /*if(!mpLoopCloser->isFinished())
-            cout << "mpLoopCloser is not finished" << endl;
-        if(mpLoopCloser->isRunningGBA()){
-            cout << "mpLoopCloser is running GBA" << endl;
-            cout << "break anyway..." << endl;
-            break;
-        }*/
-        /*usleep(5000);
-    }*/
+        const int kMaxWaitMs = 60000;
+        int waited = 0;
+        while((!mpLocalMapper->isFinished() || !mpLoopCloser->isFinished()
+               || mpLoopCloser->isRunningGBA()) && waited < kMaxWaitMs)
+        {
+            usleep(5000);
+            waited += 5;
+        }
+        if(waited >= kMaxWaitMs)
+            cout << "Shutdown: timed out waiting for mapping threads" << endl;
+        else
+            cout << "Shutdown: mapping threads finished (waited " << waited << " ms)" << endl;
+    }
 
     if(!mStrSaveAtlasToFile.empty())
     {
@@ -565,6 +572,39 @@ void System::Shutdown()
 #endif
 
 
+}
+
+int System::RunFinalGlobalBundleAdjustment(int nIterations)
+{
+    Map* pActiveMap = mpAtlas->GetCurrentMap();
+    if(!pActiveMap)
+        return 0;
+
+    const int nKF = static_cast<int>(pActiveMap->KeyFramesInMap());
+    if(nKF < 3)
+    {
+        cout << "Final GBA skipped (only " << nKF << " keyframes)" << endl;
+        return 0;
+    }
+
+    KeyFrame* pOrigin = pActiveMap->GetOriginKF();
+    if(!pOrigin)
+        return 0;
+
+    cout << "Running final Global Bundle Adjustment over " << nKF
+         << " keyframes / " << pActiveMap->MapPointsInMap() << " map points ..." << endl;
+
+    // Passing nLoopKF == origin keyframe id makes Optimizer write the optimised
+    // poses/positions directly into the KeyFrames and MapPoints, instead of
+    // staging them in mTcwGBA/mPosGBA for the loop-closing thread to propagate
+    // (that thread is already stopped by the time we get here).
+    if(!pActiveMap->isImuInitialized())
+        Optimizer::GlobalBundleAdjustemnt(pActiveMap, nIterations, NULL, pOrigin->mnId, false);
+    else
+        Optimizer::FullInertialBA(pActiveMap, nIterations, false, pOrigin->mnId, NULL);
+
+    cout << "Final Global Bundle Adjustment finished" << endl;
+    return nKF;
 }
 
 bool System::isShutDown() {

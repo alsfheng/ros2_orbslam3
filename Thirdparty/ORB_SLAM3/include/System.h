@@ -140,6 +140,12 @@ public:
     void Shutdown();
     bool isShutDown();
 
+    // Run one Global Bundle Adjustment over the finished active map and write
+    // the optimised poses straight back into the keyframes / map points.
+    // Must be called AFTER Shutdown(), when no other thread mutates the map.
+    // Returns the number of keyframes optimised (0 if there was nothing to do).
+    int RunFinalGlobalBundleAdjustment(int nIterations = 20);
+
     // Save camera trajectory in the TUM RGB-D dataset format.
     // Only for stereo and RGB-D. This method does not work for monocular.
     // Call first Shutdown()

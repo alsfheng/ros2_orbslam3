@@ -1,5 +1,8 @@
 #include "monocular-slam-node.hpp"
 
+#include <cstdlib>
+#include <string>
+
 #include<opencv2/core/core.hpp>
 
 using std::placeholders::_1;
@@ -31,8 +34,17 @@ MonocularSlamNode::~MonocularSlamNode()
         tracking_thread_.join();
     }
 
-    // Stop all threads
+    // Stop all threads (this now blocks until LocalMapping/LoopClosing and any
+    // in-flight loop-closure GBA have finished, so the map is quiescent).
     m_SLAM->Shutdown();
+
+    // One full BA over the finished map before the trajectory is written.
+    // Opt out with ORB_SLAM3_FINAL_GBA=0 to reproduce the stock behaviour.
+    const char* gba_env = std::getenv("ORB_SLAM3_FINAL_GBA");
+    if (gba_env == nullptr || std::string(gba_env) != "0")
+    {
+        m_SLAM->RunFinalGlobalBundleAdjustment(20);
+    }
 
     // Create output directories
     std::string home_dir = getenv("HOME");
