@@ -1,0 +1,86 @@
+{
+  "open3d_version": "0.19.0",
+  "pcd": {
+    "label": "pcd",
+    "n_points": 13643,
+    "has_colors": false,
+    "has_normals": false,
+    "bbox_min": [
+      -1.73362,
+      -1.57861,
+      -2.32444
+    ],
+    "bbox_max": [
+      4.37009,
+      1.4933,
+      3.17861
+    ],
+    "bbox_extent": [
+      6.10371,
+      3.07191,
+      5.50305
+    ],
+    "centroid": [
+      -0.030862898149966688,
+      0.2760836794383144,
+      0.055855292867185026
+    ]
+  },
+  "ply": {
+    "label": "ply",
+    "n_points": 13643,
+    "has_colors": true,
+    "has_normals": false,
+    "bbox_min": [
+      -1.73362,
+      -1.57861,
+      -2.32444
+    ],
+    "bbox_max": [
+      4.37009,
+      1.4933,
+      3.17861
+    ],
+    "bbox_extent": [
+      6.10371,
+      3.07191,
+      5.50305
+    ],
+    "centroid": [
+      -0.030862898149966688,
+      0.2760836794383144,
+      0.055855292867185026
+    ]
+  },
+  "formats_match": {
+    "same_point_count": true,
+    "max_abs_coordinate_difference_m": 0.0,
+    "identical": true
+  },
+  "ply_color_note": "1 unique RGB value(s); first = [255, 255, 255]",
+  "trajectory": {
+    "path": "/home/eashan/ros2_ws/KFT/KeyFrameTrajectory_2026.08.28_13.29_my_office_v2.txt",
+    "n_keyframes": 187,
+    "t_start": 1787937926.500061,
+    "t_end": 1787938164.069645,
+    "duration_s": 237.56958389282227,
+    "path_length_m": 7.917656240708594,
+    "start_to_end_m": 0.42445924718580463,
+    "mean_spacing_m": 0.042568044304884915,
+    "median_spacing_m": 0.028086673680041647,
+    "max_spacing_m": 0.48625449924476793,
+    "min_spacing_m": 0.002244900650362957,
+    "mean_dt_s": 1.2772558273807648,
+    "max_dt_s": 13.245815992355347,
+    "bbox_extent_m": [
+      0.9331136999999999,
+      0.3129724,
+      0.7540617000000001
+    ],
+    "estimated_up_world": [
+      -0.18845783764871665,
+      -0.9579119341598825,
+      0.21653722502803766
+    ]
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "orientation_tolerance_deg": 15.0,
+  "against_gravity": [
+    {
+      "name": "V1",
+      "orientation": "vertical",
+      "n_inliers": 1647,
+      "tilt_of_normal_from_gravity_deg": 85.39091385216308,
+      "deviation_from_vertical_deg": 4.609086147836919,
+      "deviation_from_horizontal_deg": 85.39091385216308
+    },
+    {
+      "name": "V2",
+      "orientation": "vertical",
+      "n_inliers": 171,
+      "tilt_of_normal_from_gravity_deg": 89.88994045041376,
+      "deviation_from_vertical_deg": 0.11005954958623931,
+      "deviation_from_horizontal_deg": 89.88994045041376
+    },
+    {
+      "name": "V3",
+      "orientation": "vertical",
+      "n_inliers": 175,
+      "tilt_of_normal_from_gravity_deg": 88.47894395347012,
+      "deviation_from_vertical_deg": 1.5210560465298784,
+      "deviation_from_horizontal_deg": 88.47894395347012
+    },
+    {
+      "name": "O1",
+      "orientation": "oblique",
+      "n_inliers": 171,
+      "tilt_of_normal_from_gravity_deg": 17.762706248676622,
+      "deviation_from_vertical_deg": 72.23729375132338,
+      "deviation_from_horizontal_deg": 17.762706248676622
+    },
+    {
+      "name": "O2",
+      "orientation": "oblique",
+      "n_inliers": 152,
+      "tilt_of_normal_from_gravity_deg": 20.802895615743875,
+      "deviation_from_vertical_deg": 69.19710438425612,
+      "deviation_from_horizontal_deg": 20.802895615743875
+    },
+    {
+      "name": "H1",
+      "orientation": "horizontal",
+      "n_inliers": 693,
+      "tilt_of_normal_from_gravity_deg": 7.550890641107632,
+      "deviation_from_vertical_deg": 82.44910935889237,
+      "deviation_from_horizontal_deg": 7.550890641107632
+    },
+    {
+      "name": "V4",
+      "orientation": "vertical",
+      "n_inliers": 384,
+      "tilt_of_normal_from_gravity_deg": 89.96853399779216,
+      "deviation_from_vertical_deg": 0.031466002207835686,
+      "deviation_from_horizontal_deg": 89.96853399779216
+    }
+  ],
+  "pairwise": [
+    {
+      "pair": "V3-H1",
+      "angle_deg": 88.7054183036528,
+      "deviation_from_90_deg": 1.294581696347194,
+      "deviation_from_0_deg": 88.7054183036528,
+      "plausibly_perpendicular": true,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.06724448602006139,
+      "types": "vertical/horizontal"
+    },
+    {
+      "pair": "V2-H1",
+      "angle_deg": 88.36817624078064,
+      "deviation_from_90_deg": 1.6318237592193583,
+      "deviation_from_0_deg": 88.36817624078064,
+      "plausibly_perpendicular": true,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.02243065989796865,
+      "types": "vertical/horizontal"
+    },
+    {
+      "pair": "H1-V4",
+      "angle_deg": 86.86897232389941,
+      "deviation_from_90_deg": 3.1310276761005866,
+      "deviation_from_0_deg": 86.86897232389941,
+      "plausibly_perpendicular": true,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.15879269614914218,
+      "types": "horizontal/vertical"
+    },
+    {
+      "pair": "V1-H1",
+      "angle_deg": 83.21250448269716,
+      "deviation_from_90_deg": 6.787495517302844,
+      "deviation_from_0_deg": 83.21250448269716,
+      "plausibly_perpendicular": true,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.06972656045751434,
+      "types": "vertical/horizontal"
+    },
+    {
+      "pair": "O1-V4",
+      "angle_deg": 79.67187163605705,
+      "deviation_from_90_deg": 10.328128363942952,
+      "deviation_from_0_deg": 79.67187163605705,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.04538460454595328,
+      "types": "oblique/vertical"
+    },
+    {
+      "pair": "V1-O1",
+      "angle_deg": 77.28534634446918,
+      "deviation_from_90_deg": 12.714653655530824,
+      "deviation_from_0_deg": 77.28534634446918,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.7317169330771555,
+      "types": "vertical/oblique"
+    },
+    {
+      "pair": "V2-O1",
+      "angle_deg": 77.25741104200156,
+      "deviation_from_90_deg": 12.742588957998436,
+      "deviation_from_0_deg": 77.25741104200156,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 1.1645868824099097,
+      "types": "vertical/oblique"
+    },
+    {
+      "pair": "V1-O2",
+      "angle_deg": 76.60859133708715,
+      "deviation_from_90_deg": 13.391408662912852,
+      "deviation_from_0_deg": 76.60859133708715,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.06366408937352733,
+      "types": "vertical/oblique"
+    },
+    {
+      "pair": "V3-O1",
+      "angle_deg": 72.90043717134516,
+      "deviation_from_90_deg": 17.09956282865484,
+      "deviation_from_0_deg": 72.90043717134516,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.8641782905199618,
+      "types": "vertical/oblique"
+    },
+    {
+      "pair": "O2-V4",
+      "angle_deg": 69.59846959219217,
+      "deviation_from_90_deg": 20.401530407807826,
+      "deviation_from_0_deg": 69.59846959219217,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.07253722995006998,
+      "types": "oblique/vertical"
+    },
+    {
+      "pair": "V2-O2",
+      "angle_deg": 69.3080592468898,
+      "deviation_from_90_deg": 20.691940753110202,
+      "deviation_from_0_deg": 69.3080592468898,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.08093934804913397,
+      "types": "vertical/oblique"
+    },
+    {
+      "pair": "V3-O2",
+      "angle_deg": 68.37199206267536,
+      "deviation_from_90_deg": 21.62800793732464,
+      "deviation_from_0_deg": 68.37199206267536,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.1946389292835241,
+      "types": "vertical/oblique"
+    },
+    {
+      "pair": "V1-V4",
+      "angle_deg": 41.619218107965644,
+      "deviation_from_90_deg": 48.380781892034356,
+      "deviation_from_0_deg": 41.619218107965644,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.0995793499119503,
+      "types": "vertical/vertical"
+    },
+    {
+      "pair": "V1-V2",
+      "angle_deg": 30.77002649171598,
+      "deviation_from_90_deg": 59.22997350828402,
+      "deviation_from_0_deg": 30.77002649171598,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.8719369628439126,
+      "types": "vertical/vertical"
+    },
+    {
+      "pair": "V3-V4",
+      "angle_deg": 25.962677786811437,
+      "deviation_from_90_deg": 64.03732221318856,
+      "deviation_from_0_deg": 25.962677786811437,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.19561438560559616,
+      "types": "vertical/vertical"
+    },
+    {
+      "pair": "O1-H1",
+      "angle_deg": 22.46261256264392,
+      "deviation_from_90_deg": 67.53738743735607,
+      "deviation_from_0_deg": 22.46261256264392,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.004600520637594252,
+      "types": "oblique/horizontal"
+    },
+    {
+      "pair": "O2-H1",
+      "angle_deg": 20.433312675175344,
+      "deviation_from_90_deg": 69.56668732482466,
+      "deviation_from_0_deg": 20.433312675175344,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.10201721052183058,
+      "types": "oblique/horizontal"
+    },
+    {
+      "pair": "V1-V3",
+      "angle_deg": 16.639910335486682,
+      "deviation_from_90_deg": 73.36008966451331,
+      "deviation_from_0_deg": 16.639910335486682,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.6158881896411862,
+      "types": "vertical/vertical"
+    },
+    {
+      "pair": "V2-V3",
+      "angle_deg": 15.077891327022108,
+      "deviation_from_90_deg": 74.92210867297788,
+      "deviation_from_0_deg": 15.077891327022108,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.3031516010552692,
+      "types": "vertical/vertical"
+    },
+    {
+      "pair": "O1-O2",
+      "angle_deg": 14.093407571687337,
+      "deviation_from_90_deg": 75.90659242831266,
+      "deviation_from_0_deg": 14.093407571687337,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.11445521364894068,
+      "types": "oblique/oblique"
+    },
+    {
+      "pair": "V2-V4",
+      "angle_deg": 10.932919484080116,
+      "deviation_from_90_deg": 79.06708051591988,
+      "deviation_from_0_deg": 10.932919484080116,
+      "plausibly_perpendicular": false,
+      "plausibly_parallel": false,
+      "normal_separation_m": 0.23893128719056606,
+      "types": "vertical/vertical"
+    }
+  ],
+  "n_plausibly_perpendicular_pairs": 4,
+  "n_plausibly_parallel_pairs": 0,
+  "perpendicular_deviation_summary_deg": {
+    "mean": 3.2112321622424957,
+    "max": 6.787495517302844
+  },
+  "closure": {
+    "start_to_end_gap_m": 0.42445924718580463,
+    "path_length_m": 7.917656240708594,
+    "max_distance_from_start_m": 0.7076271085595082,
+    "gap_as_fraction_of_max_excursion": 0.5998346333139519,
+    "trajectory_bbox_extent_m": [
+      0.9331136999999999,
+      0.3129724,
+      0.7540617000000001
+    ],
+    "loop_closure_from_run_log": null,
+    "loop_closure_note": "No ORB-SLAM3 console log was retained for this run, so whether a loop closure fired, and whether the gap below is pre- or post-closure, cannot be established. The reported gap is simply the distance between the first and last keyframe pose in the saved KeyFrameTrajectory file, which ORB-SLAM3 writes after its final optimisation."
+  }
+}

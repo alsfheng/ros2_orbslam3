@@ -1,0 +1,6 @@
+{
+  "status": "NOT RUN",
+  "reason": "/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/analysis/room_measurements.csv does not exist. Section 3 requires tape-measured distances from the operator and cannot be substituted for.",
+  "template_written": "/home/eashan/ros2_ws/src/ORB_SLAM3_ROS2/analysis/room_measurements.template.csv",
+  "n_template_rows": 18
+}

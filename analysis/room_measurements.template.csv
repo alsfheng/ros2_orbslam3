@@ -1,0 +1,19 @@
+label,measured_m,description,map_feature,map_measured_m_preview
+,,"longer side of segmented vertical surface V1 (n=1647, centred at [-0.78, 0.28, -0.13])",extent:V1,0.5369
+,,"shorter side of segmented vertical surface V1 (n=1647, centred at [-0.78, 0.28, -0.13])",extent2:V1,0.3650
+,,"longer side of segmented vertical surface V2 (n=171, centred at [-0.83, -0.38, -1.68])",extent:V2,0.8669
+,,"shorter side of segmented vertical surface V2 (n=171, centred at [-0.83, -0.38, -1.68])",extent2:V2,0.1183
+,,"longer side of segmented vertical surface V3 (n=175, centred at [-1.13, -0.35, -1.69])",extent:V3,1.0177
+,,"shorter side of segmented vertical surface V3 (n=175, centred at [-1.13, -0.35, -1.69])",extent2:V3,0.2854
+,,"longer side of segmented oblique surface O1 (n=171, centred at [0.41, 0.31, 0.41])",extent:O1,0.3245
+,,"shorter side of segmented oblique surface O1 (n=171, centred at [0.41, 0.31, 0.41])",extent2:O1,0.1554
+,,"longer side of segmented oblique surface O2 (n=152, centred at [-0.81, 0.47, -0.19])",extent:O2,0.9373
+,,"shorter side of segmented oblique surface O2 (n=152, centred at [-0.81, 0.47, -0.19])",extent2:O2,0.3914
+,,"longer side of segmented horizontal surface H1 (n=693, centred at [-0.69, 0.49, -0.3])",extent:H1,1.8057
+,,"shorter side of segmented horizontal surface H1 (n=693, centred at [-0.69, 0.49, -0.3])",extent2:H1,0.6444
+,,"longer side of segmented vertical surface V4 (n=384, centred at [-0.97, 0.35, -0.77])",extent:V4,0.8742
+,,"shorter side of segmented vertical surface V4 (n=384, centred at [-0.97, 0.35, -0.77])",extent2:V4,0.4153
+,,perpendicular separation of parallel surfaces V2 and V4 (misaligned 10.9 deg),plane_pair:V2:V4,0.2389
+,,span of the mapped points along up,span:up,1.9195
+,,span of the mapped points along h1,span:h1,3.1143
+,,span of the mapped points along h2,span:h2,4.1973

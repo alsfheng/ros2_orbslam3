@@ -1,0 +1,295 @@
+{
+  "floor_ceiling": {
+    "mean_camera_height_along_up_m": -0.08097326969144383,
+    "lowest_map_point_below_camera_m": 1.1772206816552417,
+    "highest_map_point_above_camera_m": 1.3064474606586154,
+    "n_points_more_than_1m_below_camera": 169,
+    "n_points_more_than_1m_above_camera": 36,
+    "floor_segmented": false,
+    "ceiling_segmented": false,
+    "horizontal_surface_heights_rel_camera_m": [
+      -0.32657131425608954
+    ]
+  },
+  "coverage": {
+    "azimuth_bin_deg": 10.0,
+    "azimuth_counts": [
+      372,
+      382,
+      471,
+      404,
+      1204,
+      374,
+      138,
+      210,
+      177,
+      206,
+      526,
+      435,
+      382,
+      353,
+      380,
+      427,
+      492,
+      884,
+      834,
+      577,
+      282,
+      480,
+      498,
+      743,
+      454,
+      30,
+      5,
+      0,
+      0,
+      13,
+      73,
+      126,
+      277,
+      543,
+      457,
+      434
+    ],
+    "sparse_azimuth_sectors_deg": [
+      [
+        250.0,
+        260.0
+      ],
+      [
+        260.0,
+        270.0
+      ],
+      [
+        270.0,
+        280.0
+      ],
+      [
+        280.0,
+        290.0
+      ],
+      [
+        290.0,
+        300.0
+      ],
+      [
+        300.0,
+        310.0
+      ]
+    ],
+    "elevation_bin_deg": 5.0,
+    "elevation_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      21,
+      54,
+      124,
+      339,
+      335,
+      281,
+      970,
+      2279,
+      2053,
+      2143,
+      1755,
+      1418,
+      991,
+      439,
+      248,
+      173,
+      16,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "elevation_p01_deg": -41.44685745009461,
+    "elevation_p99_deg": 21.304859892091812,
+    "frac_points_below_minus30_deg": 0.0639888587554057,
+    "frac_points_above_plus30_deg": 0.00029319064721835376
+  },
+  "duplicate_surface_candidates": [],
+  "duplicate_test": {
+    "max_angle_deg": 8.0,
+    "separation_window_m": [
+      0.03,
+      0.4
+    ],
+    "min_footprint_overlap": 0.3,
+    "n_found": 0
+  },
+  "structure_thickness": [
+    {
+      "component": 0,
+      "n_points": 5664,
+      "horizontal_length_m": 2.582111342012785,
+      "best_plane_rms_mm": 159.72850256318287,
+      "best_vertical_plane_rms_mm": 160.64525566792474,
+      "best_vertical_plane_p95_mm": 314.5410745829739,
+      "extent_m": [
+        1.292383,
+        1.610522,
+        2.32973
+      ]
+    },
+    {
+      "component": 1,
+      "n_points": 3273,
+      "horizontal_length_m": 2.788836811670566,
+      "best_plane_rms_mm": 171.42485059263097,
+      "best_vertical_plane_rms_mm": 206.0532120466276,
+      "best_vertical_plane_p95_mm": 367.1303735562493,
+      "extent_m": [
+        0.8964470000000001,
+        1.851426,
+        2.71169
+      ]
+    },
+    {
+      "component": 2,
+      "n_points": 2183,
+      "horizontal_length_m": 2.000066521932228,
+      "best_plane_rms_mm": 221.02754829613755,
+      "best_vertical_plane_rms_mm": 269.73724495372886,
+      "best_vertical_plane_p95_mm": 529.2361701228896,
+      "extent_m": [
+        1.482536,
+        1.294936,
+        1.7156129999999998
+      ]
+    },
+    {
+      "component": 3,
+      "n_points": 851,
+      "horizontal_length_m": 2.169838565849517,
+      "best_plane_rms_mm": 108.97125805268958,
+      "best_vertical_plane_rms_mm": 189.941562056433,
+      "best_vertical_plane_p95_mm": 340.3759520529782,
+      "extent_m": [
+        0.8687139999999999,
+        0.7200799999999999,
+        2.130275
+      ]
+    },
+    {
+      "component": 4,
+      "n_points": 749,
+      "horizontal_length_m": 0.3328370222695309,
+      "best_plane_rms_mm": 24.03232756427764,
+      "best_vertical_plane_rms_mm": 38.13876722525828,
+      "best_vertical_plane_p95_mm": 74.6272415171817,
+      "extent_m": [
+        0.29618600000000006,
+        0.165928,
+        0.33156
+      ]
+    }
+  ],
+  "keyframe_timing": {
+    "gap_threshold_s": 3.0,
+    "n_gaps": 14,
+    "gaps": [
+      {
+        "after_keyframe": 4,
+        "dt_s": 13.245815992355347,
+        "step_m": 0.15066122830887846,
+        "t_since_start_s": 4.128453016281128
+      },
+      {
+        "after_keyframe": 5,
+        "dt_s": 5.40578293800354,
+        "step_m": 0.12143163959141785,
+        "t_since_start_s": 17.374269008636475
+      },
+      {
+        "after_keyframe": 8,
+        "dt_s": 4.00285005569458,
+        "step_m": 0.07233815224547832,
+        "t_since_start_s": 28.04826593399048
+      },
+      {
+        "after_keyframe": 9,
+        "dt_s": 6.740462064743042,
+        "step_m": 0.48625449924476793,
+        "t_since_start_s": 32.05111598968506
+      },
+      {
+        "after_keyframe": 10,
+        "dt_s": 3.2999958992004395,
+        "step_m": 0.31763544592938614,
+        "t_since_start_s": 38.7915780544281
+      },
+      {
+        "after_keyframe": 20,
+        "dt_s": 3.800903797149658,
+        "step_m": 0.05497083554886173,
+        "t_since_start_s": 55.80311608314514
+      },
+      {
+        "after_keyframe": 30,
+        "dt_s": 3.000722885131836,
+        "step_m": 0.03726447657944491,
+        "t_since_start_s": 72.01343107223511
+      },
+      {
+        "after_keyframe": 34,
+        "dt_s": 3.9729981422424316,
+        "step_m": 0.022873101732384264,
+        "t_since_start_s": 79.91944789886475
+      },
+      {
+        "after_keyframe": 35,
+        "dt_s": 7.005127906799316,
+        "step_m": 0.05346511510929347,
+        "t_since_start_s": 83.89244604110718
+      },
+      {
+        "after_keyframe": 42,
+        "dt_s": 3.5378029346466064,
+        "step_m": 0.005488603102794011,
+        "t_since_start_s": 96.63057208061218
+      },
+      {
+        "after_keyframe": 43,
+        "dt_s": 3.437595844268799,
+        "step_m": 0.1607778718649118,
+        "t_since_start_s": 100.16837501525879
+      },
+      {
+        "after_keyframe": 53,
+        "dt_s": 11.842589855194092,
+        "step_m": 0.08846729214195492,
+        "t_since_start_s": 111.97497606277466
+      },
+      {
+        "after_keyframe": 54,
+        "dt_s": 11.44193410873413,
+        "step_m": 0.08722832934620496,
+        "t_since_start_s": 123.81756591796875
+      },
+      {
+        "after_keyframe": 55,
+        "dt_s": 3.6037139892578125,
+        "step_m": 0.0394704057691329,
+        "t_since_start_s": 135.25950002670288
+      }
+    ],
+    "max_step_m": 0.48625449924476793,
+    "max_speed_m_per_s": 0.3329310718364783,
+    "total_rotation_deg": 1471.890564018283,
+    "max_rotation_between_keyframes_deg": 47.68091965652112
+  }
+}
