@@ -2,7 +2,7 @@ from pathlib import Path
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, EmitEvent, ExecuteProcess, RegisterEventHandler
-from launch.conditions import IfCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
 from launch.substitutions import LaunchConfiguration
@@ -20,6 +20,7 @@ def generate_launch_description():
         Node(
             package="tf2_ros", executable="static_transform_publisher",
             name="camera_mount_tf",
+            condition=UnlessCondition(LaunchConfiguration("external_camera_tf")),
             arguments=[
                 "--x", LaunchConfiguration("camera_x"), "--z", LaunchConfiguration("camera_z"),
                 "--frame-id", "office_base_link", "--child-frame-id", "office_camera_link",
@@ -28,6 +29,7 @@ def generate_launch_description():
         Node(
             package="tf2_ros", executable="static_transform_publisher",
             name="camera_optical_tf",
+            condition=UnlessCondition(LaunchConfiguration("external_camera_tf")),
             arguments=[
                 "--roll", "-1.5707963", "--yaw", "-1.5707963",
                 "--frame-id", "office_camera_link",
@@ -88,6 +90,7 @@ def generate_launch_description():
         DeclareLaunchArgument("params", default_value=str(directory / "nav2.yaml")),
         DeclareLaunchArgument("camera_x", default_value="0.13"),
         DeclareLaunchArgument("camera_z", default_value="0.36"),
+        DeclareLaunchArgument("external_camera_tf", default_value="false"),
         DeclareLaunchArgument("rolling", default_value="false"),
         DeclareLaunchArgument("rviz_config", default_value=str(directory / "navigation.rviz")),
         DeclareLaunchArgument("rviz", default_value="true"),

@@ -87,7 +87,8 @@ def main():
     try:
         if world.find(".//model[@name='office_scan']") is not None:
             room.publish(room_marker(world))
-        robot.publish(robot_markers(world))
+        if world.find(".//model[@name='diffbot']") is not None:
+            robot.publish(robot_markers(world))
         rclpy.spin(node)
     except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
         pass

@@ -105,6 +105,20 @@ During the drive, the **cyan line** shows the planned path and the **orange arro
 
 RViz shows the camera's live RGB feed and a 3D view that follows the robot from above and behind. The reconstruction projects synchronized RGB and depth using camera calibration, transforms each frame with timestamped wheel odometry, and accumulates up to three seconds of observations in a 2.5 cm voxel grid. Recently observed surfaces can remain visible after a turn. Unseen surfaces stay blank, and moving objects can leave short trails until the old samples expire. The house model supplies Gazebo's sensor scene and collisions, while the rolling view receives only the camera stream, calibration, and odometry.
 
+#### COOLHUT wheelchair in the house
+
+```bash
+./rgb-map/run-wide-office-sim.sh --wheelchair
+./rgb-map/run-wide-office-sim.sh --wheelchair --navigation
+./rgb-map/run-wide-office-sim.sh --wheelchair --demo
+```
+
+Run one of these commands at a time. They select keyboard driving, interactive Nav2 goals, and a preset goal, respectively. Gazebo uses the [COOLHUT URDF](rgb-map/coolhut.urdf) for the chair geometry. RViz uses the same model and shows the left-armrest camera feed and rolling reconstruction. With navigation enabled it also displays the planned route.
+
+The listing diagram gives an envelope of 37.4 × 23.6 × 34.6 inches (length, width, height). The model approximates that envelope with a seat, backrest, armrests, footplate, driven rear wheels, and passive front swivel casters. Axle spacing, wheel diameters, and inertias are estimates for simulation. [COOLHUT product and photo gallery](https://www.walmart.com/ip/12671674746)
+
+The `d435i_mount` joint is defined relative to the point on the floor under the rear axle midpoint. Its initial estimate is **0.425 m forward, 0.254 m left, and 0.640 m above the floor**, with the camera looking straight ahead. Update its `origin` from your measurements to change the Gazebo sensor pose and both ROS camera transforms together. The Nav2 local footprint includes the forward footplate. Test occupant geometry, measured clearances, and chair dynamics separately before using the model for physical-robot decisions.
+
 ### How the color map was built
 
 1. **Use the original RGB and depth frames.** The TUM recording contains full-color `rgb/` images and aligned 16-bit `depth/` images. We matched each color frame to one depth frame within 20 ms and kept the matching pairs ordered by the RGB timestamp. For TUM, 5,000 depth units represent one meter. The source recording is the [TUM Freiburg3 RGB-D sequence](https://webshare.cvg.cit.tum.de/g/rgbd/dataset/).

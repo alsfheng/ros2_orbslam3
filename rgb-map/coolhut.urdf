@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<!-- Walmart 12671674746. Approximate simulation geometry in meters.
+     The base origin is on the ground below the midpoint of the rear axle. -->
+<robot name="coolhut">
+  <material name="frame"><color rgba="0.08 0.09 0.11 1"/></material>
+  <material name="fabric"><color rgba="0.04 0.04 0.05 1"/></material>
+  <material name="orange"><color rgba="0.96 0.37 0.015 1"/></material>
+  <material name="tire"><color rgba="0.055 0.06 0.065 1"/></material>
+  <material name="hub"><color rgba="0.20 0.22 0.24 1"/></material>
+  <material name="camera"><color rgba="0.64 0.67 0.70 1"/></material>
+
+  <link name="office_base_link">
+    <inertial>
+      <origin xyz="0.23 0 0.34"/>
+      <mass value="29"/>
+      <inertia ixx="1.5" ixy="0" ixz="0" iyy="2.1" iyz="0" izz="2.1"/>
+    </inertial>
+    <visual name="underframe">
+      <origin xyz="0.20 0 0.29"/>
+      <geometry><box size="0.52 0.36 0.12"/></geometry><material name="frame"/>
+    </visual>
+    <collision name="underframe">
+      <origin xyz="0.20 0 0.29"/><geometry><box size="0.52 0.36 0.12"/></geometry>
+    </collision>
+    <visual name="seat_trim">
+      <origin xyz="0.155 0 0.443"/>
+      <geometry><box size="0.45 0.44 0.024"/></geometry><material name="orange"/>
+    </visual>
+    <visual name="seat">
+      <origin xyz="0.155 0 0.466"/>
+      <geometry><box size="0.45 0.44 0.030"/></geometry><material name="fabric"/>
+    </visual>
+    <collision name="seat">
+      <origin xyz="0.155 0 0.451"/><geometry><box size="0.45 0.44 0.060"/></geometry>
+    </collision>
+    <visual name="backrest_trim">
+      <origin xyz="-0.075 0 0.681" rpy="0 -0.10 0"/>
+      <geometry><box size="0.036 0.447 0.389"/></geometry><material name="orange"/>
+    </visual>
+    <visual name="backrest">
+      <origin xyz="-0.059 0 0.681" rpy="0 -0.10 0"/>
+      <geometry><box size="0.032 0.419 0.376"/></geometry><material name="fabric"/>
+    </visual>
+    <collision name="backrest">
+      <origin xyz="-0.064 0 0.681" rpy="0 -0.10 0"/>
+      <geometry><box size="0.063 0.447 0.389"/></geometry>
+    </collision>
+    <visual name="left_arm_support">
+      <origin xyz="0.05 0.254 0.569" rpy="0 0.22 0"/>
+      <geometry><box size="0.025 0.025 0.23"/></geometry><material name="frame"/>
+    </visual>
+    <visual name="right_arm_support">
+      <origin xyz="0.05 -0.254 0.569" rpy="0 0.22 0"/>
+      <geometry><box size="0.025 0.025 0.23"/></geometry><material name="frame"/>
+    </visual>
+    <visual name="left_armrest">
+      <origin xyz="0.240 0.254 0.688"/>
+      <geometry><box size="0.35 0.065 0.042"/></geometry><material name="fabric"/>
+    </visual>
+    <collision name="left_armrest">
+      <origin xyz="0.240 0.254 0.688"/><geometry><box size="0.35 0.065 0.042"/></geometry>
+    </collision>
+    <visual name="right_armrest">
+      <origin xyz="0.240 -0.254 0.688"/>
+      <geometry><box size="0.35 0.065 0.042"/></geometry><material name="fabric"/>
+    </visual>
+    <collision name="right_armrest">
+      <origin xyz="0.240 -0.254 0.688"/><geometry><box size="0.35 0.065 0.042"/></geometry>
+    </collision>
+    <visual name="joystick">
+      <origin xyz="0.438 -0.253 0.719"/>
+      <geometry><box size="0.105 0.066 0.052"/></geometry><material name="frame"/>
+    </visual>
+    <visual name="left_footrail">
+      <origin xyz="0.508 0.198 0.265" rpy="0 -0.69 0"/>
+      <geometry><box size="0.028 0.028 0.44"/></geometry><material name="frame"/>
+    </visual>
+    <visual name="right_footrail">
+      <origin xyz="0.508 -0.198 0.265" rpy="0 -0.69 0"/>
+      <geometry><box size="0.028 0.028 0.44"/></geometry><material name="frame"/>
+    </visual>
+    <visual name="calf_rest">
+      <origin xyz="0.52 0 0.28" rpy="0 -0.35 0"/>
+      <geometry><box size="0.035 0.385 0.068"/></geometry><material name="orange"/>
+    </visual>
+    <visual name="footplate">
+      <origin xyz="0.695 0 0.112" rpy="0 -0.08 0"/>
+      <geometry><box size="0.190 0.404 0.025"/></geometry><material name="frame"/>
+    </visual>
+    <collision name="footplate">
+      <origin xyz="0.695 0 0.112" rpy="0 -0.08 0"/><geometry><box size="0.190 0.404 0.025"/></geometry>
+    </collision>
+  </link>
+
+  <link name="left_drive_wheel">
+    <inertial><mass value="1.5"/><inertia ixx="0.010" ixy="0" ixz="0" iyy="0.020" iyz="0" izz="0.010"/></inertial>
+    <visual><origin rpy="1.570796327 0 0"/><geometry><cylinder radius="0.164" length="0.050"/></geometry><material name="tire"/></visual>
+    <visual><origin xyz="0 0.026 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.114" length="0.006"/></geometry><material name="hub"/></visual>
+    <collision><origin rpy="1.570796327 0 0"/><geometry><cylinder radius="0.164" length="0.050"/></geometry></collision>
+  </link>
+  <link name="right_drive_wheel">
+    <inertial><mass value="1.5"/><inertia ixx="0.010" ixy="0" ixz="0" iyy="0.020" iyz="0" izz="0.010"/></inertial>
+    <visual><origin rpy="1.570796327 0 0"/><geometry><cylinder radius="0.164" length="0.050"/></geometry><material name="tire"/></visual>
+    <visual><origin xyz="0 -0.026 0" rpy="1.570796327 0 0"/><geometry><cylinder radius="0.114" length="0.006"/></geometry><material name="hub"/></visual>
+    <collision><origin rpy="1.570796327 0 0"/><geometry><cylinder radius="0.164" length="0.050"/></geometry></collision>
+  </link>
+  <joint name="left_drive_joint" type="continuous">
+    <parent link="office_base_link"/><child link="left_drive_wheel"/><origin xyz="0 0.275 0.164"/><axis xyz="0 1 0"/>
+  </joint>
+  <joint name="right_drive_joint" type="continuous">
+    <parent link="office_base_link"/><child link="right_drive_wheel"/><origin xyz="0 -0.275 0.164"/><axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="left_caster_fork">
+    <inertial><mass value="0.25"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+    <visual><origin xyz="-0.020 0 -0.035"/><geometry><box size="0.060 0.066 0.106"/></geometry><material name="frame"/></visual>
+  </link>
+  <link name="right_caster_fork">
+    <inertial><mass value="0.25"/><inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/></inertial>
+    <visual><origin xyz="-0.020 0 -0.035"/><geometry><box size="0.060 0.066 0.106"/></geometry><material name="frame"/></visual>
+  </link>
+  <joint name="left_caster_swivel" type="continuous">
+    <parent link="office_base_link"/><child link="left_caster_fork"/><origin xyz="0.55 0.221 0.172"/>
+    <axis xyz="0 0 1"/><dynamics damping="0.05"/>
+  </joint>
+  <joint name="right_caster_swivel" type="continuous">
+    <parent link="office_base_link"/><child link="right_caster_fork"/><origin xyz="0.55 -0.221 0.172"/>
+    <axis xyz="0 0 1"/><dynamics damping="0.05"/>
+  </joint>
+  <link name="left_caster_wheel">
+    <inertial><mass value="0.35"/><inertia ixx="0.0012" ixy="0" ixz="0" iyy="0.0019" iyz="0" izz="0.0012"/></inertial>
+    <visual><origin rpy="1.570796327 0 0"/><geometry><cylinder radius="0.086" length="0.035"/></geometry><material name="tire"/></visual>
+    <collision><origin rpy="1.570796327 0 0"/><geometry><cylinder radius="0.086" length="0.035"/></geometry></collision>
+  </link>
+  <link name="right_caster_wheel">
+    <inertial><mass value="0.35"/><inertia ixx="0.0012" ixy="0" ixz="0" iyy="0.0019" iyz="0" izz="0.0012"/></inertial>
+    <visual><origin rpy="1.570796327 0 0"/><geometry><cylinder radius="0.086" length="0.035"/></geometry><material name="tire"/></visual>
+    <collision><origin rpy="1.570796327 0 0"/><geometry><cylinder radius="0.086" length="0.035"/></geometry></collision>
+  </link>
+  <joint name="left_caster_roll" type="continuous">
+    <parent link="left_caster_fork"/><child link="left_caster_wheel"/><origin xyz="-0.04 0 -0.086"/><axis xyz="0 1 0"/>
+  </joint>
+  <joint name="right_caster_roll" type="continuous">
+    <parent link="right_caster_fork"/><child link="right_caster_wheel"/><origin xyz="-0.04 0 -0.086"/><axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="office_camera_link">
+    <visual name="d435i_housing">
+      <origin xyz="-0.013 0 0"/>
+      <geometry><box size="0.026 0.090 0.025"/></geometry><material name="camera"/>
+    </visual>
+  </link>
+  <!-- Measurable mounting pose at the front of the underside of the left
+       armrest. X forward from rear axle, Y left, Z above ground. -->
+  <joint name="d435i_mount" type="fixed">
+    <parent link="office_base_link"/><child link="office_camera_link"/>
+    <origin xyz="0.425 0.254 0.640" rpy="0 0 0"/>
+  </joint>
+  <link name="office_camera_optical_frame"/>
+  <joint name="d435i_optical" type="fixed">
+    <parent link="office_camera_link"/><child link="office_camera_optical_frame"/>
+    <origin rpy="-1.570796327 0 -1.570796327"/>
+  </joint>
+</robot>

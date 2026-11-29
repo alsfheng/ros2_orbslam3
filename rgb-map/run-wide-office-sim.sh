@@ -8,6 +8,7 @@ demo=false
 profile=false
 front_view=false
 house=false
+wheelchair=false
 for option in "$@"; do
     case "$option" in
         --headless) headless=true ;;
@@ -16,7 +17,8 @@ for option in "$@"; do
         --profile) profile=true ;;
         --front-view) front_view=true ;;
         --house) house=true ;;
-        *) printf 'Usage: %s [--house | --navigation | --demo] [--profile] [--front-view] [--headless]\n' "$0" >&2; exit 2 ;;
+        --wheelchair) house=true; wheelchair=true ;;
+        *) printf 'Usage: %s [--house | --wheelchair] [--navigation | --demo] [--profile] [--front-view] [--headless]\n' "$0" >&2; exit 2 ;;
     esac
 done
 
@@ -102,6 +104,13 @@ if "$navigation" && ! ros2 pkg prefix nav2_amcl >/dev/null 2>&1; then
     exit 1
 fi
 
+if "$wheelchair"; then
+    urdf="$rgb_map_dir/coolhut.urdf"
+    "$gz" sdf -p "$urdf" > "$logs/coolhut.sdf"
+    /usr/bin/python3 "$rgb_map_dir/prepare_coolhut.py" "$work_dir" "$logs/coolhut.sdf" "$logs"
+    world="$logs/coolhut-house.sdf"
+fi
+
 sim_args=(-r -v 3 "$world")
 if "$headless"; then
     sim_args+=(-s)
@@ -151,6 +160,15 @@ pids+=("$sim_pid")
 bridge_pid=$!
 pids+=("$bridge_pid")
 
+if "$wheelchair"; then
+    "$bridge" '/office_sim/joint_states@sensor_msgs/msg/JointState[gz.msgs.Model' \
+        --ros-args -r /office_sim/joint_states:=/joint_states > "$logs/joints.log" 2>&1 &
+    pids+=("$!")
+    ros2 run robot_state_publisher robot_state_publisher \
+        --ros-args --params-file "$logs/coolhut-state.yaml" > "$logs/robot-state.log" 2>&1 &
+    pids+=("$!")
+fi
+
 if "$navigation" || "$house"; then
     camera=/office_sim/d435i
     "$bridge" \
@@ -165,7 +183,15 @@ if "$navigation" || "$house"; then
         rviz=false
         front_rviz=false
     fi
-    if "$house" && "$navigation"; then
+    if "$wheelchair" && "$navigation"; then
+        ros2 launch "$rgb_map_dir/navigation.launch.py" \
+            map:="$work_dir/aws-assets/maps/turtlebot3_waffle_pi/map.yaml" world:="$world" \
+            params:="$logs/coolhut-nav2.yaml" rviz:="$rviz" rviz_config:="$logs/house-navigation.rviz" \
+            external_camera_tf:=true rolling:=true front_view:=true > "$logs/navigation.log" 2>&1 &
+    elif "$wheelchair"; then
+        ros2 launch "$rgb_map_dir/house.launch.py" rviz:="$rviz" \
+            external_camera_tf:=true rviz_config:="$logs/house-view.rviz" > "$logs/house.log" 2>&1 &
+    elif "$house" && "$navigation"; then
         ros2 launch "$rgb_map_dir/navigation.launch.py" \
             map:="$work_dir/aws-assets/maps/turtlebot3_waffle_pi/map.yaml" world:="$world" \
             params:="$work_dir/house-nav2.yaml" rviz:="$rviz" rviz_config:="$work_dir/house-navigation.rviz" \
