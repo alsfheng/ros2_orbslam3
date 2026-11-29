@@ -1,0 +1,90 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: nav2_rviz_plugins/Navigation 2
+    Name: Navigation 2
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: map
+    Background Color: 38; 41; 46
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: Surveyed office
+      Enabled: true
+      Alpha: 0.38
+      Draw Behind: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Planned path
+      Enabled: true
+      Color: 30; 215; 255
+      Line Style: Billboards
+      Line Width: 0.055
+      Offset: {X: 0, Y: 0, Z: 0.16}
+      Topic:
+        Value: /plan
+    - Class: rviz_default_plugins/Marker
+      Name: Textured room
+      Enabled: true
+      Topic:
+        Value: /office_sim/visuals/room
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Diffbot and heading
+      Enabled: true
+      Topic:
+        Value: /office_sim/visuals/robot
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/Polygon
+      Name: Diffbot footprint
+      Enabled: true
+      Color: 255; 170; 0
+      Topic:
+        Value: /local_costmap/published_footprint
+    - Class: rviz_default_plugins/LaserScan
+      Name: D435i depth slice
+      Enabled: false
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 255; 95; 65
+      Topic:
+        Value: /office_sim/scan
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Image
+      Name: D435i RGB view
+      Enabled: false
+      Topic:
+        Value: /office_sim/d435i/image
+        Reliability Policy: Best Effort
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: nav2_rviz_plugins/GoalTool
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Office 3D
+      Distance: 10.0
+      Focal Point: {X: 3.0, Y: -1.15, Z: 0.0}
+      Pitch: 0.82
+      Yaw: 4.0
+    Saved:
+      - Class: rviz_default_plugins/TopDownOrtho
+        Name: Top-down diagnostics
+        Scale: 72
+        X: 3.0
+        Y: -1.15
+Window Geometry:
+  Width: 1280
+  Height: 830

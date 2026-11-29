@@ -2,11 +2,17 @@
 
 A ROS 2 wrapper for ORB-SLAM3 supporting **monocular**, **stereo**, and **RGB-D** modes with the Intel RealSense D435i camera. Includes launch files for both **single-machine** and **distributed (robot + control room PC)** setups, as well as simulation playback using TUM RGB-D datasets.
 
+The [RGB-D mapping and navigation workflow](#rgb-d-mapping-and-navigation) uses RTAB-Map to build a colored 3D map, then uses Gazebo Harmonic and Nav2 to drive a differential-drive robot through the mapped room.
+
 ---
 
 ## Table of Contents
 
 1. [Quick Overview](#quick-overview)
+   - [RGB-D mapping and navigation](#rgb-d-mapping-and-navigation)
+     - [Reproduce the office simulation](#reproduce-the-office-simulation)
+     - [How the color map was built](#how-the-color-map-was-built)
+     - [Map and navigate a real room](#map-and-navigate-a-real-room)
 2. [Prerequisites](#prerequisites)
    - [Install Pangolin (required)](#install-pangolin-required)
 3. [Installation & Build](#installation--build)
@@ -31,6 +37,128 @@ A ROS 2 wrapper for ORB-SLAM3 supporting **monocular**, **stereo**, and **RGB-D*
 | `client_controller.launch.py` | Starts **only ORB-SLAM3**, subscribing to topics from the robot | Control room PC |
 | `tum3.launch.py` | Runs ORB-SLAM3 against a pre-recorded TUM RGB-D dataset (no camera needed) | Any machine |
 
+## RGB-D mapping and navigation
+
+### Reproduce the office simulation
+
+On Ubuntu 24.04 with ROS 2 Jazzy and the ROS apt repository configured, install the mapping, simulator, and navigation packages. CloudCompare opens the exported point cloud.
+
+```bash
+sudo apt update
+sudo apt install curl python3-opencv python3-numpy cloudcompare \
+  ros-jazzy-rtabmap ros-jazzy-ros-gz ros-jazzy-rviz2 \
+  ros-jazzy-nav2-bringup ros-jazzy-depthimage-to-laserscan \
+  ros-jazzy-teleop-twist-keyboard
+```
+
+For a fresh checkout, clone the `rgb_map` branch.
+
+```bash
+git clone --branch rgb_map https://github.com/alsfheng/ros2_orbslam3.git
+cd ros2_orbslam3
+```
+
+From the repository root, run the mapper. On first use it downloads and extracts the TUM Freiburg3 long-office-household sequence under `datasets/tum_rgbd/`. The compressed download is about 1.4 GB. The command opens an RGB preview, then prints the paths to the wide colored PLY and the RTAB-Map database. Press **Esc** to close the preview while mapping continues. Open the PLY in CloudCompare with **Ctrl+O** and select **PLY** as the file type.
+
+```bash
+./rgb-map/run-colored-mapping.sh
+```
+
+Use `--headless` for a terminal-only mapping run, `--dataset /path/to/extracted/sequence` to reuse another copy of this sequence, or `--skip 0` to process every paired frame. The default processes every third pair. Generated files go under `build/rgb-map/` by default. Set `RGB_MAP_OUTPUT_DIR` consistently across all commands to use a different location.
+
+Build the simulation assets once using the database path printed above. The script builds a textured Gazebo world and an occupancy grid for Nav2 from the same run.
+
+```bash
+./rgb-map/prepare-office-sim.sh /path/printed/by/the/mapper/tum-office.db
+```
+
+Run the simulator from a desktop terminal.
+
+| Command | What opens |
+|---|---|
+| `./rgb-map/run-wide-office-sim.sh` | Gazebo with keyboard driving. Keep the terminal focused and use **i** forward, **,** reverse, **j/l** turn, and **k** stop. |
+| `./rgb-map/run-wide-office-sim.sh --navigation` | Gazebo and 3D RViz with the textured room, blue robot, orange heading arrow, and cyan route. In RViz, wait for **Navigation** and **Localization** to show **active**, then use **Nav2 Goal** and click-drag on surveyed floor to choose a destination and heading. |
+| `./rgb-map/run-wide-office-sim.sh --demo` | The same navigation setup with a preset goal east of the table. |
+| `./rgb-map/run-wide-office-sim.sh --profile` | The same navigation setup with one-second resource sampling. Combine with `--demo` for a repeatable test. |
+
+Use **Views → Top-down diagnostics** in RViz for the overhead view. Turn off **Textured room** in **Displays** to inspect just the 2D grid and overlays. Goals need a route with enough robot clearance through surveyed floor. Dark occupied cells represent walls or furniture, and unsurveyed floor remains unknown.
+
+Press **Ctrl+C** in the launch terminal to stop. Profile mode prints its output directory. `profile/summary.txt` gives peaks and process-group summaries, alongside CSVs for host and per-core CPU use, process RAM and disk I/O, host swap and network I/O, and GPU counters where supported. The tested RTX 4080 handled Gazebo's scene and simulated RGB-D rendering and RViz's 3D view. Nav2 planning, AMCL, and depth-to-scan conversion ran on the CPU. Host counters include other applications, and the process-tree rows isolate the simulation stack.
+
+### How the color map was built
+
+1. **Use the original RGB and depth frames.** The TUM recording contains full-color `rgb/` images and aligned 16-bit `depth/` images. We matched each color frame to one depth frame within 20 ms and kept the matching pairs ordered by the RGB timestamp. For TUM, 5,000 depth units represent one meter. The source recording is the [TUM Freiburg3 RGB-D sequence](https://webshare.cvg.cit.tum.de/g/rgbd/dataset/).
+2. **Estimate camera poses and fuse the frames.** RTAB-Map used the calibrated RGB-D sequence for visual odometry and loop closure. Depth and camera intrinsics provided 3D geometry. Each corresponding RGB pixel supplied color. The exporter placed the colorized depth samples into the same coordinate frame using the optimized keyframe poses, then consolidated nearby samples with a 1 cm voxel grid. The TUM ground truth was available for evaluation. Navigation in Gazebo later used AMCL and wheel odometry.
+3. **Retain distant returns.** RTAB-Map's default cloud export caps depth at 4 m. We exported the same database with an 8 m cap to recover more wall and room detail. The wide PLY contains individual RGB values and preserves tabletop detail when viewed in CloudCompare. The 8 m cutoff is an export setting for this recording. Camera range on a real survey depends on the device and conditions.
+4. **Use camera textures for the Gazebo visual.** The first Gazebo visual reduced the scan to flat-colored triangles on a 6.5 cm grid. The replacement uses a triangulated surface with an 8192×8192 texture atlas projected from the original RGB keyframes. This preserves details such as tabletop markings and chair colors. The mesh uses depth-image decimation 2 and a 1.2 cm voxel grid. Gazebo and RViz render the textured OBJ, MTL, and texture together.
+5. **Build collision and navigation geometry separately.** We leveled the scan with a fitted floor plane and projected supported walls and furniture into a 6 cm grid. The same occupied cells drive Gazebo's collision geometry and Nav2's map. A denser export using every depth pixel recovered floor observations around the far side of the table. Local closing connects short gaps between observed floor samples, and the remaining unsurveyed cells stay unknown. The simulator's scan-to-world conversion uses a floor fit and spawn pose specific to this TUM room. Physical rooms use their own surveyed occupancy maps.
+
+The color PLY and textured OBJ are 3D viewing assets. Nav2 plans on the separate YAML/PGM occupancy map. In simulation, the D435i produces synchronized 640×480 color and depth streams, and a horizontal slice of the depth image supplies the scan used by AMCL and the local costmap. For a physical robot with a 360° lidar, use the lidar scan for localization and planar obstacle detection and keep the D435i for color mapping and additional depth coverage. [Nav2 mapping and localization guide](https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/sensors/mapping_localization/)
+
+### Map and navigate a real room
+
+The following workflow assumes a differential-drive base with encoder odometry, a mounted D435i, and a 2D lidar. The camera and lidar drivers, base controller, and robot description run on the robot. RViz and offline 3D export can run on a separate workstation. The physical setup still requires integration and testing with your particular base and sensors.
+
+**1. Bring up the base and sensors.** The base driver should publish `/odom` and the `odom → base_link` transform, consume velocity commands on its configured command topic, and stop when commands time out. Publish the measured `base_link` transforms to the lidar and camera in the robot description. Start the lidar driver on `/scan` and use the camera driver with synchronized color and aligned depth. [RealSense ROS 2 driver](https://github.com/realsenseai/realsense-ros) · [Nav2 transform requirements](https://docs.nav2.org/jazzy/getting_started/navigation_concepts/state_estimation/)
+
+```bash
+sudo apt install ros-jazzy-realsense2-camera ros-jazzy-rtabmap-ros \
+  ros-jazzy-navigation2 ros-jazzy-nav2-bringup
+
+source /opt/ros/jazzy/setup.bash
+ros2 launch realsense2_camera rs_launch.py \
+  camera_namespace:=camera camera_name:=camera \
+  enable_color:=true enable_depth:=true align_depth.enable:=true enable_sync:=true \
+  rgb_camera.color_profile:=640x480x30 depth_module.depth_profile:=640x480x30
+```
+
+Verify `/odom`, `/scan`, the sensor transforms, and the camera topics with `ros2 topic list` and `ros2 run tf2_ros tf2_echo base_link camera_link`. Adjust the launch remaps if your driver namespace differs.
+
+**2. Survey the space in mapping mode.** Start RTAB-Map in a second Jazzy terminal. This example uses the base's wheel odometry, keeps RGB-D keyframes for the 3D map, and uses the planar lidar for the navigation grid. Choose a new database directory for each independent survey. [RTAB-Map ROS 2 launch arguments](https://github.com/introlab/rtabmap_ros/blob/ros2/rtabmap_launch/launch/rtabmap.launch.py)
+
+```bash
+source /opt/ros/jazzy/setup.bash
+room="$HOME/room-maps/first-survey"
+mkdir -p "$room"
+ros2 launch rtabmap_launch rtabmap.launch.py \
+  namespace:=rtabmap frame_id:=base_link visual_odometry:=false odom_topic:=/odom \
+  rgb_topic:=/camera/camera/color/image_raw \
+  depth_topic:=/camera/camera/aligned_depth_to_color/image_raw \
+  camera_info_topic:=/camera/camera/color/camera_info \
+  subscribe_scan:=true scan_topic:=/scan approx_sync:=true qos:=2 \
+  database_path:="$room/office.db" rtabmap_viz:=false \
+  args:="--RGBD/CreateOccupancyGrid true --Grid/Sensor 0 --Grid/3D false --Grid/CellSize 0.05"
+```
+
+Drive slowly around the perimeter and around furniture. Keep overlap between views, explicitly capture corners and the floor along the routes you want to drive, and return to a recognizable starting area to give loop closure a chance to correct drift. Preview `/rtabmap/map` in RViz during the survey. A camera-only survey can use RTAB-Map's visual odometry with `frame_id:=camera_link` to make a color map. The mounted-base example above provides a planar lidar map for navigation.
+
+**3. Save the navigation map and export the color assets.** Save the occupancy grid while RTAB-Map is still running. Keep the resulting `office.yaml` and image together. Stop the mapper with **Ctrl+C** to flush the database, then run the offline exports. `--max_range 4` is a starting cutoff in meters for the D435i. Adjust it to the reliable depth measured in your room. [RTAB-Map occupancy topic](https://github.com/introlab/rtabmap_ros/blob/ros2/rtabmap_util/src/MapsManager.cpp) · [Nav2 map saver](https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_map_server/src/map_saver/main_cli.cpp)
+
+```bash
+source /opt/ros/jazzy/setup.bash
+room="$HOME/room-maps/first-survey"
+ros2 run nav2_map_server map_saver_cli -t /rtabmap/map -f "$room/office" \
+  --ros-args -p map_subscribe_transient_local:=true -p save_map_timeout:=10.0
+
+# Run these two exports after stopping RTAB-Map.
+rtabmap-export --cloud --max_range 4 --decimation 2 --voxel 0.01 \
+  --output_dir "$room" --output office-color "$room/office.db"
+rtabmap-export --mesh --texture --texture_size 8192 --max_range 4 --decimation 2 --voxel 0.012 \
+  --output_dir "$room" --output office-textured "$room/office.db"
+```
+
+**4. Switch to localization and navigation.** With the base and lidar still publishing, configure Nav2 for the real robot's frames, footprint, wheel odometry, scan topic, velocity command interface and speed limits. Match the base driver's command message type (`Twist` or `TwistStamped`). Use the physical robot's Nav2 parameter file with the saved map and real time. Set the initial pose in RViz with **2D Pose Estimate**, confirm the scan aligns with the walls, then send a short **Nav2 Goal** on surveyed floor. **Nav2** owns `map → odom` through AMCL in this phase, so stop RTAB-Map's mapping session before starting localization. [Nav2 Jazzy robot setup](https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/)
+
+```bash
+source /opt/ros/jazzy/setup.bash
+room="$HOME/room-maps/first-survey"
+ros2 launch nav2_bringup bringup_launch.py \
+  map:="$room/office.yaml" params_file:=/path/to/your/robot_nav2.yaml \
+  use_sim_time:=false autostart:=true
+```
+
+For mini-PC testing, measure the camera, lidar, base and Nav2 processes during a representative hardware drive. Gazebo's physics and simulated camera rendering and RViz's textured view are separate loads from the physical robot's navigation stack.
+
 ---
 
 ## Prerequisites
@@ -40,7 +168,7 @@ Before you begin, make sure you have the following installed:
 - **Ubuntu 24.04**
 - **ROS 2 Jazzy**
 - **OpenCV ≥ 4.4**
-- **Pangolin ≥ 0.9** — required by `package.xml`; not available in apt, must be built from source (see below)
+- **Pangolin ≥ 0.9** — required by `package.xml`; available as `ros-jazzy-pangolin` on Jazzy (see below)
 - **Intel RealSense SDK** (for real-camera use)
 - **numpy 1.x for the system interpreter** — simulation mode's Python publisher
   imports `cv2`, which apt builds against numpy 1.x. A pip `--user` numpy 2.x
@@ -57,11 +185,10 @@ sudo apt install ros-$ROS_DISTRO-realsense2-camera
 
 ### Install Pangolin (required)
 
-Pangolin provides the 3D viewer and is a hard dependency of this package
-(`find_package(Pangolin REQUIRED)` in `CMakeLists.txt`). It is **not** in the
-Ubuntu or ROS apt repositories, so it must be built from source. Without it,
-`colcon build` fails at the CMake configure step with
-`Could not find a package configuration file provided by "Pangolin"`.
+Pangolin provides the 3D viewer and is a hard dependency of the ORB-SLAM3 wrapper
+(`find_package(Pangolin REQUIRED)` in `CMakeLists.txt`). Install it with
+`sudo apt install ros-jazzy-pangolin` on Jazzy. For a source build pinned to
+v0.9.1, use the steps below.
 
 **1. Install Pangolin's build dependencies:**
 ```bash

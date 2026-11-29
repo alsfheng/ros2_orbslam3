@@ -1,3 +1,5 @@
 .vscode/
 datasets/*
 vocabulary/ORBvoc.txt
+/build/rgb-map/
+/rgb-map/__pycache__/

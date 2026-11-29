@@ -1,0 +1,164 @@
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+map_server:
+  ros__parameters:
+    frame_id: map
+
+amcl:
+  ros__parameters:
+    global_frame_id: map
+    odom_frame_id: office_odom
+    base_frame_id: office_base_link
+    scan_topic: /office_sim/scan
+    set_initial_pose: true
+    initial_pose:
+      x: 3.6
+      y: -2.4
+      z: 0.0
+      yaw: 1.5707963
+    save_pose_rate: -1.0
+    update_min_d: 0.08
+    update_min_a: 0.10
+    transform_tolerance: 0.7
+    min_particles: 400
+    max_particles: 1500
+    max_beams: 60
+    alpha1: 0.035
+    alpha2: 0.035
+    alpha3: 0.035
+    alpha4: 0.035
+    laser_model_type: likelihood_field
+    laser_max_range: 6.0
+    laser_min_range: 0.25
+    sigma_hit: 0.30
+    z_hit: 0.55
+    z_rand: 0.45
+
+planner_server:
+  ros__parameters:
+    planner_plugins: [GridBased]
+    GridBased:
+      plugin: nav2_navfn_planner::NavfnPlanner
+      allow_unknown: false
+      tolerance: 0.05
+      use_astar: true
+
+controller_server:
+  ros__parameters:
+    controller_frequency: 15.0
+    enable_stamped_cmd_vel: false
+    odom_topic: /office_sim/odom
+    progress_checker_plugins: [progress_checker]
+    goal_checker_plugins: [goal_checker]
+    controller_plugins: [FollowPath]
+    progress_checker:
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.12
+      movement_time_allowance: 12.0
+    goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      xy_goal_tolerance: 0.16
+      yaw_goal_tolerance: 0.23
+      stateful: true
+    FollowPath:
+      plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+      desired_linear_vel: 0.25
+      lookahead_dist: 0.36
+      use_velocity_scaled_lookahead_dist: false
+      transform_tolerance: 0.4
+      use_rotate_to_heading: true
+      rotate_to_heading_min_angle: 0.62
+      rotate_to_heading_angular_vel: 0.65
+      max_angular_accel: 1.4
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.0
+      use_cost_regulated_linear_velocity_scaling: false
+      min_approach_linear_velocity: 0.08
+      approach_velocity_scaling_dist: 0.55
+
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: office_base_link
+    odom_topic: /office_sim/odom
+    transform_tolerance: 0.6
+    navigators: [navigate_to_pose]
+    navigate_to_pose:
+      plugin: nav2_bt_navigator::NavigateToPoseNavigator
+
+behavior_server:
+  ros__parameters:
+    local_frame: office_odom
+    global_frame: map
+    robot_base_frame: office_base_link
+    enable_stamped_cmd_vel: false
+    transform_tolerance: 0.5
+    local_costmap_topic: local_costmap/costmap_raw
+    global_costmap_topic: global_costmap/costmap_raw
+    local_footprint_topic: local_costmap/published_footprint
+    global_footprint_topic: global_costmap/published_footprint
+    behavior_plugins: [spin, backup, wait]
+    spin:
+      plugin: nav2_behaviors::Spin
+    backup:
+      plugin: nav2_behaviors::BackUp
+    wait:
+      plugin: nav2_behaviors::Wait
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      robot_base_frame: office_base_link
+      update_frequency: 3.0
+      publish_frequency: 2.0
+      resolution: 0.06
+      robot_radius: 0.24
+      track_unknown_space: true
+      transform_tolerance: 0.5
+      plugins: [static_layer, inflation_layer]
+      static_layer:
+        plugin: nav2_costmap_2d::StaticLayer
+        map_subscribe_transient_local: true
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.40
+        cost_scaling_factor: 4.0
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      global_frame: office_odom
+      robot_base_frame: office_base_link
+      rolling_window: true
+      width: 4
+      height: 4
+      resolution: 0.06
+      robot_radius: 0.24
+      track_unknown_space: true
+      transform_tolerance: 0.5
+      update_frequency: 8.0
+      publish_frequency: 4.0
+      plugins: [static_layer, obstacle_layer, inflation_layer]
+      static_layer:
+        plugin: nav2_costmap_2d::StaticLayer
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        observation_sources: depth_scan
+        depth_scan:
+          topic: /office_sim/scan
+          data_type: LaserScan
+          obstacle_min_range: 0.26
+          obstacle_max_range: 3.0
+          raytrace_min_range: 0.26
+          raytrace_max_range: 3.5
+          marking: true
+          clearing: true
+          inf_is_valid: true
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.40
+        cost_scaling_factor: 4.0
