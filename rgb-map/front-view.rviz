@@ -1,0 +1,39 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: office_camera_link
+    Background Color: 28; 31; 39
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Live RGB-D reconstruction
+      Enabled: true
+      Color Transformer: RGB8
+      Style: Points
+      Size (Pixels): 3
+      Decay Time: 0
+      Topic:
+        Value: /office_sim/d435i/front_cloud
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Image
+      Name: Front camera RGB
+      Enabled: true
+      Topic:
+        Value: /office_sim/d435i/image
+        Reliability Policy: Best Effort
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Front sensor view
+      Distance: 4.0
+      Focal Point: {X: 2.25, Y: 0.0, Z: 0.0}
+      Pitch: 0.30
+      Yaw: 3.05
+Window Geometry:
+  Width: 1000
+  Height: 750

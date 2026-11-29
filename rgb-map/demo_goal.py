@@ -2,6 +2,7 @@
 """Send the office demo's NavigateToPose goal once localization is ready."""
 
 import math
+import argparse
 import time
 
 import rclpy
@@ -21,7 +22,7 @@ def wait_for(node, future, seconds):
     return future.result()
 
 
-def navigate(node):
+def navigate(node, x, y, yaw):
     localized = False
 
     def pose_received(_message):
@@ -52,11 +53,11 @@ def navigate(node):
     goal = NavigateToPose.Goal()
     goal.pose.header.frame_id = "map"
     goal.pose.header.stamp = node.get_clock().now().to_msg()
-    goal.pose.pose.position.x = 5.35
-    goal.pose.pose.position.y = -0.65
-    goal.pose.pose.orientation.z = math.sin(0.45)
-    goal.pose.pose.orientation.w = math.cos(0.45)
-    print("Sending Nav2 goal (5.35, -0.65), east of the table.", flush=True)
+    goal.pose.pose.position.x = x
+    goal.pose.pose.position.y = y
+    goal.pose.pose.orientation.z = math.sin(yaw / 2)
+    goal.pose.pose.orientation.w = math.cos(yaw / 2)
+    print(f"Sending Nav2 goal ({x:.2f}, {y:.2f}), yaw {yaw:.2f} rad.", flush=True)
     handle = wait_for(node, action.send_goal_async(goal), 5)
     if not handle.accepted:
         raise RuntimeError("Nav2 rejected the demo goal")
@@ -71,12 +72,17 @@ def navigate(node):
 
 
 def main():
-    rclpy.init()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("x", nargs="?", type=float, default=5.35)
+    parser.add_argument("y", nargs="?", type=float, default=-0.65)
+    parser.add_argument("yaw", nargs="?", type=float, default=0.9)
+    args = parser.parse_args()
+    rclpy.init(args=[])
     node = rclpy.create_node(
         "office_demo_goal", parameter_overrides=[Parameter("use_sim_time", value=True)]
     )
     try:
-        navigate(node)
+        navigate(node, args.x, args.y, args.yaw)
         return 0
     except RuntimeError as error:
         node.get_logger().error(str(error))

@@ -11,6 +11,7 @@ The [RGB-D mapping and navigation workflow](#rgb-d-mapping-and-navigation) uses 
 1. [Quick Overview](#quick-overview)
    - [RGB-D mapping and navigation](#rgb-d-mapping-and-navigation)
      - [Reproduce the office simulation](#reproduce-the-office-simulation)
+     - [Furnished house with a live rolling 3D view](#furnished-house-with-a-live-rolling-3d-view)
      - [How the color map was built](#how-the-color-map-was-built)
      - [Map and navigate a real room](#map-and-navigate-a-real-room)
 2. [Prerequisites](#prerequisites)
@@ -45,7 +46,7 @@ On Ubuntu 24.04 with ROS 2 Jazzy and the ROS apt repository configured, install 
 
 ```bash
 sudo apt update
-sudo apt install curl python3-opencv python3-numpy cloudcompare \
+sudo apt install git curl python3-opencv python3-numpy python3-yaml cloudcompare \
   ros-jazzy-rtabmap ros-jazzy-ros-gz ros-jazzy-rviz2 \
   ros-jazzy-nav2-bringup ros-jazzy-depthimage-to-laserscan \
   ros-jazzy-teleop-twist-keyboard
@@ -80,10 +81,29 @@ Run the simulator from a desktop terminal.
 | `./rgb-map/run-wide-office-sim.sh --navigation` | Gazebo and 3D RViz with the textured room, blue robot, orange heading arrow, and cyan route. In RViz, wait for **Navigation** and **Localization** to show **active**, then use **Nav2 Goal** and click-drag on surveyed floor to choose a destination and heading. |
 | `./rgb-map/run-wide-office-sim.sh --demo` | The same navigation setup with a preset goal east of the table. |
 | `./rgb-map/run-wide-office-sim.sh --profile` | The same navigation setup with one-second resource sampling. Combine with `--demo` for a repeatable test. |
+| `./rgb-map/run-wide-office-sim.sh --front-view` | Gazebo and the navigation view, plus a separate RViz window with live camera RGB and a colored 3D reconstruction from the front-facing simulated D435i. Add `--demo` to watch it update during an autonomous drive. |
+
+The front view projects synchronized color and depth into a fresh point cloud each frame. Gazebo renders the textured office, and the reconstruction uses the resulting camera messages and calibration. Surfaces outside the current camera view or hidden behind objects have no live points. The navigation view continues to show the saved room map and Nav2 route.
 
 Use **Views → Top-down diagnostics** in RViz for the overhead view. Turn off **Textured room** in **Displays** to inspect just the 2D grid and overlays. Goals need a route with enough robot clearance through surveyed floor. Dark occupied cells represent walls or furniture, and unsurveyed floor remains unknown.
 
 Press **Ctrl+C** in the launch terminal to stop. Profile mode prints its output directory. `profile/summary.txt` gives peaks and process-group summaries, alongside CSVs for host and per-core CPU use, process RAM and disk I/O, host swap and network I/O, and GPU counters where supported. The tested RTX 4080 handled Gazebo's scene and simulated RGB-D rendering and RViz's 3D view. Nav2 planning, AMCL, and depth-to-scan conversion ran on the CPU. Host counters include other applications, and the process-tree rows isolate the simulation stack.
+
+### Furnished house with a live rolling 3D view
+
+The first run downloads a pinned revision of the furnished AWS Small House assets and prepares them for Gazebo Harmonic. Gazebo shows the house and a wheelchair-sized differential-drive proxy, about 0.70 m wide and 0.75 m long. Run these commands from the repository root. [AWS Small House assets](https://github.com/aws-robotics/aws-robomaker-small-house-world/tree/ff9631ca6d1db9c1ba656498151464b5ab74aafe)
+
+| Command | Test |
+|---|---|
+| `./rgb-map/run-wide-office-sim.sh --house` | Keyboard driving. Keep the terminal focused and use **i** forward, **,** reverse, **j/l** turn, and **k** stop. |
+| `./rgb-map/run-wide-office-sim.sh --house --navigation` | Pick your own Nav2 goals in RViz. |
+| `./rgb-map/run-wide-office-sim.sh --house --demo` | Watch a preset short autonomous drive near the dining area. |
+
+For your own goal, wait for **Navigation** and **Localization** to show **active** in RViz. Click **Nav2 Goal**, then click-drag on open floor to set the destination and final heading. Start with a goal about a meter away, with room to turn. Nav2 uses the supplied house occupancy map and a conservative clearance radius around the larger chassis.
+
+During the drive, the **cyan line** shows the planned path and the **orange arrow** shows the robot's heading. The same window shows the rolling 3D reconstruction. Select **Views → House floor plan** for top-down goal placement. If **Front camera RGB** is collapsed, drag its lower edge down to expand it. Add `--profile` to any house command to record resource use. Press **Ctrl+C** in the launch terminal to stop.
+
+RViz shows the camera's live RGB feed and a 3D view that follows the robot from above and behind. The reconstruction projects synchronized RGB and depth using camera calibration, transforms each frame with timestamped wheel odometry, and accumulates up to three seconds of observations in a 2.5 cm voxel grid. Recently observed surfaces can remain visible after a turn. Unseen surfaces stay blank, and moving objects can leave short trails until the old samples expire. The house model supplies Gazebo's sensor scene and collisions, while the rolling view receives only the camera stream, calibration, and odometry.
 
 ### How the color map was built
 

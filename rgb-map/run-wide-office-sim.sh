@@ -6,28 +6,44 @@ headless=false
 navigation=false
 demo=false
 profile=false
+front_view=false
+house=false
 for option in "$@"; do
     case "$option" in
         --headless) headless=true ;;
         --navigation) navigation=true ;;
         --demo) navigation=true; demo=true ;;
-        --profile) navigation=true; profile=true ;;
-        *) printf 'Usage: %s [--navigation | --demo] [--profile] [--headless]\n' "$0" >&2; exit 2 ;;
+        --profile) profile=true ;;
+        --front-view) front_view=true ;;
+        --house) house=true ;;
+        *) printf 'Usage: %s [--house | --navigation | --demo] [--profile] [--front-view] [--headless]\n' "$0" >&2; exit 2 ;;
     esac
 done
 
-work_dir="$rgb_map_output/sim"
-if [[ ! -s "$work_dir/active-assets" ]]; then
-    printf 'Prepare the TUM office world with prepare-office-sim.sh first. See the README.\n' >&2
-    exit 1
-fi
-work_dir=$(cd -- "$work_dir" && pwd)
-assets="$work_dir/$(< "$work_dir/active-assets")"
-scene="$assets/scene"
-if "$navigation"; then scene="$assets/nav-scene"; fi
-if [[ ! -f "$scene/office.sdf" ]]; then
-    printf 'Generated office world is missing from %s. Re-run prepare-office-sim.sh.\n' "$scene" >&2
-    exit 1
+if "$house"; then
+    work_dir="$rgb_map_output/house"
+    if [[ ! -f "$work_dir/house.sdf" || ! -f "$work_dir/house-nav2.yaml" || ! -f "$work_dir/house-navigation.rviz" ]]; then
+        "$rgb_map_dir/prepare-house.sh"
+    fi
+    work_dir=$(cd -- "$work_dir" && pwd)
+    scene="$work_dir/models"
+    world="$work_dir/house.sdf"
+else
+    if "$front_view" || "$profile"; then navigation=true; fi
+    work_dir="$rgb_map_output/sim"
+    if [[ ! -s "$work_dir/active-assets" ]]; then
+        printf 'Prepare the TUM office world with prepare-office-sim.sh first. See the README.\n' >&2
+        exit 1
+    fi
+    work_dir=$(cd -- "$work_dir" && pwd)
+    assets="$work_dir/$(< "$work_dir/active-assets")"
+    scene="$assets/scene"
+    if "$navigation"; then scene="$assets/nav-scene"; fi
+    world="$scene/office.sdf"
+    if [[ ! -f "$world" ]]; then
+        printf 'Generated office world is missing from %s. Re-run prepare-office-sim.sh.\n' "$scene" >&2
+        exit 1
+    fi
 fi
 
 source_jazzy
@@ -86,14 +102,16 @@ if "$navigation" && ! ros2 pkg prefix nav2_amcl >/dev/null 2>&1; then
     exit 1
 fi
 
-sim_args=(-r -v 3 "$scene/office.sdf")
+sim_args=(-r -v 3 "$world")
 if "$headless"; then
     sim_args+=(-s)
-    if "$navigation"; then sim_args+=(--headless-rendering); fi
+    if "$navigation" || "$house"; then sim_args+=(--headless-rendering); fi
 elif [[ -r "$gui_template" ]]; then
     gui="$logs/office-gui.config"
+    camera_pose="-2.0 -4.4 5.3 0 0.67 0.72"
+    if "$house"; then camera_pose="-6 -10 15 0 0.88 0.95"; fi
     sed -e 's|<width>1000</width>|<width>1440</width>|' \
-        -e 's|<camera_pose>.*</camera_pose>|<camera_pose>-2.0 -4.4 5.3 0 0.67 0.72</camera_pose>|' \
+        -e "s|<camera_pose>.*</camera_pose>|<camera_pose>$camera_pose</camera_pose>|" \
         "$gui_template" > "$gui"
     sim_args+=(--gui-config "$gui")
 fi
@@ -133,7 +151,7 @@ pids+=("$sim_pid")
 bridge_pid=$!
 pids+=("$bridge_pid")
 
-if "$navigation"; then
+if "$navigation" || "$house"; then
     camera=/office_sim/d435i
     "$bridge" \
         "$camera/image@sensor_msgs/msg/Image[gz.msgs.Image" \
@@ -142,9 +160,23 @@ if "$navigation"; then
         > "$logs/camera-bridge.log" 2>&1 &
     pids+=("$!")
     rviz=true
-    if "$headless"; then rviz=false; fi
-    ros2 launch "$rgb_map_dir/navigation.launch.py" \
-        map:="$scene/office.yaml" world:="$scene/office.sdf" rviz:="$rviz" > "$logs/navigation.log" 2>&1 &
+    front_rviz="$front_view"
+    if "$headless"; then
+        rviz=false
+        front_rviz=false
+    fi
+    if "$house" && "$navigation"; then
+        ros2 launch "$rgb_map_dir/navigation.launch.py" \
+            map:="$work_dir/aws-assets/maps/turtlebot3_waffle_pi/map.yaml" world:="$world" \
+            params:="$work_dir/house-nav2.yaml" rviz:="$rviz" rviz_config:="$work_dir/house-navigation.rviz" \
+            camera_x:=0.286 camera_z:=0.792 rolling:=true front_view:=true > "$logs/navigation.log" 2>&1 &
+    elif "$house"; then
+        ros2 launch "$rgb_map_dir/house.launch.py" rviz:="$rviz" > "$logs/house.log" 2>&1 &
+    else
+        ros2 launch "$rgb_map_dir/navigation.launch.py" \
+            map:="$scene/office.yaml" world:="$world" rviz:="$rviz" \
+            front_view:="$front_view" front_rviz:="$front_rviz" > "$logs/navigation.log" 2>&1 &
+    fi
     pids+=("$!")
 fi
 
@@ -157,12 +189,14 @@ fi
 if "$navigation"; then
     printf 'Nav2 is starting. Use Nav2 Goal in RViz once Navigation is active.\n'
     if "$demo"; then
-        /usr/bin/python3 "$rgb_map_dir/demo_goal.py"
+        goal=()
+        if "$house"; then goal=(4.45 0.31 -0.6); fi
+        /usr/bin/python3 "$rgb_map_dir/demo_goal.py" "${goal[@]}"
         if "$headless"; then exit 0; fi
     fi
     wait -n "${pids[@]}"
 elif "$headless" || [[ ! -t 0 ]]; then
-    wait -n "$sim_pid" "$bridge_pid"
+    wait -n "${pids[@]}"
 else
     printf 'Keep this terminal focused to drive. Press k to stop or Ctrl+C to exit.\n'
     ros2 run teleop_twist_keyboard teleop_twist_keyboard \

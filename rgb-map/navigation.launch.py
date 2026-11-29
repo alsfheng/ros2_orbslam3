@@ -11,7 +11,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     directory = Path(__file__).resolve().parent
-    params = str(directory / "nav2.yaml")
+    params = LaunchConfiguration("params")
     clock = {"use_sim_time": True}
     cmd_vel = [("cmd_vel", "/office_sim/cmd_vel")]
     camera = "/office_sim/d435i"
@@ -21,7 +21,7 @@ def generate_launch_description():
             package="tf2_ros", executable="static_transform_publisher",
             name="camera_mount_tf",
             arguments=[
-                "--x", "0.13", "--z", "0.36",
+                "--x", LaunchConfiguration("camera_x"), "--z", LaunchConfiguration("camera_z"),
                 "--frame-id", "office_base_link", "--child-frame-id", "office_camera_link",
             ],
         ),
@@ -85,7 +85,14 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("map"),
         DeclareLaunchArgument("world"),
+        DeclareLaunchArgument("params", default_value=str(directory / "nav2.yaml")),
+        DeclareLaunchArgument("camera_x", default_value="0.13"),
+        DeclareLaunchArgument("camera_z", default_value="0.36"),
+        DeclareLaunchArgument("rolling", default_value="false"),
+        DeclareLaunchArgument("rviz_config", default_value=str(directory / "navigation.rviz")),
         DeclareLaunchArgument("rviz", default_value="true"),
+        DeclareLaunchArgument("front_view", default_value="false"),
+        DeclareLaunchArgument("front_rviz", default_value="false"),
         *nodes,
         *[
             RegisterEventHandler(OnProcessExit(
@@ -96,11 +103,21 @@ def generate_launch_description():
         ],
         Node(
             package="rviz2", executable="rviz2", name="office_navigation_view",
-            arguments=["-d", str(directory / "navigation.rviz")],
+            arguments=["-d", LaunchConfiguration("rviz_config")],
             parameters=[clock], condition=IfCondition(LaunchConfiguration("rviz")),
         ),
         ExecuteProcess(
             cmd=["/usr/bin/python3", str(directory / "navigation_visuals.py"), LaunchConfiguration("world")],
             condition=IfCondition(LaunchConfiguration("rviz")),
+        ),
+        ExecuteProcess(
+            cmd=["/usr/bin/python3", str(directory / "front_view.py"), "--ros-args",
+                 "-p", "use_sim_time:=true", "-p", ["rolling:=", LaunchConfiguration("rolling")]],
+            condition=IfCondition(LaunchConfiguration("front_view")),
+        ),
+        Node(
+            package="rviz2", executable="rviz2", name="office_front_camera_view",
+            arguments=["-d", str(directory / "front-view.rviz")],
+            parameters=[clock], condition=IfCondition(LaunchConfiguration("front_rviz")),
         ),
     ])

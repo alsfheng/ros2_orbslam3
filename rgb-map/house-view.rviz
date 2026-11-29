@@ -1,0 +1,40 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: office_odom
+    Background Color: 27; 31; 39
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Recent observations in 3D
+      Enabled: true
+      Color Transformer: RGB8
+      Style: Flat Squares
+      Size (m): 0.028
+      Decay Time: 0
+      Topic:
+        Value: /office_sim/d435i/rolling_cloud
+        Reliability Policy: Best Effort
+    - Class: rviz_default_plugins/Image
+      Name: Front camera RGB
+      Enabled: true
+      Topic:
+        Value: /office_sim/d435i/image
+        Reliability Policy: Best Effort
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Elevated view of the robot's observations
+      Target Frame: office_base_link
+      Distance: 5.5
+      Focal Point: {X: 2.2, Y: 0.0, Z: 0.3}
+      Pitch: 0.58
+      Yaw: 3.1
+Window Geometry:
+  Width: 1150
+  Height: 800

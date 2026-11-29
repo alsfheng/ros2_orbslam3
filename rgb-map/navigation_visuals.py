@@ -69,7 +69,9 @@ def robot_markers(world):
     arrow.frame_locked = True
     arrow.type = Marker.ARROW
     arrow.pose.orientation.w = 1.0
-    arrow.points = [Point(x=0.0, z=0.26), Point(x=0.58, z=0.26)]
+    body = markers[0]
+    height = body.pose.position.z + body.scale.z / 2 + 0.085
+    arrow.points = [Point(z=height), Point(x=body.scale.x + 0.24, z=height)]
     arrow.scale.x, arrow.scale.y, arrow.scale.z = 0.055, 0.14, 0.16
     arrow.color = ColorRGBA(r=1.0, g=0.65, b=0.05, a=1.0)
     return MarkerArray(markers=[*markers, arrow])
@@ -83,7 +85,8 @@ def main():
     room = node.create_publisher(Marker, "/office_sim/visuals/room", latched)
     robot = node.create_publisher(MarkerArray, "/office_sim/visuals/robot", latched)
     try:
-        room.publish(room_marker(world))
+        if world.find(".//model[@name='office_scan']") is not None:
+            room.publish(room_marker(world))
         robot.publish(robot_markers(world))
         rclpy.spin(node)
     except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
