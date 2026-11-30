@@ -1,0 +1,194 @@
+[
+  {
+    "pair": [
+      432,
+      712
+    ],
+    "orb": {
+      "matches": 22,
+      "verified": 0,
+      "position_m": 8.589115769341744,
+      "angle_deg": 131.92356820513112
+    },
+    "lightglue": {
+      "matches": 173,
+      "verified": 105,
+      "position_m": 0.018914070130471475,
+      "angle_deg": 0.395852608114136
+    }
+  },
+  {
+    "pair": [
+      819,
+      917
+    ],
+    "orb": {
+      "matches": 10,
+      "verified": 9,
+      "position_m": 0.324663543361803,
+      "angle_deg": 3.350465739835917
+    },
+    "lightglue": {
+      "matches": 130,
+      "verified": 83,
+      "position_m": 0.009320368234471639,
+      "angle_deg": 0.06767739703428512
+    }
+  },
+  {
+    "pair": [
+      360,
+      472
+    ],
+    "orb": {
+      "matches": 90,
+      "verified": 47,
+      "position_m": 0.010512268208529685,
+      "angle_deg": 0.21871881751598024
+    },
+    "lightglue": {
+      "matches": 304,
+      "verified": 218,
+      "position_m": 0.006964407148767461,
+      "angle_deg": 0.12904020601476193
+    }
+  },
+  {
+    "pair": [
+      765,
+      870
+    ],
+    "orb": {
+      "matches": 0,
+      "verified": 0
+    },
+    "lightglue": {
+      "matches": 6,
+      "verified": 0
+    }
+  },
+  {
+    "pair": [
+      387,
+      492
+    ],
+    "orb": {
+      "matches": 109,
+      "verified": 42,
+      "position_m": 0.18376348470549314,
+      "angle_deg": 2.217696934846953
+    },
+    "lightglue": {
+      "matches": 297,
+      "verified": 192,
+      "position_m": 0.00973633543923504,
+      "angle_deg": 0.10636361489098771
+    }
+  },
+  {
+    "pair": [
+      720,
+      958
+    ],
+    "orb": {
+      "matches": 295,
+      "verified": 234,
+      "position_m": 0.007988710272459672,
+      "angle_deg": 0.14028417953038244
+    },
+    "lightglue": {
+      "matches": 369,
+      "verified": 261,
+      "position_m": 0.006807148990223702,
+      "angle_deg": 0.0972415280860524
+    }
+  },
+  {
+    "pair": [
+      522,
+      606
+    ],
+    "orb": {
+      "matches": 41,
+      "verified": 14,
+      "position_m": 0.03774248908138981,
+      "angle_deg": 0.8819603646647716
+    },
+    "lightglue": {
+      "matches": 230,
+      "verified": 135,
+      "position_m": 0.013926394332191876,
+      "angle_deg": 0.22867093010367393
+    }
+  },
+  {
+    "pair": [
+      1017,
+      1108
+    ],
+    "orb": {
+      "matches": 74,
+      "verified": 34,
+      "position_m": 0.007828864046175672,
+      "angle_deg": 0.18158911587418178
+    },
+    "lightglue": {
+      "matches": 388,
+      "verified": 322,
+      "position_m": 0.005337762226776427,
+      "angle_deg": 0.1855531835262602
+    }
+  },
+  {
+    "pair": [
+      567,
+      665
+    ],
+    "orb": {
+      "matches": 21,
+      "verified": 0
+    },
+    "lightglue": {
+      "matches": 430,
+      "verified": 365,
+      "position_m": 0.008146245220483343,
+      "angle_deg": 0.09092292241824776
+    }
+  },
+  {
+    "pair": [
+      990,
+      1088
+    ],
+    "orb": {
+      "matches": 312,
+      "verified": 282,
+      "position_m": 0.005793961302831434,
+      "angle_deg": 0.12173087196716985
+    },
+    "lightglue": {
+      "matches": 303,
+      "verified": 245,
+      "position_m": 0.012205114861050283,
+      "angle_deg": 0.20916446387902127
+    }
+  },
+  {
+    "pair": [
+      792,
+      883
+    ],
+    "orb": {
+      "matches": 107,
+      "verified": 97,
+      "position_m": 0.005856220113611817,
+      "angle_deg": 0.26392448030797716
+    },
+    "lightglue": {
+      "matches": 176,
+      "verified": 167,
+      "position_m": 0.0033810015182830435,
+      "angle_deg": 0.07859030941884888
+    }
+  }
+]

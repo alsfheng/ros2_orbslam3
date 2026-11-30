@@ -9,18 +9,24 @@ profile=false
 front_view=false
 house=false
 wheelchair=false
+capture=false
 for option in "$@"; do
     case "$option" in
         --headless) headless=true ;;
+        --mapping-capture) house=true; headless=true; capture=true ;;
         --navigation) navigation=true ;;
         --demo) navigation=true; demo=true ;;
         --profile) profile=true ;;
         --front-view) front_view=true ;;
         --house) house=true ;;
         --wheelchair) house=true; wheelchair=true ;;
-        *) printf 'Usage: %s [--house | --wheelchair] [--navigation | --demo] [--profile] [--front-view] [--headless]\n' "$0" >&2; exit 2 ;;
+        *) printf 'Usage: %s [--house | --wheelchair | --mapping-capture] [--navigation | --demo] [--profile] [--front-view] [--headless]\n' "$0" >&2; exit 2 ;;
     esac
 done
+if "$capture" && { "$wheelchair" || "$navigation"; }; then
+    printf 'Mapping capture uses the house Diffbot with the RGB-D camera.\n' >&2
+    exit 2
+fi
 
 if "$house"; then
     work_dir="$rgb_map_output/house"
@@ -89,7 +95,11 @@ if [[ ! -x "$gz" || ! -x "$bridge" ]]; then
     exit 1
 fi
 export GZ_SIM_RESOURCE_PATH="$scene${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
-export GZ_PARTITION="${GZ_PARTITION:-wide_office_${USER:-local}}"
+if "$capture"; then
+    export GZ_PARTITION="${GZ_PARTITION:-rgb_map_${USER:-local}_$$}"
+else
+    export GZ_PARTITION="${GZ_PARTITION:-wide_office_${USER:-local}}"
+fi
 export ROS_AUTOMATIC_DISCOVERY_RANGE="${ROS_AUTOMATIC_DISCOVERY_RANGE:-LOCALHOST}"
 
 if "$navigation" && [[ -n "${RGB_MAP_NAV2_ROOT:-}" ]]; then
@@ -150,13 +160,19 @@ fi
 setsid "$gz" sim "${sim_args[@]}" > "$logs/gazebo.log" 2>&1 &
 sim_pid=$!
 pids+=("$sim_pid")
-"$bridge" \
-    '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock' \
-    '/office_sim/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist' \
-    '/office_sim/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry' \
-    '/office_sim/ground_truth@nav_msgs/msg/Odometry[gz.msgs.Odometry' \
-    '/office_sim/odom_tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V' \
-    --ros-args -r /office_sim/odom_tf:=/tf > "$logs/bridge.log" 2>&1 &
+bridge_topics=(
+    '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'
+    '/office_sim/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist'
+    '/office_sim/ground_truth@nav_msgs/msg/Odometry[gz.msgs.Odometry'
+)
+if ! "$capture"; then
+    bridge_topics+=(
+        '/office_sim/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry'
+        '/office_sim/odom_tf@tf2_msgs/msg/TFMessage[gz.msgs.Pose_V'
+        --ros-args -r /office_sim/odom_tf:=/tf
+    )
+fi
+"$bridge" "${bridge_topics[@]}" > "$logs/bridge.log" 2>&1 &
 bridge_pid=$!
 pids+=("$bridge_pid")
 
@@ -183,7 +199,9 @@ if "$navigation" || "$house"; then
         rviz=false
         front_rviz=false
     fi
-    if "$wheelchair" && "$navigation"; then
+    if "$capture"; then
+        : # The offline recorder consumes the camera streams directly.
+    elif "$wheelchair" && "$navigation"; then
         ros2 launch "$rgb_map_dir/navigation.launch.py" \
             map:="$work_dir/aws-assets/maps/turtlebot3_waffle_pi/map.yaml" world:="$world" \
             params:="$logs/coolhut-nav2.yaml" rviz:="$rviz" rviz_config:="$logs/house-navigation.rviz" \
@@ -203,7 +221,7 @@ if "$navigation" || "$house"; then
             map:="$scene/office.yaml" world:="$world" rviz:="$rviz" \
             front_view:="$front_view" front_rviz:="$front_rviz" > "$logs/navigation.log" 2>&1 &
     fi
-    pids+=("$!")
+    if ! "$capture"; then pids+=("$!"); fi
 fi
 
 sleep 1

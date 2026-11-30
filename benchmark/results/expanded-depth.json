@@ -1,0 +1,30 @@
+{
+  "ba": {
+    "views": 32,
+    "overlap_fraction": 0.990021910345236,
+    "within_10cm_fraction_of_observed": 0.9406496121276722,
+    "median_error_m": 0.015976476669311457,
+    "p90_error_m": 0.06443776607513436
+  },
+  "rtab": {
+    "views": 32,
+    "overlap_fraction": 0.9801548528453841,
+    "within_10cm_fraction_of_observed": 0.48392254396873335,
+    "median_error_m": 0.103371922492981,
+    "p90_error_m": 0.8689081284523017
+  },
+  "orb": {
+    "views": 32,
+    "overlap_fraction": 0.8288254278439036,
+    "within_10cm_fraction_of_observed": 0.7787055131165985,
+    "median_error_m": 0.02103206634521504,
+    "p90_error_m": 0.07670062637329123
+  },
+  "reference": {
+    "views": 32,
+    "overlap_fraction": 0.9966024160596909,
+    "within_10cm_fraction_of_observed": 0.9882231894356606,
+    "median_error_m": 0.003327903747558647,
+    "p90_error_m": 0.01385572433471687
+  }
+}

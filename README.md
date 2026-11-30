@@ -105,6 +105,48 @@ During the drive, the **cyan line** shows the planned path and the **orange arro
 
 RViz shows the camera's live RGB feed and a 3D view that follows the robot from above and behind. The reconstruction projects synchronized RGB and depth using camera calibration, transforms each frame with timestamped wheel odometry, and accumulates up to three seconds of observations in a 2.5 cm voxel grid. Recently observed surfaces can remain visible after a turn. Unseen surfaces stay blank, and moving objects can leave short trails until the old samples expire. The house model supplies Gazebo's sensor scene and collisions, while the rolling view receives only the camera stream, calibration, and odometry.
 
+#### Handheld RGB-D mapping
+
+**Use RTAB-Map with tracking recovery, global bundle adjustment, and TSDF fusion.** RTAB-Map estimates six-degree-of-freedom camera poses from aligned RGB-D frames and uses revisits to reconnect the trajectory. Global bundle adjustment refines the camera poses jointly. TSDF fusion integrates the original measured depth and RGB using those refined poses and writes a colored surface mesh. In the expanded Gazebo survey, this reduced the 90th-percentile held-out depth error from **86.9 cm to 6.4 cm** compared with RTAB-Map and TSDF alone. [Benchmark and meeting demo](benchmark/BENCHMARK.md)
+
+**1. Start the D435i.** Connect it by USB 3 and source ROS 2 Jazzy in both terminals. Use the RealSense ROS driver with synchronized color and depth aligned to color. [RealSense ROS 2 driver](https://github.com/realsenseai/realsense-ros)
+
+```bash
+source /opt/ros/jazzy/setup.bash
+ros2 launch realsense2_camera rs_launch.py enable_color:=true enable_depth:=true \
+  enable_sync:=true align_depth.enable:=true
+```
+
+**2. Record an overlapping walkthrough.** In a second terminal, run the recorder from this repository. Wait for the first saved pair before moving. Walk slowly, keep successive views overlapping, and revisit doorways and junctions from both directions. Sweep behind chairs and around appliances. Vary height and look down to see floor hidden from a straight-ahead view. For a large floor, plan short room or corridor loops with shared views at junctions. Keep a continuous recording while moving between loops. Press **Ctrl+C** to finish.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+/usr/bin/python3 rgb-map/record_handheld_rgbd.py "$HOME/room-survey"
+```
+
+The recorder saves `rgb_sync/`, `depth_sync/`, and `camera.json`. Depth is stored as 16-bit millimeter PNGs and paired with RGB by timestamp. It uses `/camera/camera` by default. Pass `--camera /your/namespace` if the driver uses a different topic prefix. Keep the recording together for replay.
+
+**3. Rebuild offline.** Use a workstation with RTAB-Map CLI tools and development headers, OpenCV and PCL development libraries, and Python Open3D, Pillow, and SciPy. The recorder also needs ROS Jazzy's `cv_bridge` and `message_filters` plus Python OpenCV. Set up the fusion environment once, then replay into a new output directory.
+
+```bash
+python3 -m venv "$HOME/.venvs/rgbd-fusion"
+"$HOME/.venvs/rgbd-fusion/bin/python" -m pip install open3d pillow scipy
+RGB_MAP_FUSION_PYTHON="$HOME/.venvs/rgbd-fusion/bin/python" \
+  ./rgb-map/run-house-mapping.sh --handheld --dataset "$HOME/room-survey" \
+  --output "$HOME/room-reconstruction"
+```
+
+Open `handheld-tsdf.ply` in CloudCompare. The output also contains the RTAB-Map database, optimized optical camera poses, and logs. Inspect wall alignment and measure doorway widths against the room. Rescan gaps from another angle. The handheld workflow produces a 3D survey mesh. The mounted-robot workflow below covers the separate occupancy-map and navigation setup.
+
+#### Diffbot offline mapping baseline
+
+```bash
+./rgb-map/run-house-mapping.sh
+./rgb-map/run-house-mapping.sh --dataset /path/to/rgbd --texture visual-recovery
+```
+
+The planar replay compares visual RGB-D, tracking recovery, and depth-assisted registration. It exports colored clouds and 2D occupancy maps. Use the handheld mode for freely moving the camera.
+
 #### COOLHUT wheelchair in the house
 
 ```bash
@@ -129,7 +171,7 @@ The `d435i_mount` joint is defined relative to the point on the floor under the 
 
 The color PLY and textured OBJ are 3D viewing assets. Nav2 plans on the separate YAML/PGM occupancy map. In simulation, the D435i produces synchronized 640×480 color and depth streams, and a horizontal slice of the depth image supplies the scan used by AMCL and the local costmap. For a physical robot with a 360° lidar, use the lidar scan for localization and planar obstacle detection and keep the D435i for color mapping and additional depth coverage. [Nav2 mapping and localization guide](https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/sensors/mapping_localization/)
 
-### Map and navigate a real room
+### Map and navigate with a mounted robot
 
 The following workflow assumes a differential-drive base with encoder odometry, a mounted D435i, and a 2D lidar. The camera and lidar drivers, base controller, and robot description run on the robot. RViz and offline 3D export can run on a separate workstation. The physical setup still requires integration and testing with your particular base and sensors.
 

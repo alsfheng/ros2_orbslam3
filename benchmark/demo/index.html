@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House reconstruction comparison</title><style>
+body{background:#161c22;color:#edf3f7;font:16px system-ui;max-width:760px;margin:7vh auto;padding:0 24px}
+a{color:#92e1d6}li{margin:18px 0}p{color:#adbbc2}h1{font-size:1.8rem}
+</style><h1>House reconstruction comparison</h1>
+<p>Choose a map to inspect the same house with different capture and reconstruction methods.</p>
+<ul><li><a href="ba-tsdf/">Expanded · RTAB-Map + bundle adjustment + TSDF</a></li><li><a href="rtab-tsdf/">Expanded · RTAB-Map + TSDF</a></li><li><a href="orb-tsdf/">Expanded · ORB-SLAM3 + TSDF</a></li><li><a href="reference-tsdf/">Expanded reference · simulator poses</a></li></ul><p>These meshes are simplified for the meeting demo. The benchmark uses the full reconstructions.</p>
+<p>This run combines the west-side loop and a targeted pass on the east side. The simulator-pose reference shows how well the saved depth can reconstruct it with known alignment.</p>

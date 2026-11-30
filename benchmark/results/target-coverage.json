@@ -1,0 +1,26 @@
+{
+  "handheld-ba-tsdf.ply": {
+    "dining": {
+      "valid_samples": 61359,
+      "ray_coverage": 0.8362261444938803,
+      "depth_agreement_within_10_cm": 0.638911977053081
+    },
+    "refrigerator_side": {
+      "valid_samples": 58737,
+      "ray_coverage": 0.6110628734868992,
+      "depth_agreement_within_10_cm": 0.5907349711425507
+    }
+  },
+  "expanded/ba-tsdf.ply": {
+    "dining": {
+      "valid_samples": 61359,
+      "ray_coverage": 0.9999837024723349,
+      "depth_agreement_within_10_cm": 0.9368307827702538
+    },
+    "refrigerator_side": {
+      "valid_samples": 58737,
+      "ray_coverage": 0.9961182900045967,
+      "depth_agreement_within_10_cm": 0.791153787221002
+    }
+  }
+}

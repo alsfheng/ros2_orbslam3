@@ -1,0 +1,12 @@
+{
+  "matched_poses": 983,
+  "reference_poses": 2009,
+  "estimated_poses": 983,
+  "first_matched_s": 0.134,
+  "last_matched_s": 270.401,
+  "median_position_m": 0.15768978041127674,
+  "p95_position_m": 0.6747044833211702,
+  "max_position_m": 0.8530423412791356,
+  "median_angle_deg": 2.973632215348784,
+  "p95_angle_deg": 9.600121547870716
+}
