@@ -23,6 +23,7 @@ class Recorder(Node):
         for folder in ('rgb_sync', 'depth_sync'):
             (output / folder).mkdir()
         self.count = 0
+        self.first_stamp = None
         self.last_stamp = -1
         self.calibration = None
         self.rectification = None
@@ -69,10 +70,18 @@ class Recorder(Node):
         if self.rectification is not None:
             rgb = cv2.remap(rgb, *self.rectification, cv2.INTER_LINEAR)
             mm = cv2.remap(mm, *self.rectification, cv2.INTER_NEAREST)
-        name = f'{stamp.sec:010d}.{stamp.nanosec:09d}.png'
+        if self.first_stamp is None:
+            self.first_stamp = nanoseconds
+        elapsed_seconds, elapsed_ns = divmod(nanoseconds - self.first_stamp, 10**9)
+        name = f'{elapsed_seconds:010d}.{elapsed_ns:09d}.png'
         for folder, data in (('rgb_sync', rgb), ('depth_sync', mm)):
-            if not cv2.imwrite(str(self.output / folder / name), data, [cv2.IMWRITE_PNG_COMPRESSION, 1]):
+            path = self.output / folder / name
+            temporary = path.with_suffix('.tmp')
+            ok, encoded = cv2.imencode('.png', data, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+            if not ok:
                 raise OSError(f'Could not save {folder}/{name}')
+            temporary.write_bytes(encoded.tobytes())
+            temporary.replace(path)
         self.last_stamp = nanoseconds
         self.count += 1
         if self.count == 1 or self.count % 300 == 0:

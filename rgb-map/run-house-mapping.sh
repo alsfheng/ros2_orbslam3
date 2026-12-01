@@ -6,15 +6,21 @@ dataset=
 out=
 texture=
 handheld=false
+compare=false
 while (( $# )); do
     case "$1" in
         --dataset) dataset="${2:?Expected the recorded RGB-D directory}"; shift 2 ;;
         --output) out="${2:?Expected an output directory}"; shift 2 ;;
         --texture) texture="${2:?Expected a reconstruction mode}"; shift 2 ;;
+        --compare) compare=true; shift ;;
         --handheld) handheld=true; shift ;;
-        *) printf 'Usage: %s [--dataset PATH] [--output PATH] [--handheld | --texture MODE]\n' "$0" >&2; exit 2 ;;
+        *) printf 'Usage: %s [--dataset PATH] [--output PATH] [--handheld [--compare] | --texture MODE]\n' "$0" >&2; exit 2 ;;
     esac
 done
+if "$compare" && ! "$handheld"; then
+    printf -- '--compare requires --handheld.\n' >&2
+    exit 2
+fi
 if "$handheld" && [[ -z "$dataset" || -n "$texture" ]]; then
     printf -- '--handheld requires --dataset and exports a colored TSDF mesh.\n' >&2
     exit 2
@@ -96,6 +102,14 @@ if "$handheld"; then
         exit 1
     }
     "$out/map_house_rgbd" "$dataset" "$out/handheld.db" 1 handheld > "$out/handheld.log" 2>&1
+    if "$compare"; then
+        if ! (
+            rtabmap-export --poses_camera --poses_format 10 --output_dir "$out" --output rtab "$out/handheld.db" &&
+                "$fusion_python" "$rgb_map_dir/fuse_rgbd.py" "$dataset" "$out/rtab_camera_poses.txt" "$out/rtab-tsdf.ply"
+        ) > "$out/rtab-tsdf.log" 2>&1; then
+            printf 'RTAB-Map baseline failed. See %s/rtab-tsdf.log\n' "$out" >&2
+        fi
+    fi
     rtabmap-globalBundleAdjustment "$out/handheld.db" > "$out/bundle-adjustment.log" 2>&1
     rtabmap-export --opt 2 --poses_camera --poses_format 10 --output_dir "$out" --output handheld \
         "$out/handheld.db" > "$out/poses-export.log" 2>&1

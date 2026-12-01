@@ -109,34 +109,39 @@ RViz shows the camera's live RGB feed and a 3D view that follows the robot from 
 
 **Use RTAB-Map with tracking recovery, global bundle adjustment, and TSDF fusion.** RTAB-Map estimates six-degree-of-freedom camera poses from aligned RGB-D frames and uses revisits to reconnect the trajectory. Global bundle adjustment refines the camera poses jointly. TSDF fusion integrates the original measured depth and RGB using those refined poses and writes a colored surface mesh. In the expanded Gazebo survey, this reduced the 90th-percentile held-out depth error from **86.9 cm to 6.4 cm** compared with RTAB-Map and TSDF alone. [Benchmark and meeting demo](benchmark/BENCHMARK.md)
 
-**1. Start the D435i.** Connect it by USB 3 and source ROS 2 Jazzy in both terminals. Use the RealSense ROS driver with synchronized color and depth aligned to color. [RealSense ROS 2 driver](https://github.com/realsenseai/realsense-ros)
+**One-time setup on Ubuntu 24.04 with ROS 2 Jazzy.** From the repository root, install the capture and reconstruction dependencies. Rebuild the ORB-SLAM3 package in your colcon workspace after updating the checkout so the `rgbd_replay` executable is installed.
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-ros2 launch realsense2_camera rs_launch.py enable_color:=true enable_depth:=true \
-  enable_sync:=true align_depth.enable:=true
-```
-
-**2. Record an overlapping walkthrough.** In a second terminal, run the recorder from this repository. Wait for the first saved pair before moving. Walk slowly, keep successive views overlapping, and revisit doorways and junctions from both directions. Sweep behind chairs and around appliances. Vary height and look down to see floor hidden from a straight-ahead view. For a large floor, plan short room or corridor loops with shared views at junctions. Keep a continuous recording while moving between loops. Press **Ctrl+C** to finish.
-
-```bash
-source /opt/ros/jazzy/setup.bash
-/usr/bin/python3 rgb-map/record_handheld_rgbd.py "$HOME/room-survey"
-```
-
-The recorder saves `rgb_sync/`, `depth_sync/`, and `camera.json`. Depth is stored as 16-bit millimeter PNGs and paired with RGB by timestamp. It uses `/camera/camera` by default. Pass `--camera /your/namespace` if the driver uses a different topic prefix. Keep the recording together for replay.
-
-**3. Rebuild offline.** Use a workstation with RTAB-Map CLI tools and development headers, OpenCV and PCL development libraries, and Python Open3D, Pillow, and SciPy. The recorder also needs ROS Jazzy's `cv_bridge` and `message_filters` plus Python OpenCV. Set up the fusion environment once, then replay into a new output directory.
-
-```bash
+sudo apt install ros-jazzy-realsense2-camera ros-jazzy-rtabmap \
+  ros-jazzy-cv-bridge ros-jazzy-message-filters python3-opencv python3-venv \
+  build-essential pkg-config libopencv-dev libpcl-dev
 python3 -m venv "$HOME/.venvs/rgbd-fusion"
 "$HOME/.venvs/rgbd-fusion/bin/python" -m pip install open3d pillow scipy
-RGB_MAP_FUSION_PYTHON="$HOME/.venvs/rgbd-fusion/bin/python" \
-  ./rgb-map/run-house-mapping.sh --handheld --dataset "$HOME/room-survey" \
-  --output "$HOME/room-reconstruction"
 ```
 
-Open `handheld-tsdf.ply` in CloudCompare. The output also contains the RTAB-Map database, optimized optical camera poses, and logs. Inspect wall alignment and measure doorway widths against the room. Rescan gaps from another angle. The handheld workflow produces a 3D survey mesh. The mounted-robot workflow below covers the separate occupancy-map and navigation setup.
+From the root of your ROS workspace, build the new replay executable and source the workspace in the terminal you will use for both commands.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --packages-select orbslam3
+source install/setup.bash
+```
+
+Return to the repository root in the same terminal. The RealSense driver may require the device permissions described in the [RealSense ROS driver setup](https://github.com/realsenseai/realsense-ros).
+
+**1. Record.** Connect the D435i by USB 3 and run this from the repository root. The command starts the camera and the recorder together. Wait for `Saved 1 synchronized RGB-D pairs` before moving. Walk slowly, keep views overlapping, and revisit recognizable junctions. Press **Ctrl+C** to stop both processes. The new survey directory contains timestamped RGB, aligned 16-bit depth in millimeters, and camera intrinsics.
+
+```bash
+./rgb-map/record-d435i.sh "$HOME/room-survey"
+```
+
+**2. Reconstruct and compare.** Use a new output directory. The command replays the survey with RTAB-Map and ORB-SLAM3. It builds three full-color TSDF meshes from RTAB-Map poses before and after global bundle adjustment and from ORB-SLAM3 poses. When the meshes are ready, it starts a loopback-only HTTP server and opens the comparison in your default browser. **Ctrl+C** stops the server. Add `--no-browser` to build the meshes and viewer files without starting the server.
+
+```bash
+./rgb-map/reconstruct-d435i.sh "$HOME/room-survey" "$HOME/room-reconstruction"
+```
+
+The new output directory holds the full-resolution color meshes, trajectories, and logs. The browser shows simplified meshes. The Sunday simulation reference requires Gazebo ground-truth poses, so a physical recording has three comparison entries. The handheld workflow produces a 3D survey mesh. See the mounted-robot workflow below for the occupancy map and navigation setup.
 
 #### Diffbot offline mapping baseline
 

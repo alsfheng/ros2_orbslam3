@@ -190,6 +190,9 @@ add_executable(rgbd
 ament_target_dependencies(rgbd ${ROS2_DEPENDENCIES})
 target_link_libraries(rgbd ORB_SLAM3 ${OpenCV_LIBS})
 
+add_executable(rgbd_replay rgb-map/replay_orb_rgbd.cpp)
+target_link_libraries(rgbd_replay ORB_SLAM3 ${OpenCV_LIBS})
+
 # ========================= Build stereo node ==================================
 
 add_executable(stereo
@@ -210,7 +213,7 @@ target_link_libraries(stereo-inertial ORB_SLAM3 ${OpenCV_LIBS})
 
 # ========================= Install ============================================
 
-install(TARGETS mono rgbd stereo stereo-inertial
+install(TARGETS mono rgbd rgbd_replay stereo stereo-inertial
   DESTINATION lib/${PROJECT_NAME})
 
 # Install the shared libraries so they are found at runtime
